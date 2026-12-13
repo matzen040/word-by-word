@@ -57,6 +57,7 @@ h2{margin:0;font-size:24px;font-weight:850}
 .ib{width:38px;height:38px;flex:none;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);cursor:pointer;display:flex;align-items:center;justify-content:center}
 .ib svg{width:18px;height:18px}
 .ib.on{background:var(--ink);color:var(--paper)}
+.ib.arm{background:var(--bad);border-color:var(--bad);color:#fff}
 /* Level */
 .lvhead{display:flex;align-items:center;gap:12px;margin-bottom:12px}
 .band{margin:14px 0 6px;font-weight:800;font-size:15px;display:flex;justify-content:space-between}
@@ -142,11 +143,17 @@ h2{margin:0;font-size:24px;font-weight:850}
  .tools{gap:6px}
  .cluebar{height:80px;padding:4px;margin-bottom:8px}.cluebar .nav{width:38px;height:38px}.cluebar .txt{font-size:15px}
  body.ingame .kbd{display:grid;gap:6px;position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--soft);border-top:1.5px solid var(--line);padding:8px max(6px,env(safe-area-inset-left,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-right,0px))}
- .kbd .r{display:grid;gap:4px}
- .kbd button{font-weight:750;font-size:19px;height:44px;border:0;border-radius:8px;background:var(--paper);box-shadow:0 1px 0 var(--line);touch-action:manipulation}
- .kbd button:active{background:var(--hi)}
- .kbd .wide{font-size:15px}
- .kbd .uml{background:color-mix(in srgb,var(--hl) 45%,var(--paper))}
+ .kbd{--kb:light-dark(#d1d4db,#2b2b2d);--key:light-dark(#fff,#6b6b6e);--fkey:light-dark(#abb0bc,#47474a);--kshadow:light-dark(#898a8d,#1a1a1a)}
+ body.ingame .kbd{background:var(--kb)!important;border-top:0!important}
+ .kbd .r{display:grid;grid-template-columns:repeat(22,minmax(0,1fr));column-gap:5px}
+ .kbd .r button{grid-column:span 2}
+ .kbd button{font-family:-apple-system,"SF Pro Text",system-ui,sans-serif;font-weight:400;font-size:23px;height:44px;padding:0;border:0;border-radius:6px;background:var(--key);color:var(--ink);box-shadow:0 1px 0 var(--kshadow);touch-action:manipulation;-webkit-user-select:none;user-select:none}
+ .kbd button:active{background:var(--fkey)}
+ .kbd .fk{background:var(--fkey);font-size:20px}
+ .kbd .fk:active{background:var(--key)}
+ .kbd .fk.l{grid-column:1/span 3}.kbd .fk.r{grid-column:20/span 3}
+ .kbd .r3 .first{grid-column:5/span 2}
+ .kbd .uml{background:color-mix(in srgb,var(--hl) 35%,var(--key))}
  .hint .desk{display:none}
 }
 @media(min-width:720px){.lvgrid{grid-template-columns:repeat(10,minmax(0,1fr))}.homebtns{grid-template-columns:1fr 1fr}}
@@ -167,7 +174,8 @@ h2{margin:0;font-size:24px;font-weight:850}
  #game .hint{display:none}
  body.ingame #game .kbd{grid-area:k;position:static;align-self:end;background:transparent;border:0;padding:4px 0 max(6px,env(safe-area-inset-bottom,0px))}
  #game .kbd button{height:32px;font-size:15px}
- #game .ginfo{flex-wrap:nowrap;gap:7px;white-space:nowrap}
+ #game .ginfo{flex-wrap:wrap;column-gap:7px;row-gap:0;white-space:nowrap;min-width:0;line-height:1.15}
+ #game .ginfo b{flex-basis:100%;text-align:center}
  #game .ginfo b{font-size:14px}#game .ginfo .score{font-size:13px}#game .ginfo .st{font-size:12px;letter-spacing:0}
  #game .gtop .ib{width:32px;height:32px}
  #game .sbox{aspect-ratio:auto;height:24px;font-size:14px}
@@ -211,6 +219,7 @@ h2{margin:0;font-size:24px;font-weight:850}
   <div class="gtop">
     <button class="exit" id="exit">‹ Menü</button>
     <div class="ginfo"><b id="glabel"></b><span class="score" id="gscore"></span><span class="st" id="gstars"></span></div>
+    <button class="ib" id="gClear" aria-label="Alle Eingaben löschen"><svg viewBox="0 0 16 16"><path d="M2.5 4h11M6 4V2.5h4V4M3.8 4l.8 9.5h6.8l.8-9.5M6.6 6.5v4.8M9.4 6.5v4.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg></button>
     <button class="ib" id="gSfx" aria-label="Töne an oder aus"></button>
     <button class="ib" id="gMusic" aria-label="Musik an oder aus"></button>
   </div>
@@ -10578,12 +10587,12 @@ addEventListener('keydown',e=>{
   else if(k===' '){select(cur.k,cur.d==='A'?'D':'A');e.preventDefault()}
   else if(k==='Escape'){$('exit').click()}
 });
-// Eigene Handy-Tastatur (QWERTZ)
+// Eigene Handy-Tastatur im iPhone-Layout (deutsch, QWERTZ mit Ü, Ö, Ä)
 const rows=['QWERTZUIOPÜ','ASDFGHJKLÖÄ','YXCVBNM'];
-$('kbd').innerHTML=rows.map((r,i)=>`<div class="r" style="grid-template-columns:repeat(${i===2?r.length+2:r.length},minmax(0,1fr))">`+
-  r.split('').map(c=>`<button data-c="${UML[c]||c}"${UML[c]?' class="uml"':''}>${c}</button>`).join('')+
-  (i===2?'<button class="wide" data-c="BK" style="grid-column:span 2" aria-label="Löschen">⌫</button>':'')+'</div>').join('');
-$('kbd').addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();b.dataset.c==='BK'?back():type(b.dataset.c)});
+const key=(c,cls)=>`<button data-c="${UML[c]||c}" class="${[UML[c]?'uml':'',cls||''].join(' ').trim()}">${c}</button>`;
+$('kbd').innerHTML=rows.map((r,i)=>i<2?`<div class="r">${r.split('').map(c=>key(c)).join('')}</div>`:
+  `<div class="r r3"><button class="fk l" data-c="NX" aria-label="Nächste Frage">⇥</button>${r.split('').map((c,j)=>key(c,j?'':'first')).join('')}<button class="fk r" data-c="BK" aria-label="Buchstaben löschen">⌫</button></div>`).join('');
+$('kbd').addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();const c=b.dataset.c;c==='BK'?back():c==='NX'?$('next').click():type(c)});
 // Wort-Prüfung: Ist ein Wort komplett eingetippt, gibt es sofort Rückmeldung (richtig = Sterne, falsch = Fehlerton, kostenlos).
 // Der Prüfen-Knopf prüft die schon eingetragenen Buchstaben des aktuellen Worts: richtige werden grün und fest, falsche rot (−5).
 const isFull=()=>cells.every((c,k)=>!c||G.L[k]);
@@ -10625,6 +10634,15 @@ function result(stars){
 $('mcard').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;$('modal').hidden=true;const a=b.dataset.a;
   if(a==='next')startGame('L'+(G.lv+1));else if(a==='again'){delete save.games[G.id];startGame(G.id)}else if(a==='quick'){delete save.games.Q;startGame('Q')}else show(G.lv?'levels':'home')});
 
+// Alles löschen: zweimal tippen; grüne (richtige) und aufgedeckte Felder bleiben stehen
+let clearT=0;
+$('gClear').onclick=()=>{const b=$('gClear');if(!G||G.done)return;
+  if(!b.classList.contains('arm')){b.classList.add('arm');b.setAttribute('aria-label','Nochmal tippen zum Löschen');status('Nochmal auf 🗑 tippen: alle Eingaben löschen (grüne bleiben)','bad',2600);
+    clearTimeout(clearT);clearT=setTimeout(()=>{b.classList.remove('arm');b.setAttribute('aria-label','Alle Eingaben löschen')},2600);return}
+  clearTimeout(clearT);b.classList.remove('arm');b.setAttribute('aria-label','Alle Eingaben löschen');
+  let n=0;G.L.forEach((x,k)=>{if(x&&!locked(k)){G.L[k]='';n++}});bad.clear();jumpFrom=null;persist();
+  if(flashT){clearTimeout(flashT);flashT=0;document.querySelector('.cluebar').dataset.kind=''}
+  sfx('del');render();if(n)status(n+' Buchstaben gelöscht','',1600)};
 /* ---------- Lo-Fi-Musik, live im Browser erzeugt (keine Dateien, kein Urheberrecht) ---------- */
 const PROG=[[[53,57,60,64],[52,55,59,62],[50,53,57,60],[48,52,55,59]],[[57,60,64,67],[50,53,57,62],[55,59,62,66],[48,52,55,59]],[[51,55,58,62],[50,53,57,60],[48,51,55,58],[46,50,53,57]],[[52,55,59,62],[57,60,64,67],[50,54,57,61],[55,59,62,66]]];
 const NAMES=['Regentag','Nachtcafé','Sonntagmorgen','Bibliothek','Kerzenschein','Wolkenzug','Teekanne','Spätschicht'];
