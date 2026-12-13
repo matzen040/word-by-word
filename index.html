@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Rätsel">
+<meta name="apple-mobile-web-app-title" content="Word by Word">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -53,9 +53,6 @@ h2{margin:0;font:400 34px/1 var(--fv);letter-spacing:.02em}
 .meta{color:var(--mute);margin-top:6px;font-size:12.5px;line-height:1.4}
 .dots{border:0;border-top:2px dotted var(--dot);margin:0}
 /* Ticker oben */
-.ticker{display:flex;align-items:center;gap:10px;padding:2px 0 8px;border-bottom:2px dotted var(--dot);font:400 11px/1.2 var(--fp);text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
-.ticker .tt{flex:1;overflow:hidden;text-overflow:ellipsis}
-.ticker .acc{color:var(--acc)}
 /* Knöpfe */
 .btn{font:700 12.5px/1 var(--fb);text-transform:uppercase;letter-spacing:.03em;height:40px;padding:0 12px;border-radius:3px;border:1.5px solid var(--line);background:var(--paper);cursor:pointer;white-space:nowrap;transition:background .12s,color .12s}
 .btn:hover{background:var(--soft)}.btn:active{background:var(--ink);color:var(--bg)}
@@ -73,26 +70,18 @@ h2{margin:0;font:400 34px/1 var(--fv);letter-spacing:.02em}
 .st{color:var(--gold);letter-spacing:1px}.st i{font-style:normal;color:color-mix(in srgb,var(--mute) 45%,transparent)}
 /* Start */
 .home{display:grid;gap:16px}
-.brand{display:flex;align-items:center;gap:16px;margin-top:2px}
-.logo{flex:none;width:clamp(64px,18vw,84px);aspect-ratio:1;color:var(--ink)}
+.hometop{display:flex;justify-content:flex-end;margin-bottom:-6px}
+.brand{display:flex;justify-content:center;padding:4px 0 14px;border-bottom:2px dotted var(--dot)}
+.logo{flex:none;width:min(72%,250px);aspect-ratio:132/100;color:var(--ink)}
 .logo svg{display:block;width:100%;height:100%}
 .homebtns{display:grid;gap:10px}
 /* Balken aus Kästchen */
-.stats{display:grid;gap:7px;padding:12px 0;border-block:2px dotted var(--dot)}
-.srow{display:grid;grid-template-columns:7.2em minmax(0,1fr) 4.6em;align-items:center;gap:10px;font:400 12px/1 var(--fp);text-transform:uppercase;letter-spacing:.04em}
-.srow .v{text-align:right;font:400 20px/1 var(--fv)}
-.segs{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;padding:0 6px;position:relative}
-.segs::before,.segs::after{content:'';position:absolute;top:-3px;bottom:-3px;width:5px;border:1.5px solid var(--ink)}
-.segs::before{left:0;border-right:0}.segs::after{right:0;border-left:0}
-.segs i{height:14px;border:1.5px solid var(--ink);background:transparent}
-.segs i.on{background:var(--ink)}
-.stats .empty{font:400 12px/1.5 var(--fp);text-transform:uppercase;letter-spacing:.04em;display:flex;align-items:center;gap:10px}
-.stats .empty i{font:400 30px/1 var(--fv);font-style:normal}
 .big .fire{color:var(--acc);white-space:nowrap}
 .big.primary .fire{color:color-mix(in srgb,var(--acc) 55%,var(--bg))}
 .toast{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom,0px));translate:-50% 0;z-index:40;max-width:min(92vw,420px);padding:10px 14px;background:var(--ink);color:var(--bg);font:400 12px/1.4 var(--fb);border-radius:2px;white-space:pre-line}
 /* Musik */
 .music{display:flex;align-items:center;gap:10px;padding:9px 10px;border:1.5px dashed color-mix(in srgb,var(--ink) 45%,transparent);border-radius:3px}
+.music .mt b{margin:0}
 .music .mt{flex:1;font-size:11.5px;color:var(--mute);line-height:1.3}.music .mt b{color:var(--ink);display:block;font:400 12px/1.3 var(--fp);text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
 .ib{width:38px;height:38px;flex:none;border-radius:3px;border:1.5px solid var(--line);background:var(--paper);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .12s,color .12s}
 .ib svg{width:18px;height:18px}
@@ -267,10 +256,8 @@ h2{margin:0;font:400 34px/1 var(--fv);letter-spacing:.02em}
 
 
 <div id="home" class="wrap home">
-  <div class="ticker"><span class="tt" id="tick"></span><button class="ib themeb" aria-label="Hell oder dunkel"></button></div>
-  <div class="brand"><div class="logo" aria-hidden="true" id="logo"></div>
-  <div><h1>Kreuzwort&shy;rätsel</h1><div class="meta">Allgemeinwissen · 50 Level · 10.000 Fragen</div></div></div>
-  <div class="stats" id="stats"></div>
+  <div class="hometop"><button class="ib themeb" aria-label="Hell oder dunkel"></button></div>
+  <div class="brand"><div class="logo" role="img" aria-label="Word by Word" id="logo"></div></div>
   <div class="homebtns">
     <button class="big primary" id="bDaily"><b>Tagesrätsel</b><span id="dailySub"></span></button>
     <button class="big" id="bQuick"><b>Quick Play</b><span>Zufälliges Rätsel, mittlere Schwierigkeit</span></button>
@@ -278,7 +265,6 @@ h2{margin:0;font:400 34px/1 var(--fv);letter-spacing:.02em}
   </div>
   <button class="big" id="bResume" hidden><b id="resumeT"></b><span id="resumeS"></span></button>
   <div class="music" id="musicHome"></div>
-  <p class="hint">Pro Rätsel gibt es 150 Punkte. Prüfen kostet 5 Punkte, Hilfen kosten auch etwas. 140+ Punkte = drei Sterne.</p>
 </div>
 
 <div id="levels" class="wrap" hidden>
@@ -10481,18 +10467,20 @@ function addSolution(P,R,noSol){
 
 /* ---------- Bildschirme ---------- */
 function show(id){for(const s of['home','levels','game'])$(s).hidden=s!==id;document.body.classList.toggle('ingame',id==='game');scrollTo(0,0);if(id==='home')renderHome();if(id==='levels')renderLevels()}
-// Pixel-Logo: Kreuz aus Kästchen, Mitte gefüllt mit Fragezeichen, in Druckfarbe (passt zu hell und dunkel)
-function renderLogo(){
-  const box=(x,y,f)=>`<rect x="${x}" y="${y}" width="24" height="24" fill="${f?'currentColor':'none'}" stroke="currentColor" stroke-width="2.5"/>`;
-  const sp=(cx,cy,r)=>`<path d="M${cx-1} ${cy-r}h2v${r-1}h${r-1}v2h-${r-1}v${r-1}h-2v-${r-1}h-${r-1}v-2h${r-1}z" fill="currentColor"/>`;
-  $('logo').innerHTML=`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">${box(38,12)}${box(12,38)}${box(38,38,1)}${box(64,38)}${box(38,64)}<text x="50" y="59.5" text-anchor="middle" font-family="VT323,monospace" font-size="27" style="fill:var(--bg)">?</text>${sp(84,16,8)}${sp(18,80,5)}</svg>`}
+// Logo: „WORD BY WORD“ als kleines Kreuzworträtsel in Pixel-Optik (BY gefüllt), passt sich hell/dunkel an
+function logoMarkup(ink,bg,cell){
+  const S=30,x0=6,y0=5,out=[];
+  const box=(c,r,ch,f)=>{const x=x0+c*S,y=y0+r*S;out.push(`<rect x="${x}" y="${y}" width="${S}" height="${S}" style="fill:${f?ink:cell};stroke:${ink}" stroke-width="3"/>`,
+    `<text x="${x+S/2}" y="${y+S*.8}" text-anchor="middle" font-family="VT323,monospace" font-size="${S*.98}" style="fill:${f?bg:ink}">${ch}</text>`)};
+  'WORD'.split('').forEach((ch,i)=>box(i,0,ch));
+  'BY'.split('').forEach((ch,i)=>box(i+1,1,ch,1));
+  'WORD'.split('').forEach((ch,i)=>box(i,2,ch));
+  const sp=(cx,cy,r)=>`<path d="M${cx-1.25} ${cy-r}h2.5v${r-1.25}h${r-1.25}v2.5h-${r-1.25}v${r-1.25}h-2.5v-${r-1.25}h-${r-1.25}v-2.5h${r-1.25}z" style="fill:${ink}"/>`;
+  return out.join('')+sp(122,48,7)+sp(14,52,4.5);
+}
+function renderLogo(){$('logo').innerHTML=`<svg viewBox="0 0 132 100" xmlns="http://www.w3.org/2000/svg">${logoMarkup('currentColor','var(--bg)','var(--paper)')}</svg>`}
 function renderHome(){
   const ts=totalStars(),un=unlocked();
-  const done=Object.keys(save.levels).length,perf=Object.values(save.levels).filter(x=>x.stars===3).length;
-  const bar=(lab,v,max,txt)=>{const on=Math.round(v/max*12);return`<div class="srow"><span>${lab}</span><div class="segs" aria-hidden="true">${Array.from({length:12},(_,i)=>`<i${i<on?' class="on"':''}></i>`).join('')}</div><span class="v">${txt}</span></div>`};
-  $('stats').innerHTML=done||ts?bar('Level',done,LEVELS,`${done}/${LEVELS}`)+bar('Sterne',ts,LEVELS*3,`${ts}/${LEVELS*3}`)+bar('Perfekt',perf,LEVELS,`${perf}/${LEVELS}`)
-    :'<div class="empty"><i>›</i><span>Noch kein Level geschafft – starte mit Level 1</span></div>';
-  const d=new Date();$('tick').innerHTML=`${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')} · <span class="acc">★ ${ts}</span> · Lv ${String(un).padStart(2,'0')}${streakNow()?` · Serie ${streakNow()}`:''}`;
   $('lvSub').textContent=`${Object.keys(save.levels).length} von ${LEVELS} geschafft · weiter mit Level ${un}`;
   const today=dayKey(),dr=(save.daily||{})[today],dg=save.games.D,sn=streakNow();
   $('dailySub').innerHTML=dr?`Heute gelöst · ${dr.score} Punkte ${'★'.repeat(dr.stars)}${sn?` · <span class="fire">Serie ${sn}</span>`:''} · tippen zum Teilen`
@@ -10830,7 +10818,7 @@ function mNext(){newTrack();if(music.on){music.next=music.ctx.currentTime+.1}els
 const IC_PLAY='<svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>',IC_PAUSE='<svg viewBox="0 0 16 16"><path d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z" fill="currentColor"/></svg>',IC_NEXT='<svg viewBox="0 0 16 16"><path d="M2.5 2.5v11l7-5.5zM10.5 2.5h3v11h-3z" fill="currentColor"/></svg>',IC_NOTE='<svg viewBox="0 0 16 16"><path d="M6 2.5 14 1v9.5a2.2 2.2 0 1 1-1.5-2.1V4.3L7.5 5.2v7.3A2.2 2.2 0 1 1 6 10.4z" fill="currentColor"/></svg>';
 function renderMusic(){
   $('musicHome').innerHTML=`<button class="ib${music.on?' on':''}" id="mToggle" aria-label="${music.on?'Musik pausieren':'Musik abspielen'}">${music.on?IC_PAUSE:IC_PLAY}</button>
-    <div class="mt"><b>${music.on?music.track.name:'Chill-Musik'}</b>${music.on?`Lo-Fi · ${music.track.bpm} BPM · kein Ton? iPhone lauter stellen`:(music.err?'Ton blockiert – bitte nochmal antippen':'Lo-Fi, live im Browser erzeugt – frei von Urheberrechten')}</div>
+    <div class="mt"><b>${music.on?music.track.name:'Chill-Musik'}</b></div>
     <button class="ib" id="mNext" aria-label="Nächster Track">${IC_NEXT}</button>`;
   $('mToggle').onclick=()=>music.on?mStop():mPlay();$('mNext').onclick=mNext;
   const g=$('gMusic');g.innerHTML=music.on?IC_PAUSE:IC_PLAY;g.classList.toggle('on',music.on);

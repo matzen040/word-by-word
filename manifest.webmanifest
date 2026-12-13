@@ -1,6 +1,6 @@
 {
- "name": "Kreuzworträtsel",
- "short_name": "Rätsel",
+ "name": "Word by Word – Kreuzworträtsel",
+ "short_name": "Word by Word",
  "description": "Kreuzworträtsel mit Allgemeinwissen: Quick Play und 50 Level",
  "start_url": "./",
  "scope": "./",
