@@ -15,148 +15,6 @@
 <meta name="claude:search" content="Ein Kreuzworträtsel-Spiel mit Allgemeinwissen: Startbildschirm mit Quick Play für ein zufälliges Rätsel und 50 Leveln mit steigender Schwierigkeit. Man füllt verzahnte Wortkästchen, am Handy über eine eigene Bildschirmtastatur, holt Tipps und sammelt pro Level bis zu 150 Punkte und drei Sterne. Dazu läuft auf Wunsch generierte Lo-Fi-Musik. Auch bekannt als Crossword-Spiel oder Rätsel-App.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap" rel="stylesheet">
-<style>
-/* VOICE everyday – entspanntes Rätselspiel
-   IDEA die Rätselseite einer Wochenendzeitung als kleine App: Gitter, Leuchtstift, Sterne
-   PICTURE das Rätselgitter; auf dem Start ein Mini-Kreuzworträtsel als Logo
-   COLOUR Papierweiß, Druckschwarz, Leuchtstift-Gelb, Blau für Markierungen, Gold für Sterne
-   TYPE Archivo breit und fett für Titel und Buchstaben, Archivo normal für Texte
-   LAYOUT Start und Level als ruhige Spalte; Spiel: Leiste, Gitter, Lösungswort, eigene Tastatur (quer: Gitter links) */
-:root{color-scheme:light dark;--bg:light-dark(#f6f6f3,#121212);--paper:light-dark(#ffffff,#1c1c1c);--ink:light-dark(#141414,#ededed);--mute:light-dark(#5e5e5a,#a3a3a0);--line:light-dark(#141414,#8a8a86);--soft:light-dark(#e7e7e2,#2c2c2c);--hl:light-dark(#fff0a6,#4d4300);--hi:light-dark(#ffd23f,#8a7400);--sol:light-dark(#e9f1ff,#1e2a40);--solring:light-dark(#2d5bd7,#7ea2ff);--bad:light-dark(#d1242f,#ff6b6b);--good:light-dark(#1a7f37,#4ad17a);--gold:light-dark(#e8a400,#ffc93c)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-[hidden]{display:none!important}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
-button{font:inherit;color:inherit}
-.wrap{max-width:640px;margin:0 auto;padding-block:clamp(14px,3vw,36px) 32px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-h1{margin:0;font-size:clamp(32px,7vw,52px);line-height:1.05;letter-spacing:-.02em;font-weight:850;font-stretch:112%}
-h2{margin:0;font-size:24px;font-weight:850;font-stretch:108%}
-.meta{color:var(--mute);margin-top:4px}
-.btn{font-size:15px;font-weight:650;height:42px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);cursor:pointer;white-space:nowrap}
-.btn:hover{background:var(--soft)}.btn:active{transform:translateY(1px)}
-.btn:disabled{opacity:.38;cursor:default}
-.btn small{font-weight:600;color:var(--bad);margin-left:3px}
-.big{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;width:100%;min-height:76px;padding:12px 18px;border-radius:14px;border:2px solid var(--line);background:var(--paper);cursor:pointer;text-align:left}
-.big b{font-size:22px;font-weight:850;font-stretch:108%}
-.big span{color:var(--mute);font-size:14px}
-.big.primary{background:var(--ink);color:var(--paper)}.big.primary span{color:color-mix(in srgb,var(--paper) 70%,transparent)}
-.big:active{transform:translateY(1px)}
-.starline{display:flex;align-items:center;gap:8px;font-weight:700}
-.st{color:var(--gold);letter-spacing:1px}.st i{font-style:normal;color:color-mix(in srgb,var(--mute) 45%,transparent)}
-/* Start */
-.home{display:grid;gap:14px}
-.logo{display:grid;grid-template-columns:repeat(9,1fr);width:min(58vw,260px);margin:4px 0 2px}
-.logo span{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-weight:850;font-size:clamp(11px,3.4vw,19px);outline:1.25px solid var(--line);outline-offset:-.6px;background:var(--paper)}
-.logo span.e{outline:0;background:transparent}.logo span.h{background:var(--hl)}
-.homebtns{display:grid;gap:10px}
-/* Musik */
-.music{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;background:var(--paper);border:1.5px solid var(--soft)}
-.music .mt{flex:1;font-size:14px;color:var(--mute);line-height:1.25}.music .mt b{color:var(--ink);display:block;font-size:14px}
-.ib{width:38px;height:38px;flex:none;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);cursor:pointer;display:flex;align-items:center;justify-content:center}
-.ib svg{width:18px;height:18px}
-.ib.on{background:var(--ink);color:var(--paper)}
-/* Level */
-.lvhead{display:flex;align-items:center;gap:12px;margin-bottom:12px}
-.band{margin:14px 0 6px;font-weight:800;font-size:15px;display:flex;justify-content:space-between}
-.band span{color:var(--mute);font-weight:500}
-.lvgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-.lv{aspect-ratio:1;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0}
-.lv b{font-size:20px;font-weight:850;line-height:1}.lv .st{font-size:12px}
-.lv.lock{opacity:.35;cursor:default;border-style:dashed}
-.lv.next{background:var(--hl)}
-/* Spiel */
-.gtop{display:flex;align-items:center;gap:8px;margin-bottom:10px}
-.gtop .exit{height:38px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);font-weight:700;cursor:pointer}
-.ginfo{flex:1;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;justify-content:center}
-.ginfo b{font-size:17px;font-weight:850}
-.score{font-variant-numeric:tabular-nums;font-weight:800}
-.score.hit{animation:hit .5s}
-@keyframes hit{30%{color:var(--bad);transform:scale(1.15)}}
-.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
-.cluebar{display:flex;align-items:center;gap:8px;background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:6px;margin-bottom:12px;min-height:56px}
-.cluebar .nav{flex:none;width:40px;height:40px;border-radius:9px;border:0;background:var(--soft);font-size:20px;font-weight:700;cursor:pointer}
-.cluebar .txt{flex:1;font-size:16px;line-height:1.3;padding:0 4px}
-.cluebar .txt b{font-weight:800;margin-right:6px}
-.cluebar .dir{display:inline-block;color:var(--solring);margin-left:3px;vertical-align:-.05em}
-.cluebar .dir svg{display:block;height:.72em;width:auto}
-.cluebar .tip{display:block;margin-top:3px;font-size:.92em;color:var(--solring)}
-.cluebar[data-kind=ok]{border-color:var(--good);background:color-mix(in srgb,var(--good) 14%,var(--paper))}
-.cluebar[data-kind=bad]{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--paper))}
-.cluebar[data-kind] .txt{font-weight:700}
-.gridbox{container-type:inline-size;width:100%;max-width:max(320px,calc(100svh - 400px));margin-inline:auto}
-.grid{display:grid;width:100%;aspect-ratio:var(--w)/var(--h);grid-template-columns:repeat(var(--w),minmax(0,1fr));user-select:none;-webkit-user-select:none;touch-action:manipulation}
-.cell{position:relative;outline:1.25px solid var(--line);outline-offset:-.6px;background:var(--paper);cursor:pointer;display:flex;align-items:center;justify-content:center}
-.cell.x{outline:0;background:transparent;cursor:default}
-.cell.sol{background:var(--sol)}
-.cell.word{background:var(--hl)}
-.cell.cur{background:var(--hi)}
-.cell .n{position:absolute;left:.8cqw;top:.4cqw;font-size:max(7.5px,calc(100cqw/var(--w)*.26));font-weight:700;line-height:1;color:var(--mute)}
-.cell .l{font-size:calc(100cqw/var(--w)*.58);padding-top:6%;font-weight:800;font-stretch:110%;line-height:1}
-.cell .s{position:absolute;right:.6cqw;bottom:.4cqw;font-size:max(7px,calc(100cqw/var(--w)*.22));font-weight:800;color:var(--solring);line-height:1}
-.cell.sol::after{content:'';position:absolute;width:56%;aspect-ratio:1;left:22%;top:57%;translate:0 -50%;border:1.5px solid var(--solring);border-radius:50%;opacity:.5;pointer-events:none}
-.cell.bad .l{color:var(--bad)}
-.cell.bad::before{content:'';position:absolute;left:12%;right:12%;top:50%;height:2px;background:var(--bad);transform:rotate(-35deg)}
-.cell.good .l{color:var(--good)}
-.cell.rev .l{color:var(--solring)}
-.solution{margin-top:14px;background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px}
-.solution h3{margin:0 0 6px;font-size:15px;font-weight:750}
-.solrow{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:4px;max-width:520px}
-.sbox{aspect-ratio:1;border:1.5px solid var(--solring);border-radius:6px;display:flex;align-items:center;justify-content:center;position:relative;font-weight:800;font-size:clamp(13px,3.2vw,21px);background:var(--sol)}
-.sbox i{position:absolute;left:3px;top:1px;font-style:normal;font-size:9px;font-weight:700;color:var(--solring)}
-.hint{color:var(--mute);font-size:14px;margin-top:12px}
-.loading{padding:60px 0;text-align:center;color:var(--mute)}
-.kbd{display:none}
-/* Ergebnis */
-.modal{position:fixed;inset:0;z-index:20;background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;padding:20px}
-.mcard{width:min(100%,400px);background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:24px;text-align:center;display:grid;gap:10px}
-.mcard .bigstars{font-size:48px;line-height:1;color:var(--gold);letter-spacing:4px}
-.mcard .bigstars i{font-style:normal;color:color-mix(in srgb,var(--mute) 35%,transparent)}
-.mcard .pts{font-size:15px;color:var(--mute)}
-.mcard .sw{font-weight:700;color:var(--solring)}
-.mbtns{display:grid;gap:8px;margin-top:6px}
-.mbtns .btn{height:46px}
-.mbtns .btn.p{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-@media(pointer:coarse){
- body.ingame{padding-bottom:calc(178px + env(safe-area-inset-bottom,0px))}
- .gridbox{max-width:min(100%,calc(100svh - 400px - env(safe-area-inset-bottom,0px)))}
- .btn{height:36px;padding:0 9px;font-size:13.5px}
- .tools{gap:6px}
- .cluebar{min-height:48px;padding:4px;margin-bottom:8px}.cluebar .nav{width:38px;height:38px}.cluebar .txt{font-size:15px}
- body.ingame .kbd{display:grid;gap:6px;position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--soft);border-top:1.5px solid var(--line);padding:8px max(6px,env(safe-area-inset-left,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-right,0px))}
- .kbd .r{display:grid;gap:5px}
- .kbd button{font-weight:750;font-size:19px;height:44px;border:0;border-radius:8px;background:var(--paper);box-shadow:0 1px 0 var(--line);touch-action:manipulation}
- .kbd button:active{background:var(--hi)}
- .kbd .wide{font-size:15px}
- .hint .desk{display:none}
-}
-@media(min-width:720px){.lvgrid{grid-template-columns:repeat(10,minmax(0,1fr))}.homebtns{grid-template-columns:1fr 1fr}}
-/* Handy quer: links das Gitter, rechts Leiste, Knöpfe, Frage, Lösungswort und Tastatur */
-@media(pointer:coarse) and (orientation:landscape) and (max-height:520px){
- body.ingame{padding-bottom:0}
- #game.wrap{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"g t" "g o" "g c" "g s" "g k";grid-template-rows:auto auto auto auto 1fr;column-gap:16px;row-gap:5px;max-width:none;min-height:100svh;padding-block:max(6px,env(safe-area-inset-top,0px)) 0;align-content:start}
- #game .gtop{grid-area:t;margin:0}
- #game .tools{grid-area:o;margin:0;flex-wrap:nowrap}
- #game .btn{height:32px;padding:0 7px;font-size:12.5px}
- #game .gtop .exit{height:32px}
- #game .cluebar{grid-area:c;margin:0;min-height:40px;padding:3px}
- #game .cluebar .nav{width:32px;height:32px}
- #game .cluebar .txt{font-size:13.5px}
- #game .gridbox{grid-area:g;width:calc(100svh - 12px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));max-width:52vw;margin:0}
- #game .solution{grid-area:s;margin:0;padding:5px 10px}
- #game .solution h3{display:none}
- #game .hint{display:none}
- body.ingame #game .kbd{grid-area:k;position:static;align-self:end;background:transparent;border:0;padding:4px 0 max(6px,env(safe-area-inset-bottom,0px))}
- #game .kbd button{height:32px;font-size:15px}
-}
-</style>
-
-</head>
-<body><title>Kreuzworträtsel Allgemeinwissen</title>
-<meta name="claude:search" content="Ein Kreuzworträtsel-Spiel mit Allgemeinwissen: Startbildschirm mit Quick Play für ein zufälliges Rätsel und 50 Leveln mit steigender Schwierigkeit. Man füllt verzahnte Wortkästchen, am Handy über eine eigene Bildschirmtastatur, holt Tipps und sammelt pro Level bis zu 150 Punkte und drei Sterne. Dazu läuft auf Wunsch generierte Lo-Fi-Musik. Auch bekannt als Crossword-Spiel oder Rätsel-App.">
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400..1000&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday – entspanntes Rätselspiel
@@ -326,6 +184,9 @@ h2{margin:0;font-size:24px;font-weight:850}
  #game .cluebar{height:56px}
 }
 </style>
+</head>
+<body>
+
 
 <div id="home" class="wrap home">
   <div class="brand"><div class="logo" aria-hidden="true" id="logo"></div>
@@ -1217,7 +1078,1496 @@ SUMO|3|Japanisches Ringen der Schwergewichte|Die Ringer heißen Rikishi
 FECHTEN|3|Kampfsport mit Florett, Degen oder Säbel|Treffer werden elektrisch gemeldet
 DRESSUR|3|Reitdisziplin mit Lektionen|Piaffe und Passage gehören dazu
 CURLING|3|Wintersport mit Besen und Steinen|Stammt aus Schottland
-ZEHNKAMPF|3|Mehrkampf über zwei Tage in der Leichtathletik|Der Sieger gilt als „König der Athleten“`.trim().split('\n').map(l=>{const[raw,t,clue,tip]=l.split('|');
+ZEHNKAMPF|3|Mehrkampf über zwei Tage in der Leichtathletik|Der Sieger gilt als „König der Athleten“
+AMSEL|1|Schwarzer Singvogel mit gelbem Schnabel|Singt oft frühmorgens auf Dächern
+SPATZ|1|Kleiner brauner Vogel, auch Sperling genannt|Lieber den in der Hand als die Taube auf dem Dach
+TAUBE|1|Vogel, Symbol des Friedens|Gurrt auf Stadtplätzen
+MÖWE|1|Kreischender Vogel an der Küste|Klaut gern Fischbrötchen
+SCHWAN|1|Weißer Wasservogel mit langem Hals|Im Märchen war er erst ein hässliches Entlein
+KRÄHE|1|Schwarzer, sehr kluger Rabenvogel|Hackt der anderen kein Auge aus
+SPECHT|1|Vogel, der an Baumstämme klopft|Hat einen besonders stoßfesten Schädel
+FALKE|1|Greifvogel, im Sturzflug das schnellste Tier|Erreicht über 300 km/h
+GEIER|1|Aasfressender Greifvogel|Kreist über der Savanne
+PFAU|1|Vogel mit prächtigen Schwanzfedern|Das Männchen schlägt ein Rad
+FLAMINGO|1|Rosa Vogel, der oft auf einem Bein steht|Die Farbe kommt vom Futter
+TUKAN|1|Tropenvogel mit riesigem buntem Schnabel|Lebt in Südamerika
+HUMMEL|1|Dicke, pelzige Verwandte der Biene|Brummt schon im Frühjahr
+WESPE|1|Gelb-schwarzes Insekt, das gern Kuchen mag|Kommt im Spätsommer zum Grillen
+MÜCKE|1|Insekt, das nachts sticht und summt|Aus ihr macht man sprichwörtlich einen Elefanten
+FLIEGE|1|Lästiges Insekt, auch eine Krawattenform|Sitzt gern auf dem Essen
+LIBELLE|1|Insekt mit vier schillernden Flügeln|Kann in der Luft stehen bleiben
+KÄFER|1|Insekt mit harten Flügeldecken|Auch Spitzname eines VW-Klassikers
+RAUPE|1|Larve eines Schmetterlings|Im Bilderbuch ist sie nimmersatt
+GRILLE|1|Insekt, das im Sommer zirpt|Das Heimchen ist eine Art davon
+OTTER|1|Wassermarder mit dichtem Fell|Fisch- oder See-
+DACHS|1|Waldtier mit schwarz-weißem Kopf|Gräbt einen großen Bau
+MARDER|1|Raubtier, das gern Autokabel anknabbert|Stein- oder Baum-
+HAMSTER|1|Nagetier mit dicken Backentaschen|Läuft nachts im Rad
+RATTE|1|Großes Nagetier mit langem Schwanz|Verlässt angeblich das sinkende Schiff
+KANINCHEN|1|Kleiner Verwandter des Hasen, beliebtes Haustier|Lebt in unterirdischen Bauten
+HIRSCH|1|Waldtier mit großem Geweih|König des Waldes
+ELCH|1|Größte Hirschart der Welt|Warnschilder in Schweden
+LUCHS|1|Wildkatze mit Pinselohren|Hat sprichwörtlich scharfe Augen
+LEOPARD|1|Gefleckte Großkatze, die auf Bäume klettert|Schleppt Beute in Astgabeln
+JAGUAR|1|Größte Raubkatze Amerikas|Auch eine britische Automarke
+PUMA|1|Raubkatze Amerikas, auch Sportmarke|Berglöwe
+HYÄNE|1|Afrikanisches Raubtier, das zu lachen scheint|Aasfresser in der Savanne
+GORILLA|1|Größter Menschenaffe|Das Familienoberhaupt heißt Silberrücken
+SCHIMPANSE|1|Menschenaffe, unser nächster Verwandter|Jane Goodall erforschte sie
+ORANGUTAN|1|Rothaariger Menschenaffe aus Borneo|Name heißt „Waldmensch“
+FLEDERMAUS|1|Säugetier, das fliegen kann|Orientiert sich per Ultraschall
+MAULWURF|1|Fast blinder Gräber unter der Wiese|Hinterlässt Erdhügel
+WASCHBÄR|1|Kleiner Bär mit Gesichtsmaske|Aus Nordamerika eingewandert
+EISBÄR|1|Weißes Raubtier der Arktis|Knut war ein berühmter in Berlin
+WALROSS|1|Robbe mit langen Stoßzähnen|Lebt im Nordpolarmeer
+SEEHUND|1|Robbe im Wattenmeer|Junge Heuler werden aufgepäppelt
+HERING|1|Silbriger Schwarmfisch, oft eingelegt|Matjes
+FORELLE|1|Fisch aus klaren Bächen, Lied von Schubert|Bach- oder Regenbogen-
+LACHS|1|Fisch, der flussaufwärts springt|Rosa Filet
+KARPFEN|1|Teichfisch, traditionelles Silvesteressen|Eine Schuppe gehört ins Portemonnaie
+THUNFISCH|1|Großer Meeresfisch, oft aus der Dose|Auf der Pizza Tonno
+HUMMER|1|Meereskrebs mit großen Scheren|Wird beim Kochen rot
+KRABBE|1|Meerestier, das seitwärts läuft|Gibt es auf dem Brötchen an der Nordsee
+MUSCHEL|1|Meerestier in zwei Schalen|Manchmal steckt eine Perle darin
+KRÖTE|1|Warzige Verwandte des Froschs|Wandert im Frühjahr über Straßen
+MOLCH|1|Lurch mit Schwanz, lebt im Teich|Berg- oder Kamm-
+ESEL|1|Grautier, das „I-Ah“ ruft|Gilt als stur
+PONY|1|Kleines Pferd|Auch eine Frisur
+STIER|1|Männliches Rind|Sternzeichen im Mai
+OCHSE|1|Kastrierter Stier, früher Zugtier|Steht wie einer vorm Berg
+TRUTHAHN|1|Großer Vogel, typisch für Thanksgiving|Pute
+HAHN|1|Männliches Huhn|Kräht am Morgen
+KÜKEN|1|Junges Huhn|Schlüpft aus dem Ei
+LAMM|1|Junges Schaf|Beliebter Osterbraten
+WELPE|1|Junger Hund|Tollpatschiger Vierbeiner
+DACKEL|1|Hund mit langem Körper und kurzen Beinen|Auch Teckel genannt
+PUDEL|1|Lockiger Hund|Des … Kern (Faust)
+KOBRA|1|Giftschlange, die ihren Hals spreizt|Tanzt beim Schlangenbeschwörer
+PYTHON|1|Würgeschlange, auch Programmiersprache|Monty …
+LEGUAN|1|Große Echse, oft grün|Lebt in Mittelamerika
+CHAMÄLEON|1|Echse, die ihre Farbe wechselt|Augen bewegen sich getrennt
+SKORPION|1|Spinnentier mit Giftstachel am Schwanz|Sternzeichen im November
+SPINAT|1|Grünes Blattgemüse, Popeyes Kraftfutter|Angeblich voller Eisen
+BROKKOLI|1|Grünes Gemüse mit kleinen Röschen|Verwandt mit Blumenkohl
+PAPRIKA|1|Gemüse in Rot, Gelb und Grün|Auch ein Gewürzpulver
+ERBSE|1|Kleine grüne Kugel aus der Schote|Die Prinzessin auf der …
+BOHNE|1|Hülsenfrucht, auch beim Kaffee|„Nicht die …!“
+LINSE|1|Hülsenfrucht, auch in Brille und Kamera|Schwäbisch mit Spätzle
+MAIS|1|Gelbe Körner am Kolben|Popcorn wird daraus
+REIS|1|Getreide, Grundnahrung in Asien|Wächst auf überfluteten Feldern
+KÜRBIS|1|Großes orangefarbenes Gemüse|Zu Halloween geschnitzt
+SALAT|1|Grüne Beilage aus Blättern|Eisberg- oder Kopf-
+RADIESCHEN|1|Kleine rote scharfe Knolle|Man sieht sie sich von unten an
+SPARGEL|1|Weißes Frühlingsgemüse|Stangen mit Sauce hollandaise
+LAUCH|1|Langes Zwiebelgemüse, auch Porree|Weißer Schaft, grüne Blätter
+INGWER|1|Scharfe Knolle für Tee|Hilft angeblich gegen Erkältung
+PFIRSICH|1|Saftige Sommerfrucht mit samtiger Haut|Nektarine ist die glatte Schwester
+PFLAUME|1|Lila Steinobst|Die Zwetschge ist eine Art davon
+APRIKOSE|1|Orangefarbenes Steinobst, in Österreich Marille|Gefüllt im Knödel
+BIRNE|1|Obst, auch Form der Glühlampe|Williams Christ
+MANGO|1|Tropische Frucht mit großem Kern|Süß, saftig, orange
+ORANGE|1|Zitrusfrucht, auch Apfelsine|Saft zum Frühstück
+HIMBEERE|1|Rote Beere mit feinen Härchen|Wächst an stacheligen Ruten
+BLAUBEERE|1|Kleine dunkle Waldbeere|Färbt die Zunge
+FEIGE|1|Süße Frucht mit vielen Kernen|Ihr Blatt bedeckte Adam
+DATTEL|1|Süße Frucht einer Palme|Kommt aus der Wüste
+NUSS|1|Frucht mit harter Schale|Eine harte … zu knacken
+MANDEL|1|Steinfrucht, gebrannt auf dem Jahrmarkt|Marzipan wird daraus gemacht
+ERDNUSS|1|Hülsenfrucht, die als Butter aufs Brot kommt|Wächst unter der Erde
+OLIVE|1|Frucht, aus der Öl gepresst wird|Grün oder schwarz
+SENF|1|Gelbe Würzpaste zur Wurst|Seinen … dazugeben
+KETCHUP|1|Rote Sauce aus Tomaten|Zu Pommes
+ESSIG|1|Saure Würze für Salat|„Damit ist es …“
+MARMELADE|1|Fruchtaufstrich fürs Brötchen|Konfitüre
+JOGHURT|1|Gesäuerte Milch im Becher|Mit Früchten oder Natur
+SAHNE|1|Fetter Teil der Milch, geschlagen auf der Torte|Das … häubchen
+TORTE|1|Mehrstöckiger Kuchen|Schwarzwälder Kirsch
+KEKS|1|Kleines trockenes Gebäck|Jemandem auf den … gehen
+BONBON|1|Süßigkeit zum Lutschen|Oft einzeln in Papier gewickelt
+GUMMIBÄR|1|Fruchtgummi in Tierform|Bunt aus der Tüte
+LAKRITZ|1|Schwarze Süßigkeit aus Süßholz|Liebt man oder hasst man
+MARZIPAN|1|Süße Masse aus Mandeln|Lübecker Spezialität
+PUDDING|1|Süße Speise aus Milch|Vanille oder Schoko
+CREPE|1|Dünner französischer Pfannkuchen|Mit Nutella vom Stand
+LASAGNE|1|Italienischer Nudelauflauf in Schichten|Garfields Lieblingsessen
+SPAGHETTI|1|Lange dünne Nudeln|Mit Bolognese
+BURGER|1|Brötchen mit Fleischpatty|Fast Food
+HOTDOG|1|Würstchen im Brötchen|Amerikanischer Snack
+POMMES|1|Frittierte Kartoffelstäbchen|Rot-weiß
+SCHNITZEL|1|Paniertes Fleisch, Wiener Art|Mit Zitronenscheibe
+GULASCH|1|Ungarischer Fleischeintopf mit Paprika|Kommt bei der Bundeswehr aus der Kanone
+TACO|1|Mexikanischer gefüllter Maisfladen|… Tuesday
+BRATWURST|1|Gegrillte Wurst, etwa Thüringer Art|Vom Rost
+SAUERKRAUT|1|Vergorener Weißkohl|Gilt im Ausland als typisch deutsch
+KNÖDEL|1|Runde Kloß-Beilage|Bayerisch zum Schweinebraten
+SUPPE|1|Flüssiges Gericht aus dem tiefen Teller|Wer sie sich einbrockt, muss sie auslöffeln
+TOAST|1|Geröstetes Weißbrot|Auch ein Trinkspruch
+WASSER|1|Farblose Flüssigkeit, H2O|Steht einem bis zum Hals
+LIMONADE|1|Süßes Erfrischungsgetränk|Kurz Limo
+SAFT|1|Getränk aus gepresstem Obst|Ohne … und Kraft
+BIER|1|Getränk aus Hopfen und Malz|Maß auf dem Oktoberfest
+WEIN|1|Getränk aus vergorenen Trauben|Rot, weiß oder rosé
+SEKT|1|Prickelnder Wein zum Anstoßen|Korken knallt an Silvester
+CAPPUCCINO|1|Kaffee mit Milchschaum|Italienischer Klassiker
+TISCH|1|Möbel mit Platte und Beinen|Am runden …
+SCHRANK|1|Möbel für Kleider|Nicht alle Tassen im …
+REGAL|1|Möbel mit Brettern für Bücher|Billy ist ein berühmtes
+TEPPICH|1|Bodenbelag aus Stoff|Etwas darunter kehren
+KISSEN|1|Weiches Polster für den Kopf|Liegt auf dem Bett oder Sofa
+DECKE|1|Hält im Bett warm|Auch oben im Zimmer
+TASSE|1|Gefäß mit Henkel für Kaffee|Nicht alle im Schrank haben
+TELLER|1|Flaches Geschirr fürs Essen|Über seinen Rand schauen
+GABEL|1|Besteck mit Zinken|Messer, …, Schere, Licht
+LÖFFEL|1|Besteck für Suppe|Den … abgeben
+MESSER|1|Besteck zum Schneiden|Hat eine Klinge
+TOPF|1|Kochgefäß mit Deckel|Steht auf dem Herd
+PFANNE|1|Flaches Kochgerät zum Braten|Jemanden in die … hauen
+HERD|1|Küchengerät mit Kochplatten|Eigener … ist Goldes wert
+OFEN|1|Gerät zum Backen|Hinter dem … hervorlocken
+BESEN|1|Gerät zum Fegen|Hexen fliegen darauf
+EIMER|1|Gefäß mit Henkel zum Wassertragen|Alles im …
+SEIFE|1|Reinigt die Hände mit Schaum|Stück am Waschbecken
+HANDTUCH|1|Zum Abtrocknen nach dem Duschen|Das … werfen
+KAMM|1|Zinken für die Haare|Alle über einen … scheren
+SCHUBLADE|1|Herausziehbares Fach im Schrank|Gibt's auch im Denken
+VORHANG|1|Stoff vor dem Fenster|Im Theater: … auf!
+SESSEL|1|Gepolsterter Einzelsitz|Fernseh- oder Ohren-
+KAMIN|1|Offene Feuerstelle im Wohnzimmer|Der Weihnachtsmann kommt hindurch
+TÜR|1|Durch sie betritt man den Raum|Mit ihr ins Haus fallen
+DACH|1|Oberster Teil des Hauses|Unter … und Fach
+KELLER|1|Raum unter dem Haus|Leichen darin haben
+BALKON|1|Plattform vor der Wohnung|Julia stand dort oben
+GARAGE|1|Raum fürs Auto|Steve Jobs startete in einer
+ZELT|1|Unterkunft aus Stoff beim Camping|Heringe halten es fest
+BRÜCKE|1|Überführung über einen Fluss|Alle hinter sich abbrechen
+TURM|1|Hohes, schmales Bauwerk|In Pisa steht er schief
+KIRCHE|1|Gotteshaus mit Glockenturm|Sie im Dorf lassen
+SCHULE|1|Ort zum Lernen für Kinder|Pausenhof und Klassenzimmer
+BAHNHOF|1|Hier halten die Züge|Nur … verstehen
+FLUGHAFEN|1|Hier starten Flugzeuge|Terminal und Gate
+HAFEN|1|Anlegestelle für Schiffe|Hamburg hat einen großen
+MUSEUM|1|Ausstellungshaus für Kunst und Geschichte|Der Louvre ist eins
+KINO|1|Hier laufen Filme auf großer Leinwand|Popcorn im Dunkeln
+THEATER|1|Bühne für Schauspiel|„Mach kein …!“
+BIBLIOTHEK|1|Bücherei|Hier ist es still
+RATHAUS|1|Sitz der Stadtverwaltung|Der Bürgermeister arbeitet dort
+KLINIK|1|Krankenhaus|Notaufnahme
+APOTHEKE|1|Hier gibt es Medikamente|Rotes A als Zeichen
+MARKT|1|Platz zum Einkaufen unter freiem Himmel|Wochen- oder Weihnachts-
+SPIELPLATZ|1|Ort mit Rutsche und Schaukel|Sandkasten inklusive
+KNIE|1|Gelenk in der Mitte des Beins|Weich werden vor Angst
+ELLBOGEN|1|Gelenk am Arm|Damit drängelt man sich vor
+SCHULTER|1|Verbindet Arm mit Rumpf|Jemandem die kalte … zeigen
+FINGER|1|Fünf davon an jeder Hand|Lange … machen
+DAUMEN|1|Dickster Finger|Ihn drücken bringt Glück
+FUß|1|Körperteil am Ende des Beins|Hat fünf Zehen
+ZEHE|1|Glied am Fuß|Auf ihren Spitzen schleichen
+HAAR|1|Wächst auf dem Kopf|Es in der Suppe finden
+STIRN|1|Oberer Teil des Gesichts|Jemandem die … bieten
+WANGE|1|Backe im Gesicht|Die andere hinhalten
+LIPPE|1|Rand des Mundes|Eine dicke … riskieren
+NIERE|1|Organ, das das Blut filtert|Paarig und bohnenförmig
+KNOCHEN|1|Hartes Teil des Skeletts|Der Hund vergräbt ihn
+MUSKEL|1|Gewebe, das sich zusammenzieht|Der Bizeps ist einer
+NABEL|1|Narbe in der Bauchmitte|… der Welt
+RÜCKEN|1|Hintere Seite des Rumpfes|Jemandem den … stärken
+HALS|1|Verbindet Kopf und Rumpf|… über Kopf
+REGEN|1|Wasser, das vom Himmel fällt|Vom … in die Traufe
+GEWITTER|1|Unwetter mit Blitz und Donner|Lieber im Auto sitzen
+TORNADO|1|Wirbelsturm|Windhose
+ORKAN|1|Sturm der höchsten Windstärke|Windstärke 12
+FROST|1|Temperaturen unter null|Eisblumen am Fenster
+BERG|1|Hohe Erhebung im Gelände|Über den … sein
+FLUSS|1|Fließendes Gewässer|Der Rhein ist einer
+MEER|1|Große Salzwasserfläche|Die Ostsee ist eins
+KÜSTE|1|Grenze zwischen Land und Meer|Hier steht der Leuchtturm
+WELLE|1|Wogende Bewegung im Wasser|Surfer reiten sie
+STEIN|1|Harter Brocken|Mir fällt einer vom Herzen
+SAND|1|Körnchen am Strand|Jemandem … in die Augen streuen
+MOOS|1|Grünes Polster auf Steinen|Auch Slang für Geld
+FARN|1|Urtümliche Pflanze mit Wedeln|Wächst im schattigen Wald
+EFEU|1|Kletterpflanze an Hauswänden|Immergrün
+BIRKE|1|Baum mit weißer Rinde|Wird oft als Maibaum aufgestellt
+BUCHE|1|Laubbaum mit glatter grauer Rinde|Ihre Früchte heißen Eckern
+LINDE|1|Baum mit herzförmigen Blättern|Daraus macht man Blütentee
+KASTANIE|1|Baum mit glänzenden braunen Früchten|Kinder basteln Figuren daraus
+AHORN|1|Baum mit gezacktem Blatt|Auf Kanadas Flagge
+WEIDE|1|Baum am Ufer, auch Grasland für Kühe|Trauer- oder Kopf-
+LILIE|1|Weiße Blume, Symbol der Reinheit|Wappenblume Frankreichs
+NELKE|1|Blume, auch Gewürz|Rote gibt es zum 1. Mai
+VEILCHEN|1|Kleine lila Frühlingsblume, auch blaues Auge|Gilt als bescheiden
+MOHN|1|Rote Feldblume|Seine Samen kommen aufs Brötchen
+LÖWENZAHN|1|Gelbe Wiesenblume, später Pusteblume|Kaninchen fressen ihn gern
+ORCHIDEE|1|Edle exotische Topfblume|Kann monatelang blühen
+KLEE|1|Pflanze mit drei Blättern|Mit vier Blättern bringt er Glück
+BAMBUS|1|Riesiges Gras, Pandafutter|Wächst extrem schnell
+BAUER|1|Landwirt|Die dümmsten haben die dicksten Kartoffeln
+FISCHER|1|Beruf mit Netz und Boot|Fängt Hering und Kabeljau
+MALER|1|Streicht Wände oder Bilder|Pinsel und Farbe
+SCHNEIDER|1|Näht Kleidung|Er nimmt Maß
+TISCHLER|1|Baut Möbel aus Holz|Schreiner
+GÄRTNER|1|Pflegt Pflanzen beruflich|Den Bock zum … machen
+RICHTER|1|Fällt das Urteil im Prozess|Trägt eine Robe
+ANWALT|1|Vertritt Mandanten vor Gericht|Jurist
+SOLDAT|1|Angehöriger einer Armee|Trägt Uniform
+MATROSE|1|Seemann auf einem Schiff|Heuert im Hafen an
+KELLNER|1|Bedient im Restaurant|Freut sich über Trinkgeld
+POSTBOTE|1|Bringt Briefe nach Hause|Gelbe Tasche
+TIERARZT|1|Doktor für Haustiere|Veterinär
+ZAHNARZT|1|Bohrt Löcher in Zähne|Halbjährlich zur Kontrolle
+FÖRSTER|1|Kümmert sich um den Wald|Grüne Kleidung und Jägerhut
+METZGER|1|Verkauft Fleisch und Wurst|Fleischer
+SÄNGER|1|Beruf mit der Stimme|Steht auf der Bühne
+TÄNZER|1|Bewegt sich beruflich zur Musik|Ballett oder Hip-Hop
+ZAUBERER|1|Zieht Kaninchen aus dem Hut|Magier
+JOURNALIST|1|Schreibt Artikel für die Zeitung|Reporter
+FOTOGRAF|1|Macht Bilder beruflich|Kamera und Blitz
+PRINZ|1|Sohn eines Königs|Der Froschkönig verwandelt sich in einen
+PRINZESSIN|1|Königstochter|Auf der Erbse
+KAPITÄN|1|Kommandiert ein Schiff|Geht als Letzter von Bord
+MÖNCH|1|Mann im Kloster|Trägt eine Kutte
+NONNE|1|Frau im Kloster|Wird Schwester genannt
+PAPST|1|Oberhaupt der katholischen Kirche|Wohnt im Vatikan
+SKIFAHREN|1|Wintersport auf zwei Brettern|Abfahrt und Lift
+REITEN|1|Sport auf dem Pferd|Sattel und Steigbügel
+RUDERN|1|Sport im Boot mit Riemen|Der Achter ist die Königsklasse
+SEGELN|1|Fahren mit Windkraft auf dem Wasser|Regatta
+TURNEN|1|Sport an Reck und Barren|Bodenübung
+BOWLING|1|Kugelsport mit zehn Pins|Strike
+KEGELN|1|Kugelsport mit neun Figuren|Alle Neune
+RINGEN|1|Kampfsport, bei dem man den Gegner auf die Matte drückt|Griechisch-römisch
+DOPING|1|Verbotene Leistungssteigerung im Sport|Wird kontrolliert
+TORWART|1|Steht im Fußball zwischen den Pfosten|Keeper
+TRIKOT|1|Sporthemd mit Nummer|Fans tragen es im Stadion
+WEITSPRUNG|1|Leichtathletik: Anlauf und Absprung in die Sandgrube|Weltrekord fast 9 Meter
+HOCHSPRUNG|1|Leichtathletik über eine Latte|Fosbury-Flop
+SPEER|1|Wurfgerät in der Leichtathletik|Spitz und lang
+SKAT|1|Deutsches Kartenspiel zu dritt|Reizen
+POKER|1|Kartenspiel mit Bluff|Royal Flush
+JOKER|1|Spielkarte, die alles ersetzt|Batmans Gegenspieler
+MEMORY|1|Spiel, bei dem man Kartenpaare sucht|Gedächtnistraining
+JENGA|1|Spiel mit einem Turm aus Holzklötzen|Bloß nicht umwerfen
+KREISEL|1|Spielzeug, das sich dreht|Tanzt auf der Spitze
+SCHAUKEL|1|Spielgerät zum Hin- und Herschwingen|Auf dem Spielplatz
+RUTSCHE|1|Spielgerät zum Hinabgleiten|Im Spaßbad oft mit Wasser
+MURMEL|1|Kleine Glaskugel zum Spielen|Klicker
+PUPPE|1|Spielfigur zum Anziehen|Barbie ist eine
+BAYERN|1|Größtes deutsches Bundesland|Weißwurst und Lederhose
+SACHSEN|1|Bundesland mit Hauptstadt Dresden|Leipzig liegt dort
+HESSEN|1|Bundesland mit Frankfurt|Wiesbaden ist Hauptstadt
+STUTTGART|1|Hauptstadt Baden-Württembergs|Mercedes und Porsche
+FRANKFURT|1|Bankenstadt am Main|Mainhattan
+LEIPZIG|1|Messestadt in Sachsen|Montagsdemos 1989
+BREMEN|1|Hansestadt mit Stadtmusikanten|Kleinstes Bundesland
+NÜRNBERG|1|Fränkische Stadt mit Christkindlesmarkt|Lebkuchen
+HEIDELBERG|1|Stadt mit berühmter Schlossruine am Neckar|Älteste Uni Deutschlands
+SYLT|1|Nördlichste deutsche Insel|Westerland
+RÜGEN|1|Größte deutsche Insel|Kreidefelsen
+HARZ|1|Mittelgebirge mit dem Brocken|In der Walpurgisnacht tanzen die Hexen
+ENGLAND|1|Landesteil Großbritanniens mit London|Three Lions
+IRLAND|1|Grüne Insel|Kleeblatt
+DÄNEMARK|1|Nördlicher Nachbar Deutschlands|Lego kommt von dort
+HOLLAND|1|Umgangssprachlich für die Niederlande|Tulpen und Windmühlen
+BELGIEN|1|Land der Pralinen und Waffeln|Brüssel
+RUSSLAND|1|Flächenmäßig größtes Land der Erde|Moskau
+TÜRKEI|1|Land zwischen Europa und Asien|Istanbul
+CHILE|1|Langes, schmales Land in Südamerika|Santiago
+NORDPOL|1|Nördlichster Punkt der Erde|Der Weihnachtsmann wohnt angeblich dort
+SÜDPOL|1|Südlichster Punkt der Erde|Amundsen kam zuerst an
+ANTARKTIS|1|Eiskontinent im Süden|Pinguine
+PAZIFIK|1|Größter Ozean|Stiller Ozean
+BARCELONA|1|Stadt der Sagrada Família|Katalonien
+DUBAI|1|Stadt mit dem höchsten Gebäude der Welt|Burj Khalifa
+TORONTO|1|Größte Stadt Kanadas|CN Tower
+CHICAGO|1|Windige Stadt am Michigansee|Al Capone
+MIAMI|1|Stadt in Florida mit Strand|South Beach
+LASVEGAS|1|Glücksspielstadt in der Wüste Nevadas|Casinos
+ALASKA|1|Größter US-Bundesstaat|Von Russland gekauft
+FLORIDA|1|US-Sonnenstaat mit Orlando|Cape Canaveral
+HEIDI|1|Mädchen auf der Alm|Großvater Alm-Öhi
+PIPPI|1|Mädchen mit roten Zöpfen von Astrid Lindgren|Langstrumpf
+MAJA|1|Biene aus der Zeichentrickserie|Freund Willi
+BAMBI|1|Rehkitz von Disney|Klopfer ist sein Freund
+DUMBO|1|Elefant mit riesigen Ohren|Fliegt bei Disney
+SIMBA|1|Löwe im König der Löwen|Mufasas Sohn
+ELSA|1|Eiskönigin bei Disney|Lass jetzt los
+OLAF|1|Schneemann in Die Eiskönigin|Liebt warme Umarmungen
+ARIELLE|1|Kleine Meerjungfrau bei Disney|Sebastian ist ihr Freund
+BALU|1|Bär im Dschungelbuch|Probier's mal mit Gemütlichkeit
+MOGLI|1|Junge im Dschungelbuch|Bei den Wölfen aufgewachsen
+GARFIELD|1|Faule orangefarbene Comic-Katze|Hasst Montage
+SNOOPY|1|Hund von Charlie Brown|Beagle auf der Hütte
+OBELIX|1|Dicker Gallier mit Hinkelstein|Als Kind in den Zaubertrank gefallen
+LUCKYLUKE|1|Cowboy, der schneller zieht als sein Schatten|Jolly Jumper
+SPONGEBOB|1|Schwamm aus Bikini Bottom|Wohnt in einer Ananas
+PIKACHU|1|Gelbes Elektro-Pokémon|Pika pika
+GANDALF|1|Zauberer im Herrn der Ringe|Du kommst nicht vorbei
+FRODO|1|Hobbit mit dem Ring|Beutlin
+YODA|1|Grüner Jedi-Meister|Spricht verdreht
+DARTHVADER|1|Bösewicht in Star Wars mit schwarzer Maske|Ich bin dein Vater
+ZORRO|1|Maskierter Held mit Z-Zeichen|Degen
+WINNETOU|1|Apachenhäuptling bei Karl May|Old Shatterhand
+GRINCH|1|Grüner Weihnachtsmuffel|Stahl das Fest
+RUDOLPH|1|Rentier mit roter Nase|Zieht den Schlitten des Weihnachtsmanns
+NIKOLAUS|1|Füllt am 6. Dezember die Stiefel|Knecht Ruprecht begleitet ihn
+OSTERHASE|1|Versteckt bunte Eier|Langohr im Frühling
+GELD|1|Zahlungsmittel aus Münzen und Scheinen|Zeit ist …
+MÜNZE|1|Hartgeld|Kopf oder Zahl
+KRONE|1|Kopfschmuck eines Königs|Auch Währung in Dänemark
+SCHATZ|1|Verborgener Reichtum|Auch Kosename
+LANDKARTE|1|Zeigt Länder und Straßen auf Papier|Maßstab und Legende
+ATLAS|1|Buch voller Landkarten|Titan, der den Himmel trägt
+GLOBUS|1|Kugel mit Weltkarte|Dreht sich
+FERNSEHER|1|Gerät für Filme und Nachrichten|Glotze
+RADIO|1|Gerät für Musik und Nachrichten|UKW
+KAMERA|1|Gerät zum Fotografieren|Selfie
+LAPTOP|1|Tragbarer Computer|Notebook
+TABLET|1|Flacher Computer mit Touchscreen|iPad
+DRUCKER|1|Bringt Dokumente aufs Papier|Papierstau
+TASTATUR|1|Eingabegerät mit Buchstaben|QWERTZ
+BATTERIE|1|Energiespeicher in der Fernbedienung|AA oder AAA
+SCHRAUBE|1|Wird mit dem Dreher festgezogen|Eine lockere haben
+NAGEL|1|Wird mit dem Hammer eingeschlagen|Ihn auf den Kopf treffen
+SÄGE|1|Werkzeug mit Zähnen für Holz|Fuchsschwanz
+LEITER|1|Steiggerät mit Sprossen|Auch Chef einer Abteilung
+SEIL|1|Dicker Strick|Tauziehen
+KETTE|1|Glieder aneinander, auch Schmuck|Das Fahrrad hat eine
+RING|1|Schmuck am Finger|Herr der …e
+TASCHE|1|Behälter zum Tragen|Hand- oder Hosen-
+RUCKSACK|1|Tasche für den Rücken|Zum Wandern
+MANTEL|1|Warmes Kleidungsstück über allem|Trenchcoat
+JACKE|1|Kleidungsstück für draußen|Das ist … wie Hose
+HOSE|1|Kleidungsstück für die Beine|Jeans
+KLEID|1|Einteiliges Gewand für Frauen|Abendrobe
+ROCK|1|Kleidungsstück, auch Musikrichtung|Mini- oder Hard-
+SCHAL|1|Wärmt den Hals|Fanartikel
+MÜTZE|1|Kopfbedeckung im Winter|Pudel-
+HANDSCHUH|1|Wärmt die Finger|Ihn hinwerfen heißt herausfordern
+STIEFEL|1|Hoher Schuh|Der Nikolaus füllt ihn
+KRAWATTE|1|Schlips|Zum Anzug
+SOCKE|1|Strumpf für den Fuß|Verschwindet in der Waschmaschine
+PULLOVER|1|Warmes Oberteil aus Wolle|Rollkragen
+UNIFORM|1|Dienstkleidung|Polizei und Soldaten tragen sie
+BIKINI|1|Zweiteiliger Badeanzug|Benannt nach einem Atoll
+GLAS|1|Durchsichtiges Material, auch Trinkgefäß|Wer darin sitzt, sollte nicht mit Steinen werfen
+PAPIER|1|Material für Bücher und Briefe|Ist geduldig
+HOLZ|1|Material aus Bäumen|Auf … klopfen
+FARBE|1|Rot, Blau oder Grün|Pinsel und Eimer
+LILA|1|Farbe zwischen Rot und Blau|Violett
+TÜRKIS|1|Blaugrüne Farbe, auch Schmuckstein|Karibikmeer
+WOCHE|1|Sieben Tage|Montag bis Sonntag
+MONTAG|1|Erster Tag der Woche|Garfield hasst ihn
+FREITAG|1|Letzter Arbeitstag der Woche|Robinsons Gefährte
+JANUAR|1|Erster Monat des Jahres|Neujahr
+DEZEMBER|1|Monat mit Weihnachten|Letzter Monat
+MORGEN|1|Tageszeit nach dem Aufwachen|Auch der nächste Tag
+ABEND|1|Tageszeit vor der Nacht|Feier-
+STUNDE|1|Sechzig Minuten|Die … der Wahrheit
+SEKUNDE|1|Kurze Zeiteinheit|Sechzig ergeben eine Minute
+DUTZEND|1|Zwölf Stück|Ein … Eier
+MILLION|1|Tausend mal tausend|Wer wird …är?
+DREIECK|1|Form mit drei Ecken|Bermuda-
+KREIS|1|Runde Form ohne Ecken|Teufels-
+KUGEL|1|Runde Form, auch Eisportion|Kristall- oder Disco-
+QUADRAT|1|Viereck mit gleichen Seiten|Hoch zwei
+LIEBE|1|Gefühl für den Partner|Macht blind
+GLÜCK|1|Hat, wer ein vierblättriges Kleeblatt findet|Hans im …
+ANGST|1|Gefühl bei Gefahr|Hasenfuß
+TRAUM|1|Erlebnis im Schlaf|Alb-
+WITZ|1|Lustige kurze Geschichte|Pointe
+HOCHZEIT|1|Feier der Eheschließung|Polterabend
+URLAUB|1|Freie Zeit zum Verreisen|Ferien
+REISE|1|Fahrt in die Ferne|Mit Koffer und Ticket
+POST|1|Bringt Briefe und Pakete|Gelbes Logo
+PAKET|1|Verpackte Sendung|Liegt beim Nachbarn
+BRIEFMARKE|1|Kleines Bild zum Frankieren|Blaue Mauritius
+GESPENST|1|Spukgestalt mit weißem Laken|Huuuh!
+ZAUBERSTAB|1|Werkzeug von Hexen und Magiern|Abrakadabra
+ENGEL|1|Himmlisches Wesen mit Flügeln|Schutz-
+TEUFEL|1|Gestalt mit Hörnern und Dreizack|Wenn man von ihm spricht …
+MONSTER|1|Furchterregendes Ungeheuer|Krümel-
+SAURIER|1|Urzeitechse|Jurassic Park
+ALIEN|1|Außerirdisches Wesen|E.T. ist einer
+KOMÖDIE|1|Lustiges Theaterstück oder Film|Gegenteil von Tragödie
+CHOR|1|Gruppe von Sängern|Kirchen- oder Knaben-
+BAND|1|Musikgruppe|Gitarre, Bass, Schlagzeug
+KONZERT|1|Musikaufführung|Bühne und Publikum
+DISCO|1|Tanzlokal mit Musik|Glitzerkugel an der Decke
+LIED|1|Gesungenes Musikstück|Ein … davon singen können
+AKKORDEON|1|Ziehharmonika|Schifferklavier
+TROMMEL|1|Schlaginstrument mit Fell|Bum bum
+XYLOPHON|1|Instrument mit Holzstäben|Steht für X im Kinder-ABC
+CELLO|1|Großes Streichinstrument zwischen den Knien|Bachs Suiten
+SAXOPHON|1|Blasinstrument im Jazz|Aus Messing, trotzdem Holzbläser
+TUBA|1|Tiefstes Blechblasinstrument|Blaskapelle
+NEAPEL|2|Italienische Stadt am Vesuv|Die Pizza Margherita stammt von hier
+VESUV|2|Vulkan, der Pompeji zerstörte|Am Golf von Neapel
+FLORENZ|2|Toskanische Stadt der Medici|Dom mit Brunelleschi-Kuppel
+MAILAND|2|Modestadt Italiens|Opernhaus Scala
+TURIN|2|Italienische Stadt mit dem berühmten Grabtuch|Fiat
+SEVILLA|2|Andalusische Stadt des Flamenco|Der Barbier von …
+GRANADA|2|Andalusische Stadt am Fuß der Sierra Nevada|Alhambra
+VALENCIA|2|Spanische Stadt, Heimat der Paella|Orangen
+PORTO|2|Zweitgrößte Stadt Portugals am Douro|Süßer Wein trägt ihren Namen
+MARSEILLE|2|Französische Hafenstadt am Mittelmeer|Bouillabaisse
+LYON|2|Französische Gourmetstadt an Rhône und Saône|Paul Bocuse
+NIZZA|2|Stadt an der Côte d'Azur|Promenade des Anglais
+BORDEAUX|2|Französische Weinregion und Stadt|Rotwein
+ZÜRICH|2|Größte Stadt der Schweiz|Bahnhofstrasse
+GENF|2|Schweizer Stadt am Lac Léman|UNO und Rotes Kreuz
+BASEL|2|Schweizer Stadt am Dreiländereck|Fasnacht
+SALZBURG|2|Mozarts Geburtsstadt|Festspiele
+INNSBRUCK|2|Tiroler Hauptstadt|Goldenes Dachl
+KRAKAU|2|Polnische Stadt mit dem Wawel|Alte Königsstadt
+DANZIG|2|Polnische Hafenstadt, Wiege der Solidarność|Gdańsk
+ROTTERDAM|2|Größter Hafen Europas|Niederlande
+ANTWERPEN|2|Belgische Diamantenstadt|Rubens lebte hier
+BRÜGGE|2|Belgisches Venedig des Nordens|Kanäle und Spitze
+BERGEN|2|Norwegische Hafenstadt mit Bryggen|Regnet fast immer
+BELGRAD|2|Hauptstadt Serbiens|An Donau und Save
+ZAGREB|2|Hauptstadt Kroatiens|Die Krawatte stammt aus der Gegend
+SARAJEVO|2|Hauptstadt Bosniens, Attentat 1914|Olympia 1984
+DUBROVNIK|2|Kroatische Küstenstadt, Drehort von Game of Thrones|Perle der Adria
+SANTORIN|2|Griechische Vulkaninsel mit weißen Häusern|Oia
+RHODOS|2|Griechische Insel mit antikem Koloss|Ein Weltwunder
+MALTA|2|Kleinster EU-Staat|Valletta
+TENERIFFA|2|Größte Kanareninsel|Vulkan Teide
+IBIZA|2|Partyinsel der Balearen|Nachbarin von Mallorca
+SEYCHELLEN|2|Inselstaat im Indischen Ozean|Riesenschildkröten
+MAURITIUS|2|Inselstaat, Heimat des Dodo|Seltene blaue Briefmarke
+SRILANKA|2|Inselstaat, früher Ceylon|Tee
+SINGAPUR|2|Stadtstaat an der Spitze Malaysias|Merlion
+MANILA|2|Hauptstadt der Philippinen|Luzon
+JAKARTA|2|Hauptstadt Indonesiens|Java
+DELHI|2|Indische Hauptstadtregion|Rotes Fort
+MUMBAI|2|Indische Metropole, früher Bombay|Bollywood
+SCHANGHAI|2|Größte Stadt Chinas|Uferpromenade Bund
+HONGKONG|2|Ehemals britische Kronkolonie in China|Skyline am Victoria Harbour
+OSAKA|2|Japanische Großstadt nahe Kyoto|Expo 2025
+KYOTO|2|Alte Kaiserstadt Japans|Klimaprotokoll von 1997
+FUJI|2|Heiliger Berg Japans|Schneebedeckter Vulkan
+AUCKLAND|2|Größte Stadt Neuseelands|Sky Tower
+NEUSEELAND|2|Inselstaat der Kiwis|Drehort von Herr der Ringe
+FIDSCHI|2|Inselstaat im Südpazifik|Suva
+TAHITI|2|Insel in Französisch-Polynesien|Gauguin malte dort
+BOSTON|2|Stadt der Tea Party|Harvard in der Nähe
+SEATTLE|2|Stadt mit der Space Needle|Grunge
+DENVER|2|Hauptstadt Colorados|Mile High City
+DALLAS|2|Stadt in Texas, Kennedy-Attentat|Auch eine TV-Serie
+DETROIT|2|Autostadt der USA|Motown
+QUEBEC|2|Französischsprachige Provinz Kanadas|Montréal liegt dort
+YUKON|2|Kanadisches Territorium des Goldrauschs|Klondike
+ARIZONA|2|US-Staat mit dem Grand Canyon|Phoenix
+NEVADA|2|US-Staat mit Las Vegas|Wüste
+MONTREAL|2|Größte Stadt Québecs|Olympia 1976
+ACAPULCO|2|Mexikanischer Badeort am Pazifik|Klippenspringer
+CANCUN|2|Mexikanischer Badeort auf Yucatán|Karibik
+YUCATAN|2|Mexikanische Halbinsel der Maya|Chichén Itzá
+CUSCO|2|Alte Hauptstadt der Inka|Peru
+BOLIVIEN|2|Andenstaat mit La Paz|Salar de Uyuni
+ECUADOR|2|Land am Äquator|Galápagos
+URUGUAY|2|Kleiner Staat am Río de la Plata|Erster Fußballweltmeister 1930
+PARAGUAY|2|Binnenstaat Südamerikas|Asunción
+VENEZUELA|2|Land mit dem höchsten Wasserfall|Angel Falls
+KOLUMBIEN|2|Land mit Bogotá|Kaffee
+NIGERIA|2|Bevölkerungsreichstes Land Afrikas|Lagos
+GHANA|2|Westafrikanisches Land, früher Goldküste|Accra
+ÄTHIOPIEN|2|Land mit Addis Abeba|Der Kaffee stammt von dort
+TANSANIA|2|Land mit dem Kilimandscharo|Serengeti
+SANSIBAR|2|Gewürzinsel vor Tansania|Freddie Mercury wurde dort geboren
+UGANDA|2|Land am Viktoriasee|Kampala
+SUDAN|2|Land am Zusammenfluss des Nils|Khartum
+LIBYEN|2|Wüstenstaat in Nordafrika|Tripolis
+TUNESIEN|2|Nordafrikanisches Land mit Karthago|Djerba
+ALGERIEN|2|Flächengrößtes Land Afrikas|Algier
+SENEGAL|2|Westafrikanisches Land mit Dakar|Früheres Rallye-Ziel
+NAMIBIA|2|Land mit Windhuk|Früher Deutsch-Südwestafrika
+SAMBIA|2|Land an den Victoriafällen|Lusaka
+SIMBABWE|2|Südafrikanisches Binnenland, früher Rhodesien|Victoriafälle
+IRAK|2|Land an Euphrat und Tigris|Bagdad
+IRAN|2|Land, früher Persien|Teheran
+SYRIEN|2|Land mit Damaskus|Aleppo
+JORDANIEN|2|Land mit der Felsenstadt Petra|Amman
+ISRAEL|2|Land mit Tel Aviv|Totes Meer
+LIBANON|2|Land der Zedern|Beirut
+KATAR|2|Golfstaat, Fußball-WM 2022|Doha
+OMAN|2|Sultanat am Arabischen Meer|Maskat
+JEMEN|2|Land mit Sanaa|Mokka-Kaffee
+PAKISTAN|2|Land mit Islamabad|K2
+KASACHSTAN|2|Größter Binnenstaat der Welt|Weltraumbahnhof Baikonur
+NORDKOREA|2|Abgeschotteter Staat mit Pjöngjang|Kim-Dynastie
+TAIWAN|2|Inselstaat vor China|Taipeh
+MALAYSIA|2|Land mit Kuala Lumpur|Petronas Towers
+THAILAND|2|Land des Lächelns|Bangkok
+LAOS|2|Binnenstaat am Mekong|Vientiane
+KAMBODSCHA|2|Land mit Angkor Wat|Phnom Penh
+MYANMAR|2|Früher Birma|Goldene Pagoden
+BHUTAN|2|Königreich im Himalaya|Misst Bruttonationalglück
+DOLOMITEN|2|Bizarre Kalkberge in Südtirol|Drei Zinnen
+EIFEL|2|Mittelgebirge mit Maaren|Nürburgring
+ALLGÄU|2|Region mit Neuschwanstein|Käse und Kühe
+SPREE|2|Fluss durch Berlin|Mündet in die Havel
+MAIN|2|Fluss durch Frankfurt|Weißwurstäquator
+MOSEL|2|Weinfluss von Trier nach Koblenz|Deutsches Eck
+NECKAR|2|Fluss durch Heidelberg und Stuttgart|Tübingen
+WESER|2|Fluss durch Bremen|Rattenfänger von Hameln
+ISAR|2|Fluss durch München|Flaucher
+ODER|2|Grenzfluss zu Polen|…-Neiße-Linie
+HAVEL|2|Fluss durch Potsdam|Seenlandschaft
+LOIRE|2|Längster Fluss Frankreichs|Schlösser an ihren Ufern
+RHONE|2|Fluss vom Genfer See zum Mittelmeer|Lyon
+EBRO|2|Spanischer Fluss durch Saragossa|Mündet ins Mittelmeer
+TAJO|2|Längster Fluss der Iberischen Halbinsel|Mündet bei Lissabon
+EUPHRAT|2|Strom im Zweistromland|Partner des Tigris
+TIGRIS|2|Fluss durch Bagdad|Mesopotamien
+INDUS|2|Strom Pakistans|Frühe Hochkultur
+NIGER|2|Fluss und Staat in Westafrika|Timbuktu
+NERO|2|Römischer Kaiser beim Brand Roms|Spielte angeblich Leier
+AUGUSTUS|2|Erster römischer Kaiser|Ein Monat trägt seinen Namen
+SENAT|2|Ältestenrat im alten Rom|Auch Kammer im US-Kongress
+LEGION|2|Römischer Truppenverband|Etwa 5000 Mann
+VARUS|2|Römischer Feldherr, Niederlage 9 n. Chr.|Augustus: Gib mir meine Legionen wieder!
+ARMINIUS|2|Cheruskerfürst, auch Hermann genannt|Teutoburger Wald
+ATTILA|2|König der Hunnen|Geißel Gottes
+BARBAROSSA|2|Kaiser mit rotem Bart im Kyffhäuser|Friedrich I.
+CORTES|2|Spanischer Eroberer des Aztekenreichs|Hernán
+PIZARRO|2|Spanischer Eroberer des Inkareichs|Francisco
+JEANNEDARC|2|Jungfrau von Orléans|Auf dem Scheiterhaufen
+ELISABETH|2|Name zweier englischer Königinnen|Die Erste: Virgin Queen
+VIKTORIA|2|Britische Königin des 19. Jahrhunderts|Kaiserin von Indien
+HEINRICH|2|Englischer König mit sechs Ehefrauen|Der Achte
+TUDOR|2|Englisches Königshaus|Heinrich VIII.
+WINDSOR|2|Heutiges britisches Königshaus|Auch ein Schloss
+ROMANOW|2|Letzte russische Zarendynastie|Anastasia
+LENIN|2|Anführer der Oktoberrevolution|Liegt im Mausoleum
+STALIN|2|Sowjetischer Diktator|Der Stählerne
+KENNEDY|2|US-Präsident: Ich bin ein Berliner|1963 ermordet
+OBAMA|2|Erster schwarzer US-Präsident|Yes we can
+NIXON|2|US-Präsident der Watergate-Affäre|Rücktritt 1974
+REAGAN|2|US-Präsident und Ex-Schauspieler|Tear down this wall
+ROOSEVELT|2|US-Präsident im Zweiten Weltkrieg|New Deal
+BRANDT|2|Kanzler mit Kniefall in Warschau|Willy
+KOHL|2|Kanzler der Einheit|Helmut
+SCHMIDT|2|Kanzler und Hanseat, Helmut|Rauchte in jeder Talkshow
+MERKEL|2|Erste Bundeskanzlerin|Wir schaffen das
+HONECKER|2|DDR-Staatschef bis 1989|Erich
+STASI|2|DDR-Geheimdienst|Mielke
+MAUER|2|Bauwerk, das Berlin teilte|1961 bis 1989
+TRABANT|2|DDR-Kultauto|Trabi
+AMPELMANN|2|Fußgängerfigur aus der DDR|Mit Hut
+PEST|2|Schwarzer Tod im Mittelalter|Ratten und Flöhe
+HANSE|2|Mittelalterlicher Städtebund|Lübeck war die Königin
+KLOSTER|2|Wohnort von Mönchen|Abtei
+HINDENBURG|2|Luftschiff, das 1937 verbrannte|Auch ein Reichspräsident
+LAIKA|2|Erster Hund im All|Sputnik 2
+CHALLENGER|2|Space Shuttle, 1986 explodiert|Raumfähre
+HUBBLE|2|Weltraumteleskop|Benannt nach einem Astronomen
+ENERGIE|2|Physikalische Größe, gemessen in Joule|Geht nie verloren
+VOLT|2|Einheit der elektrischen Spannung|230 an der Steckdose
+WATT|2|Einheit der Leistung|James, der Dampfmaschinen-Tüftler
+AMPERE|2|Einheit der Stromstärke|Französischer Physiker
+JOULE|2|Einheit der Energie|Englischer Physiker
+KELVIN|2|Temperatureinheit ab dem absoluten Nullpunkt|−273,15 °C
+CELSIUS|2|Temperaturskala, Wasser gefriert bei 0|Schwedischer Astronom
+HERTZ|2|Einheit der Frequenz|Schwingungen pro Sekunde
+REIBUNG|2|Kraft, die Bewegung bremst|Dabei entsteht Wärme
+HEBEL|2|Einfache Maschine nach Archimedes|Gebt mir einen festen Punkt
+PENDEL|2|Schwingender Körper an einer Schnur|Foucault
+SPEKTRUM|2|In Farben zerlegtes Licht|Regenbogen
+INFRAROT|2|Wärmestrahlung jenseits von Rot|Fernbedienung
+KOHLE|2|Fossiler Brennstoff aus dem Bergwerk|Auch Slang für Geld
+ERDÖL|2|Schwarzes Gold aus dem Boden|Opec
+ERDGAS|2|Fossiler Brennstoff, meist Methan|Pipeline
+METHAN|2|Einfachster Kohlenwasserstoff, CH4|Kühe stoßen es aus
+CHLOR|2|Chemisches Element im Schwimmbad|Cl
+SCHWEFEL|2|Gelbes Element, riecht nach faulen Eiern|S
+PHOSPHOR|2|Element in Streichholzköpfen|Leuchtet im Dunkeln
+NATRIUM|2|Element im Kochsalz|Na
+KALIUM|2|Element, reichlich in Bananen|K
+KALZIUM|2|Element für starke Knochen|Milch
+MAGNESIUM|2|Mineral gegen Wadenkrämpfe|Mg
+ALUMINIUM|2|Leichtmetall in Folie|Al
+ZINK|2|Metall, schützt Stahl vor Rost|Zn
+ZINN|2|Weiches Metall für Figuren|Soldaten
+BLEI|2|Schweres, giftiges Metall|Pb
+NICKEL|2|Metall in Münzen|Ni
+CHROM|2|Glänzendes Metall auf Stoßstangen|Cr
+MESSING|2|Legierung aus Kupfer und Zink|Blechblasinstrumente
+BRONZE|2|Legierung aus Kupfer und Zinn|Dritter Platz
+STAHL|2|Legierung aus Eisen und Kohlenstoff|Nerven wie …
+RUBIN|2|Roter Edelstein|Korund
+SMARAGD|2|Grüner Edelstein|Die … stadt bei Oz
+SAPHIR|2|Blauer Edelstein|Korund
+PERLE|2|Schmuck aus der Muschel|Vor die Säue werfen
+BERNSTEIN|2|Fossiles Harz von der Ostsee|Gold der Ostsee
+QUARZ|2|Häufiges Mineral, auch in Uhren|Kristall
+GRANIT|2|Hartes Tiefengestein|Auf … beißen
+MARMOR|2|Weißer Stein für Statuen|Carrara
+KALK|2|Weißes Gestein, Ablagerung im Wasserkocher|Kreide
+LAVA|2|Flüssiges Gestein aus dem Vulkan|Magma an der Oberfläche
+ERDBEBEN|2|Erschütterung der Erdkruste|Richterskala
+LAWINE|2|Rutschende Schneemassen|Verschüttet Skifahrer
+DÜRRE|2|Lange Trockenheit|Ernteausfall
+FLUT|2|Steigendes Wasser im Gezeitenwechsel|Gegenteil von Ebbe
+EBBE|2|Niedrigwasser an der Küste|Zeit für eine Wattwanderung
+GEZEITEN|2|Ebbe und Flut|Der Mond verursacht sie
+ÄQUATOR|2|Breitengrad null|Teilt die Erde in zwei Hälften
+MERIDIAN|2|Längengrad|Nullpunkt in Greenwich
+TROPEN|2|Heiße Zone um den Äquator|Regenwald
+PRÄRIE|2|Grasland Nordamerikas|Bisons
+STEPPE|2|Baumloses Grasland|Mongolei
+DÜNE|2|Sandhügel in der Wüste|Wandert mit dem Wind
+CANYON|2|Tiefe Schlucht|Grand …
+KRATER|2|Trichter eines Vulkans oder Einschlags|Der Mond hat viele
+KORALLE|2|Meerestier, das Riffe baut|Great Barrier Reef
+HALBINSEL|2|Land, fast ganz von Wasser umgeben|Italien ist eine
+BUCHT|2|Meeresarm, der ins Land ragt|Lübecker …
+MEERENGE|2|Schmale Wasserstraße|Bosporus ist eine
+BOSPORUS|2|Meerenge in Istanbul|Trennt Europa und Asien
+GIBRALTAR|2|Britischer Felsen an der Meerenge|Freilebende Affen
+SUEZKANAL|2|Wasserstraße zwischen Mittelmeer und Rotem Meer|Ägypten
+ZELLE|2|Kleinste Einheit des Lebens|Hat einen Kern
+POLLEN|2|Blütenstaub|Heuschnupfen
+NEKTAR|2|Süßer Saft der Blüten|Bienen sammeln ihn
+LARVE|2|Jugendstadium von Insekten|Auch eine Maske
+KOKON|2|Puppenhülle der Raupe|Seidenraupe
+SÄUGETIER|2|Tierklasse, die Junge mit Milch nährt|Auch Wale gehören dazu
+REPTIL|2|Wechselwarmes Tier mit Schuppen|Echse oder Schlange
+AMPHIBIE|2|Tier, das an Land und im Wasser lebt|Frosch
+WIRBEL|2|Knochen des Rückgrats|Auch Aufsehen
+SCHÄDEL|2|Knochen des Kopfes|Totenkopf
+RIPPE|2|Knochen des Brustkorbs|Adam gab eine
+ARTERIE|2|Blutgefäß vom Herzen weg|Schlagader
+VENE|2|Blutgefäß zum Herzen hin|Krampfader
+PULS|2|Herzschlag am Handgelenk|Fühlen und zählen
+NERV|2|Leitet Reize im Körper|Geht einem auf den …
+ALLERGIE|2|Überreaktion des Immunsystems|Heuschnupfen
+FIEBER|2|Erhöhte Körpertemperatur|Thermometer
+GRIPPE|2|Influenza|Welle im Winter
+MASERN|2|Kinderkrankheit mit roten Flecken|Impfung schützt
+ASPIRIN|2|Bekanntes Schmerzmittel von Bayer|Acetylsalicylsäure
+NARKOSE|2|Betäubung bei der Operation|Anästhesie
+RÖNTGEN|2|Strahlen, die Knochen sichtbar machen|Wilhelm Conrad
+MENDEL|2|Mönch, Vater der Vererbungslehre|Erbsen
+PASTEUR|2|Französischer Forscher, macht Milch haltbar|Tollwut-Impfung
+HUMBOLDT|2|Naturforscher, Bruder Wilhelms|Alexander von
+JULIA|2|Romeos Geliebte|Shakespeare
+OTHELLO|2|Eifersüchtiger Feldherr von Venedig|Shakespeare
+MACBETH|2|Schottischer König bei Shakespeare|Lady
+KÖNIGLEAR|2|Shakespeare-König mit drei Töchtern|Cordelia
+DICKENS|2|Autor von Oliver Twist|Weihnachtsgeschichte
+AUSTEN|2|Autorin von Stolz und Vorurteil|Jane
+TWAIN|2|Autor von Tom Sawyer|Mark
+TOLSTOI|2|Autor von Krieg und Frieden|Anna Karenina
+ANDERSEN|2|Dänischer Märchendichter|Die kleine Meerjungfrau
+LINDGREN|2|Schwedische Kinderbuchautorin|Michel aus Lönneberga
+KÄSTNER|2|Autor von Emil und die Detektive|Das doppelte Lottchen
+ENDE|2|Autor der Unendlichen Geschichte|Michael
+MOMO|2|Mädchen gegen die grauen Herren|Zeitdiebe
+ALICE|2|Mädchen im Wunderland|Kaninchenbau
+PETERPAN|2|Junge, der nicht erwachsen werden will|Nimmerland
+RAPUNZEL|2|Märchenfigur mit sehr langem Haar|Turm ohne Tür
+HÄNSEL|2|Bruder von Gretel|Lebkuchenhaus
+NATHAN|2|Lessings Weiser|Ringparabel
+TELL|2|Schweizer Held mit Armbrust|Apfelschuss
+EMIL|2|Kästners Junge mit den Detektiven|Berlin
+WATSON|2|Assistent von Sherlock Holmes|Doktor
+POIROT|2|Belgischer Detektiv von Agatha Christie|Kleine graue Zellen
+MARPLE|2|Agatha Christies Hobbydetektivin|Miss
+COLUMBO|2|TV-Inspektor im Trenchcoat|Eine Frage noch
+DERRICK|2|ZDF-Oberinspektor|Harry, fahr schon mal den Wagen vor
+SCHIMANSKI|2|Ruhrpott-Tatortkommissar|Duisburg
+RAMBO|2|Vietnamveteran im Actionfilm|Stallone
+TERMINATOR|2|Cyborg aus der Zukunft|Ich komme wieder
+INCEPTION|2|Nolan-Film über Träume im Traum|Kreisel
+CASABLANCA|2|Filmklassiker mit Bogart|Ich seh dir in die Augen, Kleines
+PSYCHO|2|Hitchcock-Film mit Duschszene|Bates Motel
+VERTIGO|2|Hitchcock-Film über Höhenangst|San Francisco
+METROPOLIS|2|Stummfilm von Fritz Lang|Maschinenmensch
+NOSFERATU|2|Stummfilmvampir von Murnau|Graf Orlok
+AMELIE|2|Fabelhafte Pariserin im Film|Montmartre
+SHINING|2|Horrorfilm im Overlook Hotel|Here's Johnny
+FRIENDS|2|Sitcom mit dem Café Central Perk|Rachel und Ross
+ERNIE|2|Berts Mitbewohner in der Sesamstraße|Quietscheentchen
+WETTENDASS|2|Samstagabendshow mit Gottschalk|Wettkönig
+GOTTSCHALK|2|Moderator mit blonden Locken|Thomas
+BEYONCE|2|Sängerin von Crazy in Love|Queen B
+RIHANNA|2|Sängerin von Umbrella|Barbados
+SHAKIRA|2|Kolumbianische Sängerin|Waka Waka
+ADELE|2|Britische Sängerin von Hello|Rolling in the Deep
+PRINCE|2|Sänger von Purple Rain|Später nur ein Symbol
+BOWIE|2|Sänger von Space Oddity|Ziggy Stardust
+METALLICA|2|Metal-Band von Enter Sandman|Hetfield
+OASIS|2|Britpop-Band der Gallagher-Brüder|Wonderwall
+COLDPLAY|2|Band von Viva la Vida|Chris Martin
+SCORPIONS|2|Deutsche Rockband: Wind of Change|Hannover
+LINDENBERG|2|Panikrocker mit Hut|Udo
+MAFFAY|2|Sänger von Tabaluga|Peter
+SINATRA|2|Sänger von My Way|Frank
+JACKSON|2|King of Pop|Moonwalk
+MERCURY|2|Queen-Sänger Freddie|Bohemian Rhapsody
+LENNON|2|Beatle, Imagine|John
+EUROVISION|2|Europäischer Song Contest|Douze points
+GRAMMY|2|Wichtigster US-Musikpreis|Statuette mit Trichter
+EMMY|2|US-Fernsehpreis|Statuette mit Flügeln
+BALLETT|2|Klassischer Bühnentanz|Spitzentanz
+CARMEN|2|Oper von Bizet|Habanera
+AIDA|2|Oper von Verdi in Ägypten|Triumphmarsch
+TOSCA|2|Oper von Puccini|Spielt in Rom
+FIDELIO|2|Einzige Oper Beethovens|Leonore
+HAYDN|2|Komponist der Kaiserhymne|Papa
+LISZT|2|Ungarischer Klaviervirtuose|Ungarische Rhapsodien
+SCHUMANN|2|Komponist der Träumerei|Ehefrau Clara
+GERSHWIN|2|Komponist von Rhapsody in Blue|Porgy and Bess
+RUBENS|2|Barockmaler üppiger Frauen|Antwerpen
+MATISSE|2|Fauvist mit Scherenschnitten|Henri
+CEZANNE|2|Maler der Montagne Sainte-Victoire|Äpfel
+GAUGUIN|2|Maler auf Tahiti|Paul
+RENOIR|2|Impressionist, Tanz im Moulin de la Galette|Auguste
+DEGAS|2|Maler von Balletttänzerinnen|Edgar
+POLLOCK|2|Maler des Drip Painting|Jackson
+HOPPER|2|Maler von Nighthawks|Edward
+MIRO|2|Katalanischer Surrealist|Joan
+CHAGALL|2|Maler fliegender Liebespaare|Marc
+BEUYS|2|Künstler mit Filz und Fett|Hut und Weste
+RODIN|2|Bildhauer des Denkers|Auguste
+GIACOMETTI|2|Schweizer Bildhauer dünner Figuren|Alberto
+GUERNICA|2|Picassos Antikriegsbild|Spanischer Bürgerkrieg
+NACHTWACHE|2|Rembrandts berühmtes Gruppenbild|Amsterdam
+EIFFELTURM|2|Pariser Wahrzeichen aus Stahl|1889
+STONEHENGE|2|Steinkreis in England|Sonnwende
+KREML|2|Burg im Herzen Moskaus|Roter Platz
+PETRA|2|Felsenstadt in Jordanien|Indiana Jones
+ANGKOR|2|Tempelstadt in Kambodscha|Wat
+ALAMO|2|Missionsstation in Texas, Schlacht 1836|San Antonio
+GOLDENGATE|2|Rote Brücke in San Francisco|Oft im Nebel
+WARTBURG|2|Burg, auf der Luther das Neue Testament übersetzte|Eisenach
+ZWINGER|2|Barockbau in Dresden|Gemäldegalerie
+PANTHEON|2|Antiker Kuppelbau in Rom|Allen Göttern geweiht
+PARTHENON|2|Tempel auf der Akropolis|Athene
+ADJEKTIV|2|Eigenschaftswort|schön, groß
+VERB|2|Tätigkeitswort|laufen
+NOMEN|2|Hauptwort|Wird großgeschrieben
+ARTIKEL|2|Der, die, das|Begleiter
+PRONOMEN|2|Fürwort|ich, du
+PLURAL|2|Mehrzahl|Gegenteil von Singular
+DATIV|2|Dritter Fall|Wem?
+GENITIV|2|Zweiter Fall|Wessen?
+AKKUSATIV|2|Vierter Fall|Wen?
+KOMMA|2|Satzzeichen zur Trennung|Beistrich
+UMLAUT|2|Ä, Ö oder Ü|Zwei Pünktchen
+REIM|2|Gleichklang am Versende|Herz – Schmerz
+STROPHE|2|Abschnitt eines Gedichts|Mehrere Verse
+BALLADE|2|Erzählgedicht wie der Erlkönig|Goethe, Schiller
+NOVELLE|2|Kurze Erzählung mit unerhörter Begebenheit|Goethes Definition
+SATIRE|2|Spöttische Kritik in Kunstform|heute-show
+PARODIE|2|Übertriebene Nachahmung|Persiflage
+DRAMA|2|Bühnenstück|Tragödie oder Komödie
+TRAGÖDIE|2|Trauerspiel|Gegenteil von Komödie
+EPOS|2|Langes Heldengedicht|Nibelungenlied
+MYTHOS|2|Sagenhafte Erzählung|Götter und Helden
+LEGENDE|2|Überlieferte Sage|Auch eine berühmte Person
+SAGE|2|Volkserzählung mit wahrem Kern|Rübezahl
+ANEKDOTE|2|Kurze, pointierte Geschichte|Aus dem Leben eines Promis
+PSEUDONYM|2|Künstlername|Loriot hieß eigentlich von Bülow
+ZITAT|2|Wörtlich übernommener Satz|Anführungszeichen
+ABKÜRZUNG|2|Verkürzte Wortform wie usw.|z. B.
+AKRONYM|2|Kurzwort aus Anfangsbuchstaben|NASA
+DIKTAT|2|Schreibübung nach Ansage|Rechtschreibung
+WAHL|2|Abstimmung über Kandidaten|Die Qual der …
+PARLAMENT|2|Volksvertretung|Der Bundestag ist eins
+MINISTER|2|Mitglied der Regierung|Ressort
+KOALITION|2|Bündnis von Parteien|Ampel
+DIKTATUR|2|Herrschaft ohne Gewaltenteilung|Alleinherrscher
+REPUBLIK|2|Staat ohne Monarch|Weimarer …
+VERFASSUNG|2|Grundgesetz eines Staates|Konstitution
+GESETZ|2|Rechtsregel des Staates|Paragraf
+ZOLL|2|Abgabe an der Grenze|Douane
+EXPORT|2|Ausfuhr von Waren|Deutschland war lange Weltmeister
+IMPORT|2|Einfuhr von Waren|Gegenteil von Ausfuhr
+MONOPOL|2|Marktbeherrschung durch einen Anbieter|Kartellamt
+STREIK|2|Arbeitsniederlegung|Gewerkschaft
+RENTE|2|Altersgeld|Ruhestand
+KREDIT|2|Geliehenes Geld|Zinsen
+ZINSEN|2|Preis für geliehenes Geld|Gibt's aufs Sparbuch
+BANK|2|Geldinstitut, auch Sitzmöbel|Konto
+RABATT|2|Preisnachlass|Prozente
+AUKTION|2|Versteigerung|Zum Ersten, zum Zweiten
+PFUND|2|Britische Währung|Sterling
+RUBEL|2|Russische Währung|Kopeke
+FRANKEN|2|Schweizer Währung|Auch Region in Bayern
+PESO|2|Währung in Mexiko|Spanisch für Gewicht
+NATO|2|Westliches Militärbündnis|Sitz in Brüssel
+UNESCO|2|UN-Organisation für das Welterbe|Kultur
+UNICEF|2|UN-Kinderhilfswerk|Grußkarten
+INTERPOL|2|Internationale Polizeiorganisation|Lyon
+FIFA|2|Weltfußballverband|Zürich
+OPEC|2|Organisation Erdöl exportierender Länder|Wien
+SLALOM|2|Skirennen durch Tore|Riesen-
+SNOWBOARD|2|Brett für den Schnee|Halfpipe
+SPRINT|2|Kurzstreckenlauf|100 Meter
+HÜRDEN|2|Hindernisse im Lauf|110 Meter
+STAFFEL|2|Lauf, bei dem ein Stab übergeben wird|4 × 100
+DISKUS|2|Wurfscheibe in der Leichtathletik|Myrons Statue
+HAMMERWURF|2|Wurfdisziplin mit Kugel am Draht|Drehen, drehen, loslassen
+POLO|2|Ballspiel auf Pferden|Chukka
+BADMINTON|2|Federballsport|Shuttle
+SQUASH|2|Rückschlagsport gegen die Wand|Court
+LACROSSE|2|Ballsport mit Netzschlägern|Kanada
+BASEBALL|2|US-Sport mit Schläger und Handschuh|Homerun
+FOOTBALL|2|US-Sport mit Eiball|Touchdown
+SUPERBOWL|2|Finale der NFL|Halbzeitshow
+GIRO|2|Italienisches Radrennen|Rosa Trikot
+MÜLLER|2|Bomber der Nation, Gerd|Torjäger
+KLOPP|2|Trainer mit Gegenpressing|Jürgen
+NEUER|2|Weltmeister-Torwart 2014|Manuel
+GÖTZE|2|Torschütze im WM-Finale 2014|Mario
+MARADONA|2|Argentinier mit der Hand Gottes|Diego
+RONALDO|2|Portugiesischer Torjäger|CR7
+ZIDANE|2|Französischer Spielmacher mit Kopfstoß|Zizou
+TYSON|2|Boxer, biss ins Ohr|Mike
+KLITSCHKO|2|Ukrainische Boxerbrüder|Vitali und Wladimir
+WITT|2|Eiskunstläuferin aus der DDR|Katarina
+VETTEL|2|Vierfacher Formel-1-Weltmeister|Sebastian
+HAMILTON|2|Siebenfacher Formel-1-Weltmeister aus Großbritannien|Lewis
+SENNA|2|Brasilianischer Formel-1-Held|Ayrton
+PHELPS|2|Schwimmer mit den meisten Olympiasiegen|Michael
+NOWITZKI|2|Deutscher NBA-Star|Dirk
+SOFTWARE|2|Programme eines Computers|Gegenteil von Hardware
+HARDWARE|2|Geräteteile des Computers|Zum Anfassen
+BROWSER|2|Programm zum Surfen im Internet|Firefox
+PASSWORT|2|Geheimes Kennwort|123456 ist ein schlechtes
+DOWNLOAD|2|Herunterladen|Gegenteil von Upload
+CLOUD|2|Online-Speicher|Englisch für Wolke
+DROHNE|2|Unbemanntes Fluggerät, auch männliche Biene|Quadrocopter
+PODCAST|2|Hörsendung zum Abonnieren|Neue Folge jeden Montag
+HASHTAG|2|Schlagwort mit Raute|#
+SELFIE|2|Foto von sich selbst|Mit Stick
+MICROSOFT|2|Softwarekonzern von Bill Gates|Windows
+AMAZON|2|Onlineversand, benannt nach einem Fluss|Bezos
+NETFLIX|2|Streamingdienst mit rotem Logo|Binge-Watching
+YOUTUBE|2|Videoplattform|Influencer
+TIKTOK|2|App für kurze Videos|Aus China
+WHATSAPP|2|Messenger mit grünem Logo|Blaue Häkchen
+FACEBOOK|2|Soziales Netzwerk von Zuckerberg|Like
+ATARI|2|Pionier der Videospiele|Pong
+NINTENDO|2|Japanischer Spielekonzern|Mario
+PACMAN|2|Gelber Kreis frisst Punkte|Geister
+ZELDA|2|Prinzessin, die Link retten muss|Hyrule
+SONIC|2|Blauer Igel von Sega|Ringe
+FORTNITE|2|Battle-Royale-Spiel|Siegestänze
+TAMAGOTCHI|2|Virtuelles Haustier am Schlüsselring|Neunziger
+WALKMAN|2|Tragbarer Kassettenspieler von Sony|Kopfhörer
+KASSETTE|2|Tonband in Plastikgehäuse|Mit dem Bleistift zurückspulen
+DISKETTE|2|Alter Datenträger, das Speichern-Symbol|1,44 MB
+TELEGRAMM|2|Kurze Nachricht per Draht von früher|Stop
+MORSECODE|2|Kodierung mit Punkten und Strichen|SOS
+EDISON|2|Erfinder des Phonographen|Thomas Alva
+BENZ|2|Erfinder des Automobils|Ehefrau Bertha fuhr damit los
+DIESEL|2|Erfinder eines Motors, auch Kraftstoff|Rudolf
+ZUSE|2|Erbauer des ersten Computers|Konrad
+BELL|2|Telefonpionier|Graham
+MORSE|2|Erfinder des Telegrafenalphabets|Samuel
+WRIGHT|2|Brüder des ersten Motorflugs|Orville und Wilbur
+LILIENTHAL|2|Flugpionier mit Gleitern|Otto
+DAIMLER|2|Autopionier mit Maybach|Gottlieb
+PORSCHE|2|Sportwagenbauer aus Stuttgart|Ferdinand
+FERRARI|2|Rote Sportwagen aus Maranello|Pferd im Logo
+VOLKSWAGEN|2|Autokonzern aus Wolfsburg|Käfer und Golf
+AUDI|2|Automarke mit vier Ringen|Ingolstadt
+OPEL|2|Automarke aus Rüsselsheim|Blitz im Logo
+VESPA|2|Italienischer Motorroller|Wespe auf Italienisch
+HARLEY|2|US-Motorradmarke|Davidson
+CONCORDE|2|Überschall-Passagierflugzeug|Mach 2
+TRANSRAPID|2|Magnetschwebebahn|Teststrecke im Emsland
+SEILBAHN|2|Gondel am Kabel|Bringt Wanderer auf den Berg
+UBOOT|2|Unterseeboot|Das Boot
+KATAMARAN|2|Boot mit zwei Rümpfen|Segelt schnell
+GONDEL|2|Boot in Venedig|Schwarz, mit Ruderer im Ringelhemd
+KANU|2|Paddelboot|Kajak
+FLOß|2|Wasserfahrzeug aus Baumstämmen|Huckleberry Finn
+ARCHE|2|Noahs Schiff|Sintflut
+MAYFLOWER|2|Schiff der Pilgerväter|1620
+BIBEL|2|Heilige Schrift der Christen|Altes und Neues Testament
+KORAN|2|Heilige Schrift des Islam|Suren
+TORA|2|Heilige Schrift des Judentums|Fünf Bücher Mose
+BUDDHA|2|Der Erleuchtete|Siddhartha
+MOSES|2|Empfing die Zehn Gebote|Teilte das Meer
+NOAH|2|Baute die Arche|Sintflut
+DAVID|2|Besiegte Goliath|Steinschleuder
+GOLIATH|2|Riese, von David besiegt|Philister
+JUDAS|2|Verriet Jesus|30 Silberlinge
+EDEN|2|Paradiesgarten|Adam und Eva
+PFINGSTEN|2|Fest 50 Tage nach Ostern|Heiliger Geist
+ADVENT|2|Vorweihnachtszeit|Vier Kerzen
+RAMADAN|2|Fastenmonat|Islam
+HERA|2|Göttermutter, Gattin des Zeus|Ehe
+ARES|2|Griechischer Kriegsgott|Mars bei den Römern
+ARTEMIS|2|Griechische Göttin der Jagd|Diana bei den Römern
+DIONYSOS|2|Griechischer Gott des Weins|Bacchus
+EROS|2|Griechischer Liebesgott|Amor bei den Römern
+AMOR|2|Römischer Liebesgott mit Pfeil|Cupido
+JUNO|2|Römische Göttermutter|Ein Monat trägt ihren Namen
+MINERVA|2|Römische Göttin der Weisheit|Eule
+JANUS|2|Römischer Gott mit zwei Gesichtern|Gott der Türen und Anfänge
+FREYA|2|Nordische Göttin der Liebe|Fährt mit Katzenwagen
+MIDGARD|2|Welt der Menschen in der Edda|Schlange
+ZENTAUR|2|Mischwesen aus Mensch und Pferd|Chiron
+SIRENE|2|Verführerin mit Gesang, auch Warnton|Odysseus ließ sich fesseln
+NYMPHE|2|Naturgeist der Antike|Quelle und Wald
+TROLL|2|Unhold aus Skandinavien|Auch Störenfried im Internet
+KOBOLD|2|Hausgeist|Pumuckl ist einer
+PUMUCKL|2|Rothaariger Kobold bei Meister Eder|Hurra, hurra
+GOLEM|2|Lehmfigur aus Prag|Rabbi Löw
+WERWOLF|2|Mensch, der sich bei Vollmond verwandelt|Silberkugel
+ZOMBIE|2|Untoter|Walking Dead
+YETI|2|Schneemensch im Himalaya|Großer Fußabdruck
+NESSIE|2|Ungeheuer im schottischen See|Highlands
+TIRAMISU|2|Italienisches Dessert mit Mascarpone|Zieh mich hoch
+PESTO|2|Grüne Basilikumsauce|Genua
+GNOCCHI|2|Kartoffelklößchen aus Italien|Kleine Nocken
+CROISSANT|2|Französisches Hörnchen|Butterig
+BAGUETTE|2|Französisches Stangenbrot|Lang und knusprig
+FONDUE|2|Schweizer Gericht im Käsetopf|Lange Gabel
+RACLETTE|2|Käsegericht mit Pfännchen|Silvester
+RÖSTI|2|Schweizer Kartoffelpuffer|Namensgeber eines Grabens
+TAPAS|2|Spanische Häppchen|Bar
+GAZPACHO|2|Kalte spanische Suppe|Tomaten
+HUMMUS|2|Kichererbsenpüree|Tahini
+FALAFEL|2|Frittierte Kichererbsenbällchen|Im Fladenbrot
+COUSCOUS|2|Nordafrikanischer Grieß|Marokko
+CURRY|2|Würziges Gericht aus Indien|Kurkuma
+RAMEN|2|Japanische Nudelsuppe|Brühe
+TOFU|2|Sojaquark|Vegan
+KIMCHI|2|Koreanischer fermentierter Kohl|Scharf
+WASABI|2|Grüner japanischer Meerrettich|Zum Sushi
+SAFRAN|2|Teuerstes Gewürz der Welt|Krokus
+ZIMT|2|Gewürz aus Baumrinde|Stange
+VANILLE|2|Gewürz aus Orchideenschoten|Bourbon
+OREGANO|2|Pizzagewürz|Dost
+BASILIKUM|2|Kraut für Tomate-Mozzarella|Pesto
+PETERSILIE|2|Grünes Küchenkraut|Krause oder glatte
+MATCHA|2|Japanisches Grünteepulver|Latte
+SANGRIA|2|Spanische Weinbowle|Eimer am Ballermann
+GLÜHWEIN|2|Heißer Wein auf dem Weihnachtsmarkt|Zimt und Nelken
+MOJITO|2|Cocktail mit Minze und Rum|Kuba
+WHISKY|2|Schottischer Getreidebrand|Single Malt
+WODKA|2|Russischer Klarer|Wässerchen
+SAKE|2|Japanischer Reiswein|Warm getrunken
+PRALINE|2|Schokoladenkonfekt|Belgien
+STOLLEN|2|Weihnachtsgebäck aus Dresden|Rosinen und Puderzucker
+LEBKUCHEN|2|Weihnachtsgebäck aus Nürnberg|Herz auf dem Jahrmarkt
+STRUDEL|2|Gebäck mit Apfel aus Wien|Teig ganz dünn
+BAKLAVA|2|Süßes Blätterteiggebäck mit Nüssen|Sirup
+MUFFIN|2|Kleiner Kuchen in Papierform|Blaubeere oder Schoko
+DONUT|2|Ringförmiges Gebäck|Homer Simpson
+BROWNIE|2|Schokoladiger Blechkuchen|Saftig
+MACARON|2|Buntes französisches Mandelgebäck|Paris
+TRÜFFEL|2|Edelpilz oder Praline|Schweine suchen ihn
+KAVIAR|2|Fischrogen als Delikatesse|Stör
+AUSTER|2|Muschel, roh geschlürft|Perle
+SCAMPI|2|Großgarnele|Italienisch
+AUBERGINE|2|Lila Gemüse|Melanzani
+ZUCCHINI|2|Grüne Kürbisart|Wächst rasant
+AVOCADO|2|Frucht für Guacamole|Butterfrucht
+LITSCHI|2|Asiatische Frucht mit roter Schale|Weiß innen
+PAPAYA|2|Tropische Frucht mit schwarzen Kernen|Melonenbaum
+QUITTE|2|Harte Frucht für Gelee|Gelb und duftend
+RHABARBER|2|Saures Stangengemüse für Kuchen|Rot
+BRATISLAVA|3|Hauptstadt der Slowakei|An der Donau
+PODGORICA|3|Hauptstadt Montenegros|Früher Titograd
+CHISINAU|3|Hauptstadt der Republik Moldau|Kischinau
+BISCHKEK|3|Hauptstadt Kirgisistans|Tian Shan
+TASCHKENT|3|Hauptstadt Usbekistans|Seidenstraße
+DUSCHANBE|3|Hauptstadt Tadschikistans|Pamir
+ASCHGABAT|3|Hauptstadt Turkmenistans|Stadt aus weißem Marmor
+MASKAT|3|Hauptstadt Omans|Sultanat
+DOHA|3|Hauptstadt Katars|WM 2022
+MANAMA|3|Hauptstadt Bahrains|Inselkönigreich im Golf
+RIAD|3|Hauptstadt Saudi-Arabiens|Wüstenmetropole
+AMMAN|3|Hauptstadt Jordaniens|Zitadelle
+BEIRUT|3|Hauptstadt des Libanon|Einst Paris des Ostens
+DAMASKUS|3|Hauptstadt Syriens|Saulus wurde dort zum Paulus
+BAGDAD|3|Hauptstadt des Irak|Tausendundeine Nacht
+SANAA|3|Hauptstadt des Jemen|Lehmhochhäuser
+ISLAMABAD|3|Hauptstadt Pakistans|Planstadt
+DHAKA|3|Hauptstadt Bangladeschs|Rikschas
+COLOMBO|3|Größte Stadt Sri Lankas|Hafenstadt
+VIENTIANE|3|Hauptstadt von Laos|Am Mekong
+RANGUN|3|Größte Stadt Myanmars|Shwedagon-Pagode
+PJÖNGJANG|3|Hauptstadt Nordkoreas|Juche
+TAIPEH|3|Hauptstadt Taiwans|Wolkenkratzer 101
+WELLINGTON|3|Hauptstadt Neuseelands|Windigste Hauptstadt
+SUVA|3|Hauptstadt Fidschis|Viti Levu
+RABAT|3|Hauptstadt Marokkos|Am Atlantik
+ALGIER|3|Hauptstadt Algeriens|Kasbah
+TUNIS|3|Hauptstadt Tunesiens|Medina
+TRIPOLIS|3|Hauptstadt Libyens|Am Mittelmeer
+KHARTUM|3|Hauptstadt des Sudan|Blauer und Weißer Nil treffen sich
+ABUJA|3|Hauptstadt Nigerias|Planstadt
+KAMPALA|3|Hauptstadt Ugandas|Sieben Hügel
+KIGALI|3|Hauptstadt Ruandas|Land der tausend Hügel
+DODOMA|3|Hauptstadt Tansanias|Offiziell seit 1996
+LUSAKA|3|Hauptstadt Sambias|Liegt auf einem Hochplateau
+HARARE|3|Hauptstadt Simbabwes|Früher Salisbury
+GABORONE|3|Hauptstadt Botswanas|Nahe der Kalahari
+PRETORIA|3|Regierungssitz Südafrikas|Jakarandastadt
+KINSHASA|3|Hauptstadt der DR Kongo|Rumble in the Jungle
+BAMAKO|3|Hauptstadt Malis|Am Niger
+NIAMEY|3|Hauptstadt des Niger|Sahel
+LIBREVILLE|3|Hauptstadt Gabuns|Freie Stadt
+KINGSTON|3|Hauptstadt Jamaikas|Reggae
+NASSAU|3|Hauptstadt der Bahamas|Einst Piratennest
+MANAGUA|3|Hauptstadt Nicaraguas|Am gleichnamigen See
+LAPAZ|3|Regierungssitz Boliviens|Höchstgelegener Regierungssitz
+SUCRE|3|Verfassungshauptstadt Boliviens|Weiße Stadt
+PARAMARIBO|3|Hauptstadt Surinams|Niederländisch geprägt
+GEORGETOWN|3|Hauptstadt Guyanas|Demerara-Zucker
+CAYENNE|3|Hauptstadt Französisch-Guayanas|Scharfer Pfeffer
+NUUK|3|Hauptstadt Grönlands|Inuit
+ZYTOPLASMA|3|Zellflüssigkeit|Organellen schwimmen darin
+LYSOSOM|3|Zellorganell zur Verdauung|Voller Enzyme
+ALLEL|3|Variante eines Gens|Dominant oder rezessiv
+GENOTYP|3|Gesamtheit der Erbanlagen|Gegenstück zum Phänotyp
+MUTATION|3|Veränderung des Erbguts|X-Men
+KLON|3|Genetische Kopie|Schaf Dolly
+ENDORPHIN|3|Glückshormon beim Sport|Runner's High
+SEROTONIN|3|Botenstoff der guten Laune|Neurotransmitter
+MELATONIN|3|Schlafhormon|Zirbeldrüse
+CORTISOL|3|Stresshormon|Nebennierenrinde
+OXYTOCIN|3|Kuschelhormon|Geburt und Bindung
+GLUKOSE|3|Traubenzucker|C6H12O6
+ZELLULOSE|3|Gerüststoff der Pflanzenzellwand|Papier
+KOLLAGEN|3|Strukturprotein der Haut|Bindegewebe
+PEPSIN|3|Verdauungsenzym im Magen|Spaltet Eiweiß
+AMYGDALA|3|Mandelkern im Gehirn|Angst
+CORTEX|3|Hirnrinde|Großhirn
+RETINA|3|Netzhaut des Auges|Stäbchen und Zapfen
+IRIS|3|Regenbogenhaut im Auge|Bestimmt die Augenfarbe
+PUPILLE|3|Sehloch im Auge|Wird im Dunkeln weit
+COCHLEA|3|Hörschnecke im Innenohr|Schneckenförmig
+PANKREAS|3|Bauchspeicheldrüse|Insulin
+MILZ|3|Organ links im Oberbauch|Blutfilter
+THYMUS|3|Organ des Immunsystems hinter dem Brustbein|T-Zellen
+FEMUR|3|Oberschenkelknochen|Längster Knochen
+TIBIA|3|Schienbein|Unterschenkel
+HUMERUS|3|Oberarmknochen|Zwischen Schulter und Ellbogen
+STERNUM|3|Brustbein|Rippen setzen daran an
+PLACEBO|3|Scheinmedikament|Wirkt trotzdem manchmal
+LYMPHE|3|Gewebeflüssigkeit|Knoten am Hals
+GLUON|3|Teilchen der starken Kernkraft|Kleber auf Englisch
+BOSON|3|Teilchen mit ganzzahligem Spin|Higgs
+FERMION|3|Teilchen mit halbzahligem Spin|Pauli-Prinzip
+POSITRON|3|Antiteilchen des Elektrons|Positiv geladen
+MYON|3|Schwerer Verwandter des Elektrons|Kosmische Strahlung
+PLASMA|3|Vierter Aggregatzustand|Die Sonne besteht daraus
+TRANSISTOR|3|Halbleiter-Schaltelement|Milliarden in einem Chip
+DIODE|3|Bauteil, das Strom nur in eine Richtung lässt|LED
+HOLOGRAMM|3|Dreidimensionales Lichtbild|Interferenz
+DOPPLER|3|Effekt bei vorbeifahrender Sirene|Christian
+PARALLAXE|3|Scheinbare Verschiebung bei Blickwechsel|Sternentfernung
+AZIMUT|3|Horizontaler Winkel zur Nordrichtung|Navigation
+LICHTJAHR|3|Strecke, die Licht in einem Jahr zurücklegt|9,46 Billionen km
+PARSEC|3|Astronomische Entfernungseinheit|3,26 Lichtjahre
+ANDROMEDA|3|Nächste große Nachbargalaxie|M31
+BETEIGEUZE|3|Roter Riese im Orion|Schulter des Jägers
+ORION|3|Sternbild des Jägers|Gürtel aus drei Sternen
+PLEJADEN|3|Siebengestirn|Im Sternbild Stier
+POLARSTERN|3|Stern über dem Nordpol|Kleiner Wagen
+WEGA|3|Hellster Stern der Leier|Sommerdreieck
+ALDEBARAN|3|Hellster Stern im Stier|Auge des Stiers
+GANYMED|3|Größter Mond im Sonnensystem|Jupiter
+KALLISTO|3|Jupitermond voller Krater|Galileisch
+ENCELADUS|3|Saturnmond mit Eisfontänen|Ozean unter dem Eis
+TRITON|3|Größter Neptunmond|Läuft rückwärts um seinen Planeten
+CHARON|3|Größter Plutomond|Fährmann der Unterwelt
+PHOBOS|3|Marsmond, griechisch für Furcht|Deimos
+CERES|3|Zwergplanet im Asteroidengürtel|Göttin des Getreides
+ERIS|3|Zwergplanet, Göttin der Zwietracht|Goldener Apfel
+VOYAGER|3|Raumsonden, die das Sonnensystem verlassen|Goldene Schallplatte
+ROSETTA|3|ESA-Sonde zum Kometen Tschuri|Philae
+CASSINI|3|Saturnsonde|Huygens
+KOPERNIKUS|3|Begründer des heliozentrischen Weltbilds|Thorn
+BRAHE|3|Dänischer Astronom mit Metallnase|Tycho
+HALLEY|3|Komet, alle 76 Jahre sichtbar|Edmond
+SAGAN|3|Astronom von Unser Kosmos|Carl
+HAWKING|3|Physiker der Schwarzen Löcher|Rollstuhl und Sprachcomputer
+BOHR|3|Dänischer Atomphysiker|Atommodell
+PLANCK|3|Begründer der Quantentheorie|Konstante
+HEISENBERG|3|Physiker der Unschärferelation|Werner
+MEITNER|3|Physikerin der Kernspaltung|Lise
+NOETHER|3|Bedeutende Mathematikerin|Emmy
+HILBERT|3|Mathematiker mit 23 Problemen|David
+EULER|3|Schweizer Mathematiker|Zahl e
+RIEMANN|3|Mathematiker der berühmten Vermutung|Zeta-Funktion
+TURING|3|Britischer Informatikpionier|Knackte die Enigma
+LOVELACE|3|Erste Programmiererin|Ada
+ENIGMA|3|Deutsche Chiffriermaschine im Zweiten Weltkrieg|Bletchley Park
+INTEGRAL|3|Fläche unter der Kurve|Analysis
+VEKTOR|3|Pfeil mit Betrag und Richtung|Lineare Algebra
+TANGENS|3|Gegenkathete durch Ankathete|Winkelfunktion
+SINUS|3|Winkelfunktion, auch Nasennebenhöhle|Wellenkurve
+KOSINUS|3|Ankathete durch Hypotenuse|Winkelfunktion
+PARABEL|3|Kurve der quadratischen Funktion|Wurfbahn
+HYPERBEL|3|Kegelschnitt, auch Übertreibung|Stilmittel
+ELLIPSE|3|Bahnform der Planeten|Zwei Brennpunkte
+TETRAEDER|3|Körper aus vier Dreiecken|Platonischer Körper
+IKOSAEDER|3|Platonischer Körper mit 20 Flächen|W20
+FAKULTÄT|3|Produkt aller Zahlen bis n, auch Uni-Fachbereich|Ausrufezeichen
+AXIOM|3|Grundsatz ohne Beweis|Euklid
+THEOREM|3|Bewiesener Lehrsatz|Satz
+PARADOXON|3|Scheinbarer Widerspruch|Zenon
+DIALEKTIK|3|Methode aus These und Antithese|Hegel
+EMPIRISMUS|3|Lehre: Wissen kommt aus Erfahrung|Locke
+NIHILISMUS|3|Lehre, dass nichts Wert hat|Nietzsche
+EPIKUR|3|Philosoph der Freude|Garten
+DIOGENES|3|Philosoph in der Tonne|Geh mir aus der Sonne
+SENECA|3|Stoiker und Erzieher Neros|Briefe
+KONFUZIUS|3|Chinesischer Philosoph|Gespräche
+LAOTSE|3|Begründer des Daoismus|Tao Te King
+SPINOZA|3|Philosoph aus Amsterdam|Deus sive natura
+HOBBES|3|Philosoph des Leviathan|Der Mensch ist dem Menschen ein Wolf
+LOCKE|3|Englischer Aufklärer|Tabula rasa
+ROUSSEAU|3|Philosoph: Zurück zur Natur|Gesellschaftsvertrag
+VOLTAIRE|3|Französischer Aufklärer|Candide
+ADORNO|3|Frankfurter Schule|Kulturindustrie
+ARENDT|3|Philosophin, Banalität des Bösen|Hannah
+SARTRE|3|Existenzialist|Die Hölle, das sind die anderen
+CAMUS|3|Autor von Der Fremde|Sisyphos
+BEAUVOIR|3|Autorin von Das andere Geschlecht|Simone
+JOYCE|3|Autor von Ulysses|Dublin
+PROUST|3|Autor der Suche nach der verlorenen Zeit|Madeleine
+FLAUBERT|3|Autor von Madame Bovary|Gustave
+BALZAC|3|Autor der Menschlichen Komödie|Honoré
+ZOLA|3|Autor von J'accuse|Émile
+STENDHAL|3|Autor von Rot und Schwarz|Pseudonym
+HUGO|3|Autor von Les Misérables|Victor
+DUMAS|3|Autor der drei Musketiere|Alexandre
+CERVANTES|3|Autor des Don Quijote|Spanien
+BORGES|3|Argentinischer Autor von Labyrinthen|Jorge Luis
+NERUDA|3|Chilenischer Dichter|Pablo
+MARQUEZ|3|Autor von Hundert Jahre Einsamkeit|Gabo
+TSCHECHOW|3|Russischer Dramatiker|Kirschgarten
+GOGOL|3|Autor der toten Seelen|Der Mantel
+PUSCHKIN|3|Russischer Nationaldichter|Onegin
+NABOKOV|3|Autor von Lolita|Schmetterlingssammler
+BULGAKOW|3|Autor von Der Meister und Margarita|Kater Behemoth
+IBSEN|3|Norwegischer Dramatiker|Nora
+STRINDBERG|3|Schwedischer Dramatiker|Fräulein Julie
+MUSIL|3|Autor des Manns ohne Eigenschaften|Robert
+RILKE|3|Dichter der Duineser Elegien|Der Panther
+TRAKL|3|Expressionistischer Dichter|Grodek
+HÖLDERLIN|3|Dichter des Hyperion|Turm in Tübingen
+NOVALIS|3|Romantiker mit der blauen Blume|Pseudonym
+KLEIST|3|Autor des zerbrochenen Krugs|Wannsee
+BÜCHNER|3|Autor von Dantons Tod|Literaturpreis
+STORM|3|Autor des Schimmelreiters|Husum
+HAUPTMANN|3|Autor der Weber|Nobelpreis 1912
+ZWEIG|3|Autor der Schachnovelle|Stefan
+REMARQUE|3|Autor von Im Westen nichts Neues|Erich Maria
+FALLADA|3|Autor von Kleiner Mann, was nun?|Pseudonym
+BÖLL|3|Autor der verlorenen Ehre der Katharina Blum|Nobelpreis 1972
+FRISCH|3|Autor des Homo faber|Max
+JELINEK|3|Österreichische Nobelpreisträgerin 2004|Die Klavierspielerin
+SÜSKIND|3|Autor von Das Parfum|Patrick
+BECKETT|3|Autor von Warten auf Godot|Samuel
+GODOT|3|Auf ihn wird vergeblich gewartet|Beckett
+WILDE|3|Autor des Bildnis des Dorian Gray|Oscar
+SHELLEY|3|Autorin des Frankenstein|Mary
+BRONTE|3|Schriftstellerschwestern aus England|Sturmhöhe
+WOOLF|3|Autorin von Mrs Dalloway|Virginia
+STEINBECK|3|Autor von Früchte des Zorns|John
+FAULKNER|3|Autor aus Mississippi|Nobelpreis 1949
+SALINGER|3|Autor des Fängers im Roggen|Holden
+KEROUAC|3|Autor von Unterwegs|Beat Generation
+HUXLEY|3|Autor von Schöne neue Welt|Aldous
+GATSBY|3|Der große … von Fitzgerald|Daisy
+AENEIS|3|Epos von Vergil|Flucht aus Troja
+VERGIL|3|Dichter der Aeneis|Rom
+OVID|3|Dichter der Metamorphosen|Verbannt ans Schwarze Meer
+HORAZ|3|Römischer Dichter: Carpe diem|Oden
+SAPPHO|3|Dichterin aus Lesbos|Lyrik
+SOPHOKLES|3|Dichter von König Ödipus|Antigone
+ANTIGONE|3|Tochter des Ödipus, Tragödie|Begrub ihren Bruder
+ÖDIPUS|3|Tötete seinen Vater, heiratete die Mutter|Rätsel der Sphinx
+KASSANDRA|3|Seherin, der niemand glaubte|Troja
+PENELOPE|3|Wartende Gattin des Odysseus|Webte und trennte wieder auf
+ORPHEUS|3|Sänger, der Eurydike holen wollte|Unterwelt
+SISYPHOS|3|Wälzt ewig einen Stein den Berg hinauf|Camus
+TANTALUS|3|Leidet ewige Qualen in der Unterwelt|Wasser und Früchte weichen zurück
+IKARUS|3|Flog mit Wachsflügeln zu nah an die Sonne|Sohn des Dädalus
+DÄDALUS|3|Baumeister des Labyrinths|Flügel aus Federn und Wachs
+THESEUS|3|Besieger des Minotaurus|Ariadne
+ARIADNE|3|Gab Theseus den Faden|Labyrinth
+PERSEUS|3|Tötete Medusa|Spiegelnder Schild
+JASON|3|Anführer der Argonauten|Goldenes Vlies
+ARGONAUTEN|3|Jasons Gefährten|Schiff Argo
+HEKTOR|3|Trojanischer Held|Achilles tötete ihn
+HELENA|3|Schönste Frau, Anlass des Trojanischen Kriegs|Sparta
+AGAMEMNON|3|Anführer der Griechen vor Troja|Mykene
+CHIMÄRE|3|Feuerspeiendes Mischwesen|Löwe, Ziege, Schlange
+HYDRA|3|Vielköpfige Schlange|Herakles
+KERBEROS|3|Höllenhund mit drei Köpfen|Hades
+STYX|3|Fluss der Unterwelt|Der Fährmann bringt die Toten hinüber
+ELYSIUM|3|Gefilde der Seligen|Antikes Paradies
+WALKÜRE|3|Nordische Schlachtjungfrau|Wagners Ritt
+YGGDRASIL|3|Weltenbaum der Nordmänner|Esche
+FENRIR|3|Riesenwolf der Edda|Ragnarök
+RAGNARÖK|3|Weltuntergang der nordischen Mythen|Götterdämmerung
+BALDUR|3|Nordischer Lichtgott|Von einem Mistelzweig getötet
+OSIRIS|3|Ägyptischer Gott der Unterwelt|Gatte der Isis
+ANUBIS|3|Ägyptischer Gott mit Schakalkopf|Mumien
+HORUS|3|Ägyptischer Falkengott|Auge
+ISIS|3|Ägyptische Muttergöttin|Gattin des Osiris
+VISHNU|3|Hindugott, der Erhalter|Avatare
+SHIVA|3|Hindugott, der Zerstörer|Tanzend
+GANESHA|3|Hindugott mit Elefantenkopf|Glück
+RAMSES|3|Großer Pharao des Neuen Reichs|Abu Simbel
+ECHNATON|3|Pharao, der nur Aton verehrte|Nofretete
+CHEOPS|3|Pharao der größten Pyramide|Gizeh
+PERIKLES|3|Athenischer Staatsmann|Goldenes Zeitalter
+LEONIDAS|3|König der 300 Spartaner|Thermopylen
+XERXES|3|Persischer Großkönig gegen Griechenland|Thermopylen
+ALEXANDER|3|Makedonischer Eroberer bis Indien|Der Große
+DIADOCHEN|3|Nachfolger Alexanders|Erbstreit
+SCIPIO|3|Römer, der Hannibal besiegte|Africanus
+GRACCHEN|3|Römische Reformerbrüder|Volkstribunen
+SULLA|3|Römischer Diktator vor Caesar|Proskriptionen
+CICERO|3|Römischer Redner|Catilina
+POMPEIUS|3|Rivale Caesars|Triumvirat
+BRUTUS|3|Caesars Mörder|Auch du, mein Sohn
+OKTAVIAN|3|Späterer Kaiser Augustus|Actium
+KONSTANTIN|3|Erster christlicher Kaiser Roms|Byzanz
+JUSTINIAN|3|Oströmischer Kaiser mit Gesetzbuch|Hagia Sophia
+THEODERICH|3|Ostgotenkönig in Ravenna|Dietrich von Bern
+CHLODWIG|3|Frankenkönig, ließ sich taufen|Merowinger
+MEROWINGER|3|Frühes Frankengeschlecht|Chlodwig
+KAROLINGER|3|Dynastie Karls des Großen|Pippin
+OTTONEN|3|Sächsische Kaiserdynastie|Lechfeld
+SALIER|3|Kaiserdynastie mit dem Gang nach Canossa|Heinrich IV.
+STAUFER|3|Kaiserdynastie Barbarossas|Hohen-
+CANOSSA|3|Ort des Bußgangs 1077|Heinrich IV.
+WORMS|3|Stadt des Reichstags 1521|Luther
+AUGSBURG|3|Stadt des Religionsfriedens 1555|Fugger
+FUGGER|3|Reiche Kaufmannsfamilie aus Augsburg|Älteste Sozialsiedlung
+MAGNACARTA|3|Englische Freiheitsurkunde 1215|Johann Ohneland
+TEMPLER|3|Ritterorden der Kreuzzüge|Freitag, der 13.
+SALADIN|3|Sultan, der Jerusalem eroberte|Ayyubiden
+TAMERLAN|3|Mongolischer Eroberer aus Samarkand|Timur
+SAMARKAND|3|Stadt an der Seidenstraße|Registan
+MARCOPOLO|3|Venezianer am Hof des Kublai Khan|Reisebericht
+MONTEZUMA|3|Aztekenherrscher|Rache
+ATAHUALPA|3|Letzter Inka-Herrscher|Pizarro
+CROMWELL|3|Lordprotektor Englands|Puritaner
+DANTON|3|Revolutionär, guillotiniert 1794|Büchner
+MARAT|3|Revolutionär, im Bad ermordet|David malte es
+GUILLOTINE|3|Fallbeil der Revolution|Kopf ab
+METTERNICH|3|Österreichischer Staatskanzler|Wiener Kongress
+TALLEYRAND|3|Französischer Diplomat|Wiener Kongress
+GARIBALDI|3|Held der italienischen Einigung|Rothemden
+BOLIVAR|3|Befreier Südamerikas|Libertador
+VERDUN|3|Schlacht 1916|Blutpumpe
+SOMME|3|Fluss, Schlacht 1916|Erster Panzereinsatz
+NORMANDIE|3|Landung der Alliierten 1944|D-Day
+GULAG|3|Sowjetisches Lagersystem|Solschenizyn
+GLASNOST|3|Gorbatschows Offenheit|Transparenz
+WALESA|3|Polnischer Gewerkschaftsführer|Danzig
+TIANANMEN|3|Platz in Peking, 1989|Panzermann
+NEHRU|3|Erster Premier Indiens|Jawaharlal
+CASTRO|3|Kubanischer Revolutionsführer|Fidel
+GUEVARA|3|Revolutionär mit Baskenmütze|Che
+PINOCHET|3|Chilenischer Diktator|1973
+PERON|3|Argentinischer Präsident|Evita
+FRANCO|3|Spanischer Diktator|Caudillo
+SALAZAR|3|Portugiesischer Diktator|Estado Novo
+TITO|3|Jugoslawischer Staatschef|Partisanen
+ATATÜRK|3|Gründer der modernen Türkei|Mustafa Kemal
+BRUEGEL|3|Flämischer Maler der Bauernhochzeit|Pieter
+BOSCH|3|Maler des Gartens der Lüste|Hieronymus
+VANEYCK|3|Maler des Genter Altars|Jan
+HOLBEIN|3|Maler am Hof Heinrichs VIII.|Hans
+CRANACH|3|Maler der Reformation|Lucas
+GRÜNEWALD|3|Maler des Isenheimer Altars|Matthias
+TIZIAN|3|Venezianischer Renaissancemaler|Venus von Urbino
+TINTORETTO|3|Venezianischer Maler|Kleiner Färber
+GIOTTO|3|Maler der Arena-Kapelle|Padua
+DONATELLO|3|Bildhauer des bronzenen David|Florenz
+BERNINI|3|Barockbildhauer in Rom|Petersplatz
+VELAZQUEZ|3|Maler der Las Meninas|Madrid
+GOYA|3|Spanischer Maler der Erschießungen|Maja
+ELGRECO|3|Maler aus Kreta in Toledo|Der Grieche
+TURNER|3|Englischer Maler des Lichts|William
+CONSTABLE|3|Englischer Landschaftsmaler|Heuwagen
+FRIEDRICH|3|Maler des Wanderers über dem Nebelmeer|Caspar David
+SPITZWEG|3|Maler des armen Poeten|Carl
+MENZEL|3|Maler des Flötenkonzerts|Adolph
+LIEBERMANN|3|Berliner Impressionist|Max
+NOLDE|3|Expressionistischer Maler|Emil
+KIRCHNER|3|Maler der Brücke|Ernst Ludwig
+MARC|3|Maler der blauen Pferde|Franz
+MACKE|3|Blauer Reiter, starb 1914|August
+FEININGER|3|Bauhaus-Maler von Kirchen|Lyonel
+SCHIELE|3|Wiener Expressionist|Egon
+KOKOSCHKA|3|Maler der Windsbraut|Oskar
+MONDRIAN|3|Maler roter, gelber und blauer Felder|Piet
+MALEWITSCH|3|Maler des schwarzen Quadrats|Suprematismus
+ROTHKO|3|Maler großer Farbfelder|Mark
+HARING|3|Pop-Art mit tanzenden Strichmännchen|Keith
+BASQUIAT|3|Neoexpressionist aus New York|Krone
+KOONS|3|Künstler des Ballonhunds|Jeff
+HIRST|3|Künstler mit Hai in Formaldehyd|Damien
+CHRISTO|3|Verhüllte den Reichstag|Jeanne-Claude
+KUBISMUS|3|Stil von Picasso und Braque|Würfel und Facetten
+FAUVISMUS|3|Stil der wilden Farben|Matisse
+ROMANTIK|3|Epoche der Sehnsucht|Blaue Blume
+KLASSIK|3|Epoche Goethes und Schillers|Weimar
+AQUARELL|3|Wasserfarbenmalerei|Transparent
+RADIERUNG|3|Tiefdruck mit Säure|Ätzen
+TRIPTYCHON|3|Dreiteiliges Altarbild|Flügel
+KAPITELL|3|Kopf einer Säule|Ionisch
+APSIS|3|Halbrunder Chorabschluss einer Kirche|Altar
+KRYPTA|3|Unterkirche|Gruft
+AQUÄDUKT|3|Römische Wasserleitung|Pont du Gard
+OBELISK|3|Ägyptische Steinsäule|Spitze
+ZIGGURAT|3|Mesopotamischer Stufentempel|Babel
+PAGODE|3|Mehrstöckiger Turmtempel Asiens|Buddhistisch
+MINARETT|3|Turm einer Moschee|Muezzin
+KANON|3|Musikstück mit zeitversetzten Stimmen|Bruder Jakob
+SONATE|3|Instrumentalwerk in mehreren Sätzen|Mondschein
+KANTATE|3|Gesangswerk mit Chor und Arien|Bach
+ORATORIUM|3|Geistliches Werk ohne Bühne|Messias
+REQUIEM|3|Totenmesse|Mozarts letztes Werk
+ETÜDE|3|Übungsstück|Chopin
+NOCTURNE|3|Nachtstück|Chopin
+PRÄLUDIUM|3|Vorspiel|Bach
+MENUETT|3|Höfischer Tanz im Dreivierteltakt|Barock
+POLONAISE|3|Polnischer Schreittanz|Chopin
+MAZURKA|3|Polnischer Volkstanz|Dreier
+BOLERO|3|Werk von Ravel mit einem Rhythmus|Steigerung
+RAVEL|3|Komponist des Boléro|Maurice
+DEBUSSY|3|Komponist von Clair de lune|Impressionismus
+SATIE|3|Komponist der Gymnopédies|Erik
+BIZET|3|Komponist der Carmen|Georges
+OFFENBACH|3|Komponist des Can-Can|Orpheus in der Unterwelt
+SIBELIUS|3|Finnischer Komponist|Finlandia
+GRIEG|3|Norwegischer Komponist|Peer Gynt
+PROKOFJEW|3|Komponist von Peter und der Wolf|Sergej
+MUSSORGSKI|3|Komponist der Bilder einer Ausstellung|Modest
+BARTOK|3|Ungarischer Komponist|Béla
+MONTEVERDI|3|Komponist der frühen Oper|Orfeo
+PURCELL|3|Englischer Barockkomponist|Dido
+TELEMANN|3|Barockkomponist aus Hamburg|Georg Philipp
+BRUCKNER|3|Österreichischer Sinfoniker|Anton
+SCHÖNBERG|3|Komponist der Zwölftonmusik|Arnold
+WEBERN|3|Zwölftonkomponist|Anton
+CAGE|3|Komponist von 4'33''|John
+GLASS|3|Minimalist|Philip
+ORFF|3|Komponist der Carmina Burana|Carl
+WEILL|3|Komponist der Dreigroschenoper|Kurt
+LEHAR|3|Komponist der lustigen Witwe|Franz
+ADAGIO|3|Langsames Tempo|Gemächlich
+ALLEGRO|3|Schnelles Tempo|Heiter
+FORTE|3|Laut in der Musik|f
+PIANISSIMO|3|Sehr leise|pp
+CRESCENDO|3|Lauter werdend|Steigerung
+STACCATO|3|Kurz abgestoßen|Punkte über den Noten
+LEGATO|3|Gebunden gespielt|Bogen über den Noten
+FERMATE|3|Haltezeichen in Noten|Sieht aus wie ein Auge
+TERZ|3|Intervall von drei Tönen|Dur oder Moll
+QUINTE|3|Intervall über fünf Töne|Zirkel
+ARPEGGIO|3|Gebrochener Akkord|Harfe
+SOPRAN|3|Höchste Frauenstimme|Königin der Nacht
+BARITON|3|Mittlere Männerstimme|Zwischen Tenor und Bass
+TENOR|3|Hohe Männerstimme, auch Grundhaltung|Die Drei …
+CEMBALO|3|Barockes Tasteninstrument|Saiten werden gezupft
+OBOE|3|Doppelrohrblatt-Instrument|Gibt den Stimmton A
+FAGOTT|3|Tiefes Holzblasinstrument|Großvater in Peter und der Wolf
+KLARINETTE|3|Holzblasinstrument mit einfachem Rohrblatt|Mozart-Konzert
+POSAUNE|3|Blechblasinstrument mit Zug|Jericho
+DUDELSACK|3|Schottisches Blasinstrument|Highlands
+SITAR|3|Indisches Saiteninstrument|Ravi Shankar
+THEREMIN|3|Instrument, das man nicht berührt|Antennen
+BANDONEON|3|Tango-Instrument|Argentinien
+UKULELE|3|Kleine hawaiianische Gitarre|Vier Saiten
+DIDGERIDOO|3|Blasinstrument der Aborigines|Eukalyptus
+MARIMBA|3|Großes Holzstabspiel|Afrika
+CELESTA|3|Glockenspielklavier|Tanz der Zuckerfee
+ANAPHER|3|Wiederholung am Satzanfang|Stilmittel
+LITOTES|3|Bejahung durch verneintes Gegenteil|nicht schlecht
+METONYMIE|3|Ersetzung durch verwandten Begriff|Krone für König
+SYNEKDOCHE|3|Teil steht fürs Ganze|Dach über dem Kopf
+PLEONASMUS|3|Doppelt gemoppelt|weißer Schimmel
+TAUTOLOGIE|3|Wiederholung desselben mit anderen Worten|nie und nimmer
+APHORISMUS|3|Kurzer geistreicher Sinnspruch|Lichtenberg
+EPIGRAMM|3|Kurzes Spottgedicht|Pointe
+HEXAMETER|3|Versmaß antiker Epen|Sechs Versfüße
+JAMBUS|3|Versfuß unbetont-betont|Shakespeare
+DAKTYLUS|3|Versfuß betont-unbetont-unbetont|Griechisch für Finger
+TROCHÄUS|3|Versfuß betont-unbetont|Gegenteil des Jambus
+ELEGIE|3|Klagegedicht|Duineser
+HYMNE|3|Feierlicher Lobgesang|National-
+GLOSSE|3|Spöttischer Kommentar|Zeitung
+FEUILLETON|3|Kulturteil der Zeitung|Kritik
+KOLUMNE|3|Regelmäßiger Meinungsbeitrag|Feste Ecke in der Zeitung
+LEKTOR|3|Prüft Manuskripte im Verlag|Korrektur
+ETYMOLOGIE|3|Lehre der Wortherkunft|Ursprung
+SEMANTIK|3|Bedeutungslehre|Sinn
+SYNTAX|3|Satzbaulehre|Grammatik
+PHONETIK|3|Lautlehre|IPA
+LINGUISTIK|3|Sprachwissenschaft|Chomsky
+HOMONYM|3|Gleiches Wort, andere Bedeutung|Bank
+ANTONYM|3|Wort mit gegenteiliger Bedeutung|heiß – kalt
+ARCHAISMUS|3|Veraltetes Wort|Altertümlich
+SANSKRIT|3|Altindische Sprache|Veden
+ARAMÄISCH|3|Sprache Jesu|Semitisch
+SUAHELI|3|Verkehrssprache Ostafrikas|Hakuna Matata
+QUECHUA|3|Sprache der Inka|Anden
+JIDDISCH|3|Sprache osteuropäischer Juden|Schlemiel
+FRIESISCH|3|Sprache an der Nordsee|Sylt
+SORBISCH|3|Slawische Minderheitensprache in der Lausitz|Spreewald
+BASKISCH|3|Isolierte Sprache in Spanien|Euskara
+MANDARIN|3|Hochchinesisch|Pinyin
+KYRILLISCH|3|Schrift des Russischen|Benannt nach einem Mönch
+RUNEN|3|Germanische Schriftzeichen|Futhark
+HERALDIK|3|Wappenkunde|Schild
+NUMISMATIK|3|Münzkunde|Sammler
+PHILATELIE|3|Briefmarkenkunde|Sammler
+KINTSUGI|3|Japanische Reparatur mit Gold|Keramik
+TATAMI|3|Japanische Reisstrohmatte|Dojo
+SASHIMI|3|Roher Fisch ohne Reis|Japan
+TEMPURA|3|Japanisch frittiert im Teig|Garnelen
+MISO|3|Japanische Sojapaste|Suppe
+CEVICHE|3|Roher Fisch in Limettensaft|Peru
+BORSCHTSCH|3|Rote-Bete-Suppe|Osteuropa
+PIROGGEN|3|Gefüllte Teigtaschen aus Osteuropa|Polen
+BLINI|3|Kleine russische Pfannkuchen|Kaviar
+SCHASCHLIK|3|Fleischspieß|Kaukasus
+TZATZIKI|3|Griechischer Joghurtdip mit Gurke|Knoblauch
+MOUSSAKA|3|Griechischer Auberginenauflauf|Hackfleisch
+CHURROS|3|Spanisches Spritzgebäck|Schokolade
+GUACAMOLE|3|Mexikanischer Avocadodip|Limette
+TORTILLA|3|Mexikanischer Maisfladen oder spanisches Omelett|Wrap
+ENCHILADA|3|Gefüllte, überbackene Tortilla|Mexiko
+QUESADILLA|3|Tortilla mit Käse|Mexiko
+JAMBALAYA|3|Reisgericht aus Louisiana|Kreolisch
+CASSOULET|3|Bohneneintopf aus Südfrankreich|Toulouse
+QUICHE|3|Französische Speck-Eier-Tarte|Lorraine
+SOUFFLE|3|Luftiger Eierauflauf|Fällt schnell zusammen
+PANNACOTTA|3|Italienischer Sahnepudding|Gekochte Sahne
+OSSOBUCO|3|Geschmorte Kalbshaxe|Mailand
+CARPACCIO|3|Hauchdünnes rohes Rindfleisch|Venedig
+POLENTA|3|Maisbrei aus Norditalien|Gelb
+FOCACCIA|3|Italienisches Fladenbrot|Rosmarin
+PROSECCO|3|Italienischer Schaumwein|Venetien
+GRAPPA|3|Italienischer Tresterbrand|Digestif
+CHIANTI|3|Rotwein aus der Toskana|Strohflasche
+RIESLING|3|Weißweinrebe von Mosel und Rhein|Trocken oder lieblich
+BURGUNDER|3|Weinregion und Rebsorte|Pinot
+CHAMPAGNER|3|Schaumwein aus Frankreich|Dom Pérignon
+COGNAC|3|Französischer Weinbrand|Charente
+ABSINTH|3|Grüne Fee|Wermut
+TEQUILA|3|Agavenschnaps aus Mexiko|Salz und Zitrone
+NOUGAT|3|Süße Masse aus Nüssen und Zucker|Montélimar`.trim().split('\n').map(l=>{const[raw,t,clue,tip]=l.split('|');
   const um=[...new Set(raw.match(/[ÄÖÜß]/g)||[])].map(ch=>`${ch} = ${UML[ch]}`);
   return{a:raw.replace(/[ÄÖÜß]/g,ch=>UML[ch]),t:+t,clue,tip,um}});
 const SOLWORDS=['SCHLAUBERGER','WELTENBUMMLER','GEISTESBLITZ','STERNSTUNDE','WORTAKROBAT','VOLLTREFFER','GLUECKSPILZ','QUIZMEISTER','DENKSPORT','KNOBELEI','KOPFNUSS','TREFFER','GENIAL','KLASSE','SPITZE','BRAVO','SUPER','BINGO','HURRA','RAETSELPROFI','SCHLAUKOPF','WISSENSDURST','ALLESKOENNER','BESSERWISSER','GEHIRNJOGGING','KOPFZERBRECHEN','MEISTERLEISTUNG','GLANZLEISTUNG','SPITZENKLASSE','ERFOLGSERLEBNIS','HOCHGENUSS','TAUSENDSASSA','NEUNMALKLUG','DENKMASCHINE','WUNDERKIND','MEISTERSTUECK','GLANZSTUECK','PRACHTKERL','FEUERWERK','TOPLEISTUNG','SIEGERTYP','ENTDECKER','ZAUBEREI','GEDANKENBLITZ','SONNENSCHEIN','WELTKLASSE','SPITZENREITER','KNOBELKOENIG','DENKERMUETZE','GROSSARTIG','FANTASTISCH','HERVORRAGEND','UNSCHLAGBAR','AUSGEZEICHNET','WUNDERBAR','PERFEKT','MEISTER','CHAMPION','GEWINNER','JACKPOT','TREFFSICHER','SCHARFSINN','GEISTREICH','ERLEUCHTUNG','DURCHBLICK','KOMBINATION','SPUERNASE','DETEKTIVARBEIT','SCHATZSUCHE','WORTSCHATZ','BUCHSTABENSALAT','LOESUNGSWORT','TRAUMERGEBNIS','HELDENTAT','GLANZLICHT','HIMMELSSTURM','SIEGESZUG','REKORDJAGD','DENKSPIEL','RAETSELSPASS','WISSENSRIESE','ABENTEUER','SCHLAGFERTIG','ALLWISSEND','UNIVERSALGENIE','GEDANKENSPIEL','KNIFFELIG','HELLE','STARK','KLASSIKER','STERNCHEN','BESTLEISTUNG'];
@@ -1226,16 +2576,21 @@ const SOLS=SOLWORDS.filter(w=>!BANK.some(b=>b.a===w));
 const BANKMAP=new Map(BANK.map(b=>[b.a,b]));
 // Fest vorgeplante Level: jedes Wort kommt in allen 50 Leveln nur einmal vor, jedes Level hat ein eigenes Lösungswort
 const PLAN_V=2,PLAN=[{"W":10,"H":11,"w":[["ELFMETER",3,0,"A"],["CURRYWURST",0,7,"D"],["KOKOSNUSS",8,0,"A"],["ASTRONAUT",6,0,"A"],["ANANAS",5,5,"D"],["TOKIO",6,2,"D"],["SOMMER",1,3,"D"],["EICHE",0,5,"A"]],"s":["STERNCHEN",[[1,3],[6,2],[3,0],[3,7],[6,5],[0,7],[0,8],[0,5],[8,5]]]},{"W":11,"H":11,"w":[["STADION",3,0,"A"],["FRANKREICH",0,6,"D"],["PINOCCHIO",2,4,"D"],["MUENCHEN",6,0,"A"],["SCHACH",8,2,"A"],["HARFE",2,2,"D"],["KAFFEE",0,3,"A"],["ASIEN",2,6,"A"]],"s":["KOPFNUSS",[[0,3],[5,4],[2,4],[5,2],[3,6],[6,1],[2,7],[8,2]]]},{"W":10,"H":10,"w":[["FRUEHLING",5,0,"A"],["FLUGZEUG",2,8,"D"],["HANDBALL",3,1,"A"],["SPINNE",0,3,"D"],["GEHIRN",1,1,"D"],["SPIEGEL",0,3,"A"],["VENEDIG",9,2,"A"],["LAMPE",5,5,"D"],["TOMATE",7,3,"A"]],"s":["ZAUBEREI",[[6,8],[7,6],[8,8],[3,5],[9,5],[5,1],[5,3],[0,5]]]},{"W":11,"H":11,"w":[["REGENBOGEN",5,0,"A"],["KAENGURU",3,1,"D"],["BRASILIEN",9,0,"A"],["SPIDERMAN",1,8,"D"],["BRILLE",5,5,"D"],["PYRAMIDE",3,3,"A"],["TREPPE",0,3,"D"],["KATZE",0,1,"A"],["OASE",1,6,"A"]],"s":["KNOBELEI",[[0,1],[6,1],[1,6],[9,0],[0,5],[9,5],[5,3],[3,8]]]},{"W":10,"H":10,"w":[["SPANIEN",7,3,"A"],["KOLUMBUS",0,3,"D"],["SCHOKOLADE",0,5,"D"],["ZIRKUS",0,0,"A"],["PLUTO",3,1,"A"],["ITALIEN",3,7,"D"],["PFEFFER",3,1,"D"],["RIESE",9,1,"A"],["CHINA",4,9,"D"]],"s":["ENTDECKER",[[7,8],[9,7],[3,4],[8,5],[9,5],[4,9],[0,3],[5,1],[9,1]]]},{"W":10,"H":10,"w":[["NEWYORK",9,1,"A"],["AEGYPTEN",2,1,"D"],["GLETSCHER",4,1,"A"],["POLIZEI",6,1,"A"],["RHEIN",3,7,"D"],["EULE",4,3,"D"],["FAHRRAD",2,0,"A"],["ARZT",1,4,"D"],["ASTERIX",0,9,"D"]],"s":["DENKSPORT",[[2,6],[4,3],[7,7],[9,7],[4,5],[6,1],[9,5],[2,4],[2,9]]]},{"W":11,"H":11,"w":[["KROKODIL",10,0,"A"],["SILVESTER",2,1,"D"],["KARNEVAL",3,7,"D"],["HERBST",6,0,"A"],["EVEREST",0,5,"D"],["SONNE",2,1,"A"],["LUNGE",4,1,"A"],["NEBEL",4,3,"D"],["TULPE",8,1,"A"],["RAKETE",3,5,"A"]],"s":["DENKSPIEL",[[10,5],[4,5],[2,3],[3,7],[6,4],[8,4],[3,1],[6,1],[8,3]]]},{"W":11,"H":11,"w":[["NILPFERD",4,1,"A"],["ZUGSPITZE",0,4,"D"],["ZWIEBEL",2,2,"D"],["BUTTER",6,2,"A"],["DETEKTIV",3,6,"D"],["WOLKE",8,0,"A"],["FUSSBALL",1,3,"A"],["KANADA",0,8,"D"],["TANGO",8,6,"A"],["BALLON",4,10,"D"]],"s":["KLASSIKER",[[0,8],[7,10],[8,7],[1,6],[3,4],[4,2],[8,3],[6,6],[4,7]]]},{"W":11,"H":11,"w":[["VOLLEYBALL",4,1,"A"],["SCHLITTEN",1,9,"D"],["KNOBLAUCH",2,2,"D"],["ERDBEERE",1,7,"D"],["WIESE",8,5,"A"],["AMEISE",1,5,"A"],["KAESE",0,5,"D"],["HAGEL",10,2,"A"],["BLITZ",6,1,"A"],["BLUT",8,0,"A"]],"s":["ABENTEUER",[[10,3],[6,1],[1,10],[9,9],[6,4],[8,7],[8,2],[4,5],[2,7]]]},{"W":11,"H":11,"w":[["FEUERWEHR",5,0,"A"],["SEESTERN",3,1,"D"],["EINSTEIN",8,1,"A"],["ELEFANT",3,3,"D"],["SKELETT",3,1,"A"],["GOETHE",0,6,"D"],["WINTER",5,5,"D"],["KARTOFFEL",1,2,"A"],["FLOETE",0,10,"D"],["BREZEL",10,4,"A"],["ENTE",7,8,"D"]],"s":["WELTKLASSE",[[5,5],[5,6],[4,3],[8,5],[1,2],[1,10],[7,3],[6,1],[3,1],[10,8]]]},{"W":12,"H":12,"w":[["PANDORA",5,5,"A"],["SCHLAGZEUG",1,11,"D"],["MONOPOLY",1,5,"D"],["MINIONS",1,5,"A"],["INDIEN",0,7,"D"],["GODZILLA",4,9,"D"],["JAPAN",11,6,"A"],["GALILEI",7,1,"A"],["MICKYMAUS",1,2,"D"],["KUCHEN",3,0,"A"],["WECKER",0,0,"D"]],"s":["WUNDERKIND",[[0,0],[9,11],[11,10],[6,9],[7,6],[5,10],[4,2],[1,6],[3,5],[2,7]]]},{"W":12,"H":12,"w":[["SUPERMAN",0,4,"A"],["PYRENAEEN",0,6,"D"],["ARMSTRONG",0,10,"D"],["KLAVIER",5,4,"A"],["GEDICHT",2,8,"D"],["BIENE",3,4,"A"],["HAND",7,8,"A"],["KAROTTE",5,4,"D"],["POPCORN",8,0,"A"],["SCHNECKE",11,0,"A"],["ATOM",6,1,"D"]],"s":["PRACHTKERL",[[0,6],[7,4],[7,9],[8,3],[11,2],[7,1],[11,6],[3,8],[5,10],[5,5]]]},{"W":12,"H":12,"w":[["FENSTER",9,0,"A"],["MINOTAURUS",0,3,"D"],["MONARCHIE",1,5,"D"],["DOENER",3,2,"A"],["AKROPOLIS",5,3,"A"],["EUROPA",1,7,"D"],["ASTEROID",4,11,"D"],["BAECKER",4,1,"D"],["EISEN",1,7,"A"],["STUHL",1,9,"D"],["ROSE",7,8,"A"]],"s":["SCHARFSINN",[[5,11],[6,5],[4,9],[5,1],[3,7],[9,0],[7,10],[1,3],[1,11],[3,5]]]},{"W":11,"H":12,"w":[["SIZILIEN",9,1,"A"],["SCHLANGE",2,7,"D"],["ATLANTIK",3,2,"D"],["NEPTUN",7,2,"A"],["BIATHLON",4,5,"D"],["ISLAND",5,5,"A"],["INSULIN",11,4,"A"],["DRESDEN",5,10,"D"],["TELESKOP",2,3,"A"],["CHOPIN",0,9,"D"],["FROSCH",0,5,"A"],["BALI",5,0,"A"]],"s":["DURCHBLICK",[[5,10],[7,6],[0,6],[3,7],[8,5],[5,0],[11,8],[9,2],[0,9],[2,8]]]},{"W":11,"H":11,"w":[["PINGUIN",8,3,"A"],["AUSTRALIEN",1,4,"D"],["GROENLAND",1,9,"D"],["TRAUBE",4,4,"A"],["ZEITUNG",0,7,"D"],["GEIGE",1,6,"A"],["GOLF",6,7,"A"],["DONNER",10,2,"A"],["MAMMUT",2,0,"A"],["AMERIKA",1,0,"D"],["KENIA",6,0,"A"],["NEMO",0,2,"D"]],"s":["KOMBINATION",[[6,0],[3,9],[2,2],[4,8],[2,7],[8,9],[1,4],[4,4],[1,8],[6,8],[10,5]]]},{"W":12,"H":12,"w":[["NIBELUNGEN",4,0,"A"],["BUNDESLIGA",2,6,"D"],["MADAGASKAR",7,0,"A"],["NIRVANA",3,1,"D"],["ACHILLES",9,3,"A"],["KARATE",6,3,"D"],["ADLER",7,8,"D"],["ROBBE",2,3,"A"],["KOELN",1,4,"D"],["TIGER",11,0,"A"],["MAGEN",0,9,"D"],["NASE",1,8,"A"]],"s":["SONNENSCHEIN",[[7,6],[2,4],[4,6],[8,1],[10,8],[4,9],[1,10],[9,4],[9,5],[11,3],[4,1],[5,4]]]},{"W":12,"H":12,"w":[["BASKETBALL",4,2,"A"],["WASHINGTON",2,4,"D"],["GUTENBERG",9,2,"A"],["EISENBAHN",1,6,"D"],["SCHWEIZ",2,1,"A"],["NARZISS",11,4,"A"],["GANGES",6,10,"D"],["INSEL",0,11,"D"],["CLOWN",7,0,"A"],["ORGEL",7,2,"D"],["SCHAF",6,0,"D"],["ERDE",6,8,"D"],["HASE",0,1,"D"]],"s":["BESSERWISSER",[[4,2],[1,6],[11,10],[4,4],[4,6],[11,6],[7,3],[0,11],[2,1],[6,0],[9,8],[8,2]]]},{"W":11,"H":12,"w":[["MOZART",10,5,"A"],["LEUCHTTURM",1,5,"D"],["SUPERNOVA",2,8,"D"],["EIDECHSE",2,2,"A"],["PROTEIN",7,2,"A"],["SCHNEE",5,3,"A"],["STRAUSS",5,3,"D"],["STEUER",9,0,"A"],["KAKTUS",4,0,"D"],["PLANET",5,10,"D"],["PFERD",0,2,"D"],["ZEUS",11,0,"A"],["ALPEN",0,0,"A"]],"s":["STERNSTUNDE",[[5,3],[6,5],[0,3],[9,5],[5,6],[9,0],[10,10],[11,2],[7,8],[4,2],[2,2]]]},{"W":12,"H":12,"w":[["SCHWIMMEN",2,1,"A"],["BEETHOVEN",0,8,"D"],["GLUEHBIRNE",8,0,"A"],["METEORIT",2,6,"D"],["GIRAFFE",5,0,"A"],["ZUCKER",0,2,"D"],["ATHEN",5,3,"D"],["WOLF",2,4,"D"],["ZWERG",0,2,"A"],["AUGE",3,0,"D"],["HUND",4,8,"A"],["ALADDIN",1,11,"D"],["GANS",8,0,"D"]],"s":["GLANZSTUECK",[[5,0],[4,4],[3,11],[8,8],[0,2],[11,0],[9,6],[4,9],[8,3],[2,2],[3,2]]]},{"W":12,"H":12,"w":[["SHERLOCK",8,1,"A"],["ADRENALIN",2,5,"D"],["TROMPETE",3,3,"D"],["NUDELN",10,0,"A"],["FRISEUR",5,1,"D"],["OPER",5,3,"A"],["HAVANNA",2,4,"A"],["MALLORCA",1,10,"D"],["GLOCKE",4,8,"D"],["GOLD",4,8,"A"],["BROT",3,0,"A"],["ECHO",0,2,"D"],["ZEPPELIN",0,1,"A"]],"s":["TOPLEISTUNG",[[3,3],[3,2],[7,3],[4,10],[5,5],[0,7],[8,1],[9,3],[10,1],[2,8],[4,8]]]},{"W":12,"H":12,"w":[["FAULTIER",2,1,"A"],["LABYRINTH",2,4,"D"],["MAUERFALL",1,2,"D"],["ATLANTIS",8,0,"A"],["ELBE",4,2,"A"],["NORWEGEN",0,8,"D"],["ROEMER",6,4,"A"],["PEKING",5,6,"D"],["WALHALLA",4,0,"D"],["FONTANE",0,3,"A"],["AFFE",11,0,"A"],["NEPAL",4,7,"A"],["LATEIN",4,11,"D"],["LAMA",1,10,"D"]],"s":["RAETSELPROFI",[[6,4],[4,10],[7,11],[0,6],[8,7],[4,2],[9,0],[5,6],[2,8],[0,4],[11,2],[8,6]]]},{"W":12,"H":12,"w":[["NEUTRINO",11,1,"A"],["SCHUMACHER",2,5,"D"],["SINFONIE",4,2,"D"],["KARTHAGO",4,8,"D"],["KAPSTADT",7,4,"A"],["BAKTERIE",4,11,"D"],["AMSTERDAM",2,3,"A"],["NENA",6,0,"A"],["BODENSEE",2,0,"D"],["ETNA",9,0,"A"],["URAL",0,10,"D"],["MAUS",0,8,"A"],["URAN",0,3,"D"],["HUHN",0,2,"A"]],"s":["ERLEUCHTUNG",[[9,0],[2,8],[3,10],[11,2],[0,10],[3,5],[8,8],[7,11],[0,3],[6,0],[10,8]]]},{"W":12,"H":12,"w":[["EISHOCKEY",9,3,"A"],["CHURCHILL",3,4,"D"],["ELEKTRON",11,3,"A"],["SCHWEIN",5,10,"D"],["TATORT",6,7,"D"],["STORCH",6,6,"A"],["TEHERAN",4,2,"A"],["TEDDY",4,2,"D"],["RADAR",6,0,"A"],["EDINBURGH",0,0,"D"],["DIAMANT",1,0,"A"],["STERN",0,8,"D"],["OSCAR",0,7,"A"],["ROCKY",0,11,"D"]],"s":["MEISTERSTUECK",[[1,3],[9,10],[9,4],[0,8],[6,7],[11,5],[6,0],[5,10],[4,2],[5,4],[0,0],[2,11],[3,11]]]},{"W":13,"H":13,"w":[["SCHUBERT",4,0,"A"],["KRAFTWERK",0,7,"D"],["NOFRETETE",0,5,"D"],["KANDINSKY",0,0,"A"],["JUPITER",7,1,"A"],["FLAMENCO",2,5,"A"],["EVOLUTION",0,12,"D"],["GEPARD",1,9,"D"],["BUCH",2,1,"D"],["WUERFEL",6,2,"D"],["KALENDER",12,0,"A"],["RAFFAEL",10,0,"A"],["KIWI",8,7,"A"],["BIBER",7,10,"D"],["BURG",11,8,"A"]],"s":["TRAUMERGEBNIS",[[7,5],[7,7],[0,1],[11,9],[2,8],[12,6],[10,0],[1,9],[11,2],[2,1],[8,12],[8,10],[4,0]]]},{"W":13,"H":13,"w":[["ESPRESSO",3,3,"A"],["SCHLUESSEL",3,8,"D"],["OXYMORON",3,10,"D"],["EURO",7,7,"A"],["SEOUL",9,8,"A"],["SCHOTTLAND",3,12,"D"],["TRIATHLON",12,2,"A"],["NIAGARA",6,5,"D"],["PARIS",10,4,"A"],["ALPHABET",5,2,"D"],["PHARAO",8,1,"A"],["BOLT",6,0,"A"],["LASER",1,4,"D"],["WOLGA",1,2,"A"],["KAIRO",0,6,"D"]],"s":["GEDANKENSPIEL",[[9,5],[3,7],[12,12],[1,6],[12,10],[0,6],[4,4],[10,10],[9,8],[8,1],[10,7],[7,7],[6,2]]]},{"W":13,"H":13,"w":[["JAMESBOND",7,3,"A"],["SARDINIEN",2,10,"D"],["BUNDESTAG",3,6,"D"],["TANNE",9,6,"A"],["EXCALIBUR",4,4,"D"],["MOLEKUEL",4,1,"A"],["ALGEBRA",10,0,"A"],["MUSICAL",4,1,"D"],["MESSI",2,7,"A"],["PAELLA",0,8,"D"],["SAHARA",12,0,"A"],["IMPFUNG",0,6,"A"],["APFEL",0,3,"D"],["WAFFEL",2,0,"A"],["TEXAS",0,0,"A"]],"s":["SCHLAGFERTIG",[[2,10],[8,1],[12,2],[4,8],[7,4],[0,12],[2,3],[0,1],[4,10],[9,6],[0,6],[10,2]]]},{"W":13,"H":13,"w":[["SOLSTITIUM",2,3,"A"],["SMARTPHONE",1,12,"D"],["WIKINGER",4,5,"A"],["DIRIGENT",1,8,"D"],["LESSING",0,6,"D"],["ZIEGE",1,10,"D"],["SMETANA",2,3,"D"],["PUZZLE",10,7,"A"],["JAMAIKA",8,0,"A"],["CANBERRA",1,1,"D"],["MUESLI",0,2,"A"],["KERZE",7,10,"D"],["KONGO",8,5,"D"],["CHROMOSOM",12,0,"A"],["DELFIN",10,0,"A"]],"s":["WELTENBUMMLER",[[4,5],[5,10],[0,6],[8,8],[11,10],[10,5],[4,1],[10,8],[12,4],[8,2],[2,5],[4,3],[4,12]]]},{"W":13,"H":13,"w":[["TITANIC",7,1,"A"],["PALINDROM",4,2,"D"],["GERMANEN",10,0,"A"],["SCHILLER",4,6,"D"],["STARWARS",5,4,"D"],["MARS",5,1,"A"],["ISTANBUL",4,5,"A"],["NAPOLEON",4,9,"D"],["OLYMP",8,8,"A"],["PAPAGEI",6,12,"D"],["NOTE",11,9,"A"],["VAKUUM",0,11,"D"],["AFRIKA",2,7,"A"],["LOKI",1,5,"D"],["MONACO",2,0,"A"],["KAMEL",0,0,"D"]],"s":["UNIVERSALGENIE",[[4,11],[2,2],[4,5],[0,11],[10,6],[11,4],[5,4],[5,2],[8,9],[10,0],[3,0],[7,5],[2,10],[11,12]]]},{"W":13,"H":13,"w":[["MIKROSKOP",8,1,"A"],["HUGENOTTEN",3,8,"D"],["HABSBURGER",6,0,"A"],["FRESKO",5,6,"D"],["PORTUGAL",10,5,"A"],["MONGOLEI",5,12,"D"],["INTERNET",12,3,"A"],["KRIMI",8,3,"D"],["KALAHARI",3,4,"A"],["MARIO",8,1,"D"],["ZAHN",4,0,"D"],["TETRIS",0,10,"D"],["KOBALT",0,5,"A"],["KAKAO",0,5,"D"],["MEDUSA",1,0,"A"],["HERZ",0,1,"D"]],"s":["SPITZENKLASSE",[[1,4],[8,9],[11,1],[0,10],[4,0],[7,6],[12,8],[8,3],[10,12],[3,5],[6,3],[5,10],[1,1]]]},{"W":13,"H":13,"w":[["APHRODITE",7,4,"A"],["PROMETHEUS",1,6,"D"],["STOCKHOLM",1,8,"D"],["HERKULES",5,5,"A"],["GARDASEE",0,12,"D"],["KOMPASS",1,3,"A"],["TOLKIEN",3,10,"D"],["MOND",9,8,"A"],["KRETA",1,3,"D"],["CANNES",6,4,"D"],["DONAU",9,2,"A"],["GRASS",11,1,"A"],["BOXEN",3,0,"A"],["SYNONYM",0,1,"D"],["ORCA",9,9,"D"],["GAGARIN",12,6,"A"]],"s":["TAUSENDSASSA",[[7,11],[7,4],[9,6],[0,1],[3,3],[9,10],[9,2],[5,12],[12,9],[11,4],[1,8],[1,12]]]},{"W":13,"H":13,"w":[["WATERLOO",5,2,"A"],["PATAGONIEN",0,9,"D"],["WIMBLEDON",0,5,"D"],["BAIKAL",3,5,"A"],["IKEBANA",1,5,"A"],["LISSABON",1,3,"D"],["PHOTON",7,1,"A"],["URKNALL",9,6,"A"],["BLAUWAL",3,12,"D"],["PELE",7,1,"D"],["REGGAE",10,0,"A"],["SISI",2,0,"A"],["ABSEITS",0,0,"D"],["PRAG",8,7,"D"],["GOOGLE",11,7,"A"],["DART",9,4,"D"],["KERATIN",12,0,"A"]],"s":["MEISTERLEISTUNG",[[2,5],[10,1],[1,5],[4,3],[12,4],[5,5],[12,2],[3,10],[11,12],[3,7],[2,0],[7,4],[6,12],[9,9],[11,7]]]},{"W":13,"H":13,"w":[["FIBONACCI",8,2,"A"],["DONQUIJOTE",3,3,"D"],["STRADIVARI",11,2,"A"],["TITICACA",4,9,"D"],["MADONNA",5,5,"D"],["AKTIE",8,7,"D"],["EMINEM",5,0,"A"],["REICHSTAG",4,0,"D"],["SIRTAKI",4,6,"A"],["PRIMZAHL",2,12,"D"],["RIGA",3,7,"D"],["ANDEN",3,1,"A"],["MAYA",1,10,"D"],["HELIUM",1,5,"A"],["ODIN",0,2,"D"],["COOK",0,0,"A"]],"s":["GEDANKENBLITZ",[[5,7],[5,0],[3,3],[4,10],[3,2],[0,3],[1,6],[9,5],[8,4],[9,12],[11,7],[4,9],[6,12]]]},{"W":13,"H":13,"w":[["WARSCHAU",0,2,"A"],["HYPOTENUSE",0,7,"D"],["BRUESSEL",8,2,"A"],["KUBAKRISE",3,3,"D"],["ATHENE",6,3,"A"],["PHOENIX",5,5,"D"],["BONSAI",10,0,"A"],["COMPUTER",2,4,"A"],["PREUSSEN",1,11,"D"],["FABEL",8,0,"D"],["LEGO",8,9,"D"],["PROTON",11,7,"A"],["VENUS",4,0,"A"],["POKEMON",1,1,"D"],["MANN",9,12,"D"],["THOR",2,9,"D"]],"s":["ALLESKOENNER",[[10,4],[8,9],[12,0],[4,1],[0,5],[3,3],[4,9],[11,0],[6,7],[11,12],[8,5],[2,11]]]},{"W":13,"H":13,"w":[["BUKAREST",9,1,"A"],["ULANBATOR",1,5,"D"],["APARTHEID",7,1,"A"],["BANKSY",6,3,"D"],["GEYSIR",6,7,"D"],["KATHMANDU",0,9,"D"],["LOLITA",2,5,"A"],["TALLINN",4,0,"A"],["KARMA",3,1,"D"],["KARPATEN",11,5,"A"],["PENICILLIN",2,12,"D"],["HANOI",5,8,"A"],["KRAKE",0,6,"A"],["KABUL",0,3,"D"],["BERN",9,1,"D"]],"s":["DENKMASCHINE",[[7,9],[10,1],[11,12],[9,3],[6,1],[1,3],[9,7],[6,12],[5,8],[2,8],[4,5],[0,10]]]},{"W":13,"H":13,"w":[["REYKJAVIK",9,2,"A"],["PYTHAGORAS",1,7,"D"],["MATTERHORN",1,2,"D"],["STICKSTOFF",3,1,"A"],["KLEOPATRA",7,4,"A"],["AZTEKEN",5,10,"D"],["ASTANA",5,7,"A"],["MARATHON",4,12,"D"],["BOERSE",5,0,"A"],["BABYLON",5,0,"D"],["KIMONO",1,0,"A"],["KUBA",9,5,"D"],["INFLATION",12,1,"A"],["GRAF",0,10,"D"],["RUGBY",0,8,"A"]],"s":["GLANZLEISTUNG",[[6,7],[7,5],[9,7],[5,11],[6,10],[12,4],[5,2],[1,1],[3,6],[8,12],[10,5],[11,0],[0,10]]]},{"W":13,"H":13,"w":[["REVOLUTION",7,2,"A"],["KOPENHAGEN",3,11,"D"],["BERLINALE",4,6,"D"],["LORELEY",11,6,"A"],["TUNDRA",7,8,"D"],["OSMANEN",9,2,"A"],["ODYSSEUS",2,3,"D"],["SUMERER",5,3,"A"],["SAMURAI",1,9,"D"],["KORSIKA",1,6,"A"],["JORDAN",3,0,"A"],["AURORA",0,1,"D"],["PANAMA",0,0,"A"],["OZON",9,2,"D"],["DANTE",12,0,"A"],["EUKLID",7,0,"D"],["YOGA",0,7,"D"]],"s":["HERVORRAGEND",[[8,11],[12,6],[1,8],[7,4],[9,2],[5,9],[11,8],[0,1],[2,7],[7,3],[3,5],[12,0]]]},{"W":13,"H":13,"w":[["RAMMSTEIN",8,2,"A"],["PHOENIZIER",3,9,"D"],["JUGENDSTIL",1,7,"D"],["SATELLIT",10,3,"A"],["EINHORN",5,5,"A"],["CAESAR",7,3,"D"],["SPUTNIK",1,11,"D"],["SIBIRIEN",12,5,"A"],["LITHIUM",2,2,"A"],["HADES",2,5,"D"],["VILNIUS",0,2,"D"],["VIVALDI",0,0,"A"],["VATIKAN",0,0,"D"],["ABBA",11,0,"A"],["DUDEN",8,12,"D"],["LIMA",8,0,"D"]],"s":["AUSGEZEICHNET",[[11,0],[5,2],[10,3],[3,7],[11,12],[9,9],[12,11],[0,1],[7,3],[2,5],[5,11],[8,8],[2,0]]]},{"W":13,"H":14,"w":[["HELSINKI",9,0,"A"],["GRAMMATIK",2,4,"D"],["SOKRATES",7,0,"A"],["ROSSINI",5,7,"D"],["KOLIBRI",7,2,"D"],["ANAGRAMM",2,1,"A"],["MAROKKO",1,1,"D"],["OTTAWA",4,1,"A"],["LINCOLN",13,1,"A"],["ROMAN",0,8,"D"],["AVATAR",0,3,"A"],["KLIMT",11,5,"A"],["GLADIATOR",5,9,"D"],["SYDNEY",8,7,"A"],["WOYZECK",6,12,"D"],["ARIE",10,9,"A"],["APPLE",3,8,"A"],["MAHLER",0,11,"D"]],"s":["DETEKTIVARBEIT",[[8,9],[7,6],[8,4],[10,12],[5,1],[11,9],[13,2],[0,4],[3,8],[2,5],[11,2],[4,11],[9,7],[4,2]]]},{"W":14,"H":14,"w":[["LUXEMBURG",8,0,"A"],["DORIANGRAY",2,8,"D"],["LJUBLJANA",10,0,"A"],["HIMALAYA",6,4,"D"],["BAUHAUS",6,6,"D"],["TRAFALGAR",4,0,"A"],["SCHWEDEN",2,3,"A"],["ACCRA",0,4,"D"],["FINNLAND",0,10,"D"],["NADAL",7,8,"A"],["PICASSO",0,1,"A"],["EKLIPTIK",5,12,"D"],["ARARAT",13,0,"A"],["JAZZ",3,2,"D"],["KAFKA",12,9,"A"],["INKA",1,10,"A"],["GAUSS",0,13,"D"],["DAKAR",9,10,"D"]],"s":["BUCHSTABENSALAT",[[6,6],[8,6],[2,4],[6,4],[0,6],[13,5],[1,13],[10,3],[5,12],[7,8],[12,6],[4,2],[4,10],[12,10],[10,12]]]},{"W":14,"H":14,"w":[["BISMARCK",3,6,"A"],["CARAVAGGIO",1,11,"D"],["DEMOKRATIE",1,9,"D"],["SPARTA",6,6,"A"],["MEKONG",10,8,"A"],["KREUZZUG",3,13,"D"],["ESPERANTO",5,6,"D"],["ROBINHOOD",13,5,"A"],["FREUD",1,5,"A"],["ODYSSEE",8,1,"A"],["KOLOSSEUM",4,4,"D"],["MANDELA",10,0,"A"],["ISOBARE",6,1,"D"],["GENOM",12,0,"A"],["GOTIK",4,0,"A"],["SONETT",0,2,"D"],["MONET",2,0,"A"],["TESLA",0,0,"A"]],"s":["ERFOLGSERLEBNIS",[[1,7],[4,13],[1,5],[4,1],[0,3],[10,13],[6,6],[10,4],[3,11],[6,4],[12,1],[13,7],[2,2],[9,9],[8,4]]]},{"W":14,"H":14,"w":[["SANTIAGO",5,4,"A"],["BOTTICELLI",3,7,"D"],["HAMMURABI",4,9,"D"],["ALHAMBRA",10,6,"A"],["SIRIUS",12,6,"A"],["SAMBESI",7,11,"D"],["SERENGETI",5,4,"D"],["NAIROBI",7,1,"A"],["ZEHNKAMPF",5,13,"D"],["STRAWINSKY",4,2,"D"],["APOLLO",0,11,"D"],["ORIGAMI",0,7,"A"],["ROKOKO",2,8,"A"],["TROJA",1,5,"D"],["HOMER",2,1,"A"],["SUMO",0,3,"D"],["MINSK",0,0,"A"]],"s":["LOESUNGSWORT",[[10,7],[0,7],[2,4],[12,11],[8,9],[8,13],[5,10],[0,3],[8,2],[2,11],[7,4],[1,5]]]},{"W":14,"H":14,"w":[["REMBRANDT",8,0,"A"],["ROBINSON",1,6,"D"],["GULLIVER",1,0,"D"],["ADENAUER",1,4,"D"],["HANNIBAL",4,2,"A"],["KANZLER",0,9,"D"],["ORINOKO",2,6,"A"],["AXOLOTL",0,12,"D"],["ORWELL",6,8,"A"],["ANKARA",0,7,"A"],["OKTAVE",6,8,"D"],["ENTROPIE",11,1,"A"],["ARGON",8,5,"D"],["GEISHA",0,2,"D"],["VIRUS",10,8,"A"],["ELBRUS",6,11,"D"],["NEON",10,1,"D"],["ENZYM",13,0,"A"]],"s":["KNOBELKOENIG",[[0,9],[13,1],[11,5],[4,7],[7,4],[4,0],[7,8],[2,12],[6,11],[8,6],[10,9],[0,2]]]},{"W":14,"H":14,"w":[["AMAZONAS",3,6,"A"],["ADDISABEBA",3,12,"D"],["SAUERSTOFF",2,6,"D"],["SYMBIOSE",7,6,"A"],["CRICKET",5,10,"D"],["DUERER",10,8,"A"],["MANDALA",7,8,"D"],["SOFIA",11,4,"A"],["SPARTACUS",3,4,"D"],["THIMPHU",4,0,"A"],["STALINGRAD",3,0,"D"],["LEBER",6,0,"A"],["DRACULA",13,2,"A"],["BARBIE",6,2,"D"],["MOSAIK",0,8,"D"],["HERMES",0,5,"A"],["VERDI",0,2,"D"],["QUEEN",1,0,"A"]],"s":["KOPFZERBRECHEN",[[5,8],[7,11],[4,4],[11,6],[3,9],[10,10],[6,4],[9,12],[10,0],[1,2],[13,5],[0,5],[11,2],[9,8]]]},{"W":14,"H":14,"w":[["DESCARTES",6,2,"A"],["MALEDIVEN",5,6,"D"],["MEPHISTO",10,2,"A"],["ISOTOP",5,4,"D"],["KROATIEN",8,0,"A"],["TECHNO",5,9,"D"],["OSMOSE",8,2,"D"],["TEKTONIK",13,1,"A"],["MOBYDICK",1,0,"D"],["MONALISA",1,0,"A"],["BECKER",3,0,"A"],["TAIGA",0,7,"D"],["THEMSE",0,7,"A"],["ELVIS",0,12,"D"],["MUNCH",0,10,"D"],["HESSE",8,9,"A"],["TSUNAMI",7,11,"D"],["POSEIDON",5,13,"D"]],"s":["HIMMELSSTURM",[[8,9],[13,7],[10,2],[0,10],[8,6],[1,12],[7,13],[6,4],[0,7],[9,11],[3,5],[1,0]]]},{"W":14,"H":14,"w":[["DYNAMIT",8,5,"A"],["MINECRAFT",0,11,"D"],["SIEGFRIED",0,5,"D"],["BAROMETER",5,3,"A"],["VIETNAM",2,9,"D"],["SAVANNE",2,7,"A"],["MAGNET",5,7,"D"],["MONTEVIDEO",10,4,"A"],["ILIAS",8,10,"D"],["ETRUSKER",12,6,"A"],["ANDORRA",7,13,"D"],["SILBER",2,3,"D"],["CURIE",7,1,"A"],["NIETZSCHE",1,1,"D"],["DOPAMIN",0,7,"A"],["EMOJI",9,4,"D"],["HEINE",9,0,"A"],["CALVIN",13,0,"A"],["ELBA",2,13,"D"]],"s":["SPITZENREITER",[[12,10],[0,9],[6,5],[10,7],[5,1],[5,8],[9,3],[12,13],[4,9],[13,4],[8,11],[2,13],[7,3]]]},{"W":14,"H":14,"w":[["TANGANJIKA",12,2,"A"],["HEMINGWAY",5,3,"D"],["BRASILIA",6,9,"D"],["MAGELLAN",5,7,"D"],["METAPHER",8,6,"A"],["LEIBNIZ",10,7,"A"],["ZENIT",7,12,"D"],["HIGGS",10,1,"A"],["BRAHMS",5,0,"A"],["WEIMAR",7,0,"A"],["SURFEN",3,1,"D"],["DRESSUR",1,5,"D"],["SEINE",3,1,"A"],["ROWLING",2,5,"A"],["PEGASUS",0,11,"D"],["MONSUN",4,8,"A"],["SKOPJE",0,8,"A"],["FJORD",1,1,"A"],["KANT",2,13,"D"]],"s":["GEHIRNJOGGING",[[7,7],[3,5],[8,11],[10,9],[5,1],[9,12],[1,2],[0,10],[12,5],[10,3],[7,2],[4,13],[2,11]]]},{"W":14,"H":14,"w":[["KATALYSE",1,5,"A"],["SANSSOUCI",1,11,"D"],["ACONCAGUA",7,4,"A"],["ASUNCION",1,6,"D"],["DADAISMUS",4,4,"D"],["TASMANIEN",3,9,"D"],["KAISER",4,8,"A"],["MEIOSE",10,4,"A"],["NOBEL",11,9,"A"],["DOLLAR",8,13,"D"],["FEDERER",13,7,"A"],["QUASAR",12,1,"A"],["SCHOGUN",7,2,"D"],["DELTA",5,0,"A"],["DIALEKT",5,0,"D"],["LAGUNE",0,1,"D"],["BACH",1,0,"A"],["PERU",2,13,"D"],["FUGE",3,0,"A"]],"s":["SCHLAUBERGER",[[12,4],[8,2],[1,3],[8,0],[1,6],[7,11],[11,11],[5,1],[4,13],[3,2],[10,9],[13,13]]]},{"W":14,"H":14,"w":[["WATERGATE",10,5,"A"],["WIKIPEDIA",5,8,"D"],["PLANKTON",13,6,"A"],["PARASIT",7,11,"D"],["ZYKLOP",7,6,"A"],["XENON",9,13,"D"],["WARHOL",5,8,"A"],["KEPLER",2,13,"D"],["SCRABBLE",3,6,"A"],["TIBER",1,10,"D"],["VALLETTA",1,5,"A"],["FAUST",0,6,"D"],["TIBET",4,2,"A"],["WERTHER",1,2,"D"],["BAROCK",4,4,"D"],["QUARK",9,0,"A"],["PULSAR",8,1,"D"],["MATRIX",12,0,"A"]],"s":["WORTAKROBAT",[[5,8],[7,10],[10,9],[4,2],[1,6],[9,4],[7,13],[12,13],[3,10],[12,1],[13,11]]]},{"W":14,"H":14,"w":[["LIMERICK",4,6,"A"],["VERSAILLES",3,9,"D"],["BUDAPEST",7,6,"A"],["BASTILLE",0,11,"D"],["KELTEN",4,13,"D"],["PLATIN",9,8,"A"],["POTSDAM",12,6,"A"],["TITAN",9,11,"D"],["HOKUSAI",1,6,"A"],["FOSSIL",0,7,"D"],["BAKU",7,6,"D"],["MERKUR",10,2,"A"],["MAERCHEN",4,3,"D"],["ATACAMA",8,0,"A"],["LEUKOZYT",1,1,"D"],["MEDICI",2,0,"A"],["ATOLL",8,0,"D"]],"s":["RAETSELSPASS",[[4,10],[12,11],[2,1],[7,13],[12,9],[10,3],[12,0],[3,7],[9,8],[8,6],[2,11],[1,10]]]},{"W":14,"H":14,"w":[["LIBRETTO",6,6,"A"],["GRETCHEN",0,10,"D"],["CAPOEIRA",2,6,"A"],["BANGKOK",1,13,"D"],["GANDHI",1,7,"D"],["LUANDA",4,3,"A"],["CURLING",1,3,"D"],["BORGIA",7,0,"A"],["BITCOIN",3,1,"D"],["NEURON",9,1,"A"],["BRECHT",1,0,"A"],["MAGMA",0,8,"A"],["BOGOTA",6,8,"D"],["DAVINCI",11,7,"A"],["URANUS",8,11,"D"],["CARACAS",13,5,"A"],["QUITO",9,13,"D"]],"s":["UNSCHLAGBAR",[[10,13],[9,1],[13,11],[1,3],[5,7],[4,3],[2,13],[0,10],[6,8],[11,8],[7,2]]]}];
-function planPuzzle(lv){const p=PLAN[lv-1];if(!p)return null;const words=[];
+function fromCompact(p){if(!p)return null;const words=[];
   for(const[a,r,c,d]of p.w){const b=BANKMAP.get(a);if(!b)return null;words.push({...b,r,c,d})}
-  return{W:p.W,H:p.H,words,sol:{word:p.s[0],cells:p.s[1]}}}
+  return{W:p.W,H:p.H,words,sol:p.s?{word:p.s[0],cells:p.s[1]}:null}}
+const planPuzzle=lv=>fromCompact(PLAN[lv-1]);
+const toCompact=P=>({W:P.W,H:P.H,w:P.words.map(w=>[w.a,w.r,w.c,w.d]),s:P.sol?[P.sol.word,P.sol.cells]:null});
+// Quick Play nutzt nur Wörter, die in keinem Level vorkommen, und merkt sich, was schon dran war
+const PLANWORDS=new Set(PLAN.flatMap(p=>p.w.map(w=>w[0])));
 const LEVELS=50,MAXPTS=150;
 const KEY='kwr-app-v1';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* ---------- Speicher ---------- */
-let save={levels:{},games:{},music:false};
+let save={levels:{},games:{},music:false,seen:[]};
 try{const s=window.claude?.hot?.data||JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.levels)save=Object.assign(save,s)}catch(e){}
+if(!Array.isArray(save.seen))save.seen=[];
 const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(save))}catch(e){}};
 window.claude?.hot?.snapshot?.(()=>save);
 const starsFor=p=>p>=140?3:p>=100?2:p>=50?1:0;
@@ -1250,6 +2605,14 @@ function levelCfg(lv){
   const count=Math.round(8+t*14);
   const mix=lv<=10?[1,0,0]:lv<=20?[.7,.3,0]:lv<=30?[.3,.6,.1]:lv<=40?[0,.65,.35]:[0,.5,.5];
   return{count,mix,size:count<=10?11:count<=14?12:count<=18?13:14};
+}
+function quickBank(cfg){
+  const fresh=list=>[0,1,2].every(t=>!cfg.mix[t]||list.filter(b=>b.t===t+1).length>=Math.ceil(cfg.count*3.2*cfg.mix[t])+20);
+  let seen=new Set(save.seen),pool=BANK.filter(b=>!PLANWORDS.has(b.a)&&!seen.has(b.a));
+  if(fresh(pool))return pool;
+  // alle Wörter einmal durch: von vorn beginnen, nur die zuletzt gespielten bleiben gesperrt
+  save.seen=save.seen.slice(-250);seen=new Set(save.seen);
+  return BANK.filter(b=>!PLANWORDS.has(b.a)&&!seen.has(b.a));
 }
 function buildPuzzle(seed,cfg,opts={}){
   const R=rng(seed);
@@ -1402,7 +2765,11 @@ function startGame(id){
   requestAnimationFrame(()=>setTimeout(()=>{
     const cfg=G.lv?levelCfg(G.lv):{count:12+Math.floor(Math.random()*6),mix:[.35,.5,.15],size:13};
     if(!G.cfg)G.cfg=cfg;
-    P=(G.lv&&planPuzzle(G.lv))||buildPuzzle(G.seed,G.cfg);setupBoard();
+    if(G.lv)P=planPuzzle(G.lv)||buildPuzzle(G.seed,G.cfg);
+    else{P=fromCompact(G.P);
+      if(!P){P=buildPuzzle(G.seed,G.cfg,{bank:quickBank(G.cfg)});G.P=toCompact(P);G.L=null;
+        save.seen=[...new Set([...save.seen,...P.words.map(w=>w.a)])];persist()}}
+    setupBoard();
   },20));
 }
 function setupBoard(){
@@ -1689,4 +3056,7 @@ document.addEventListener('visibilitychange',()=>{if(!music.ctx)return;if(docume
 renderLogo();show('home');
 }
 </script>
-<script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script></body></html>
+
+<script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
+</body>
+</html>
