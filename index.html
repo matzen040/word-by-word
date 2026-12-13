@@ -86,6 +86,11 @@ h2{margin:0;font:400 34px/1 var(--fv);letter-spacing:.02em}
 .segs::before{left:0;border-right:0}.segs::after{right:0;border-left:0}
 .segs i{height:14px;border:1.5px solid var(--ink);background:transparent}
 .segs i.on{background:var(--ink)}
+.stats .empty{font:400 12px/1.5 var(--fp);text-transform:uppercase;letter-spacing:.04em;display:flex;align-items:center;gap:10px}
+.stats .empty i{font:400 30px/1 var(--fv);font-style:normal}
+.big .fire{color:var(--acc);white-space:nowrap}
+.big.primary .fire{color:color-mix(in srgb,var(--acc) 55%,var(--bg))}
+.toast{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom,0px));translate:-50% 0;z-index:40;max-width:min(92vw,420px);padding:10px 14px;background:var(--ink);color:var(--bg);font:400 12px/1.4 var(--fb);border-radius:2px;white-space:pre-line}
 /* Musik */
 .music{display:flex;align-items:center;gap:10px;padding:9px 10px;border:1.5px dashed color-mix(in srgb,var(--ink) 45%,transparent);border-radius:3px}
 .music .mt{flex:1;font-size:11.5px;color:var(--mute);line-height:1.3}.music .mt b{color:var(--ink);display:block;font:400 12px/1.3 var(--fp);text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
@@ -94,6 +99,10 @@ h2{margin:0;font:400 34px/1 var(--fv);letter-spacing:.02em}
 .ib.on{background:var(--ink);color:var(--bg)}
 .ib.arm{background:var(--bad);border-color:var(--bad);color:#fff}
 .ib.themeb svg{width:20px;height:20px}
+.gpop{position:absolute;right:0;top:calc(100% + 4px);z-index:30;display:grid;gap:8px;padding:10px;min-width:230px;background:var(--paper);border:1.5px solid var(--line);outline:1.5px solid var(--line);outline-offset:3px;border-radius:2px}
+.prow{display:flex;align-items:center;gap:10px;font:400 11.5px/1.2 var(--fp);text-transform:uppercase;letter-spacing:.04em}
+.prow span{flex:1}
+#gMore[aria-expanded=true]{background:var(--ink);color:var(--bg)}
 /* Level */
 .lvhead{display:flex;align-items:center;gap:12px;margin:12px 0 10px}
 .lvhead h2{flex:1}
@@ -106,14 +115,14 @@ h2{margin:0;font:400 34px/1 var(--fv);letter-spacing:.02em}
 .lv.lock{opacity:.4;cursor:default;border-style:dashed;background:transparent}
 .lv.next{background:var(--ink);color:var(--bg)}.lv.next .st i{color:color-mix(in srgb,var(--bg) 45%,transparent)}
 /* Spiel */
-.gtop{display:flex;align-items:center;gap:7px;margin-bottom:10px;flex-wrap:wrap}
-.gtop .exit{height:38px;padding:0 12px;border-radius:3px;border:1.5px solid var(--line);background:var(--paper);font:700 12.5px/1 var(--fb);text-transform:uppercase;letter-spacing:.03em;cursor:pointer;margin-right:auto}
+.gtop{display:flex;align-items:center;gap:6px;margin-bottom:8px;padding-bottom:8px;border-bottom:2px dotted var(--dot);position:relative}
+.gtop .exit{height:38px;padding:0 12px;border-radius:3px;border:1.5px solid var(--line);background:var(--paper);font:700 12.5px/1 var(--fb);text-transform:uppercase;letter-spacing:.03em;cursor:pointer;flex:none}
 .gtop .exit:active{background:var(--ink);color:var(--bg)}
-.ginfo{order:-1;flex:1 0 100%;display:flex;align-items:baseline;gap:8px;padding:0 0 7px;margin-bottom:3px;border-bottom:2px dotted var(--dot);font:400 11.5px/1.2 var(--fp);text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
-.ginfo b{font-weight:400}
-.ginfo b::after{content:' ·';color:var(--mute)}
+.ginfo{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:400 11px/1.1 var(--fp);text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;overflow:hidden}
+.ginfo b{font-weight:400;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.ginfo>span{display:flex;align-items:baseline;gap:6px}
+.ginfo .st{font:12px/1 var(--fb);letter-spacing:0}
 .score{font-variant-numeric:tabular-nums}
-.ginfo .st{margin-left:auto;font:13px/1 var(--fb)}
 .score.hit{animation:hit .5s}
 @keyframes hit{30%{color:var(--bad)}}
 .tools{display:grid;grid-template-columns:auto auto 1fr auto;gap:6px;margin-bottom:10px}
@@ -148,7 +157,7 @@ h2{margin:0;font:400 34px/1 var(--fv);letter-spacing:.02em}
 .cell .n{position:absolute;left:.8cqw;top:.5cqw;font:400 max(9px,calc(100cqw/var(--w)*.34))/1 var(--fv);color:var(--mute)}
 .cell .l{font-size:calc(100cqw/var(--w)*.56);padding-top:8%;font-weight:800;line-height:1}
 .cell .s{position:absolute;right:.6cqw;bottom:.3cqw;font:400 max(9px,calc(100cqw/var(--w)*.3))/1 var(--fv);color:var(--acc)}
-.cell.sol::after{content:'';position:absolute;width:56%;aspect-ratio:1;left:22%;top:57%;translate:0 -50%;border:1.5px solid var(--acc);border-radius:50%;opacity:.55;pointer-events:none}
+.cell.sol::after{content:'';position:absolute;inset:2px;border:1.5px solid var(--acc);opacity:.75;pointer-events:none}
 .cell.bad .l{color:var(--bad)}
 .cell.bad::before{content:'';position:absolute;left:12%;right:12%;top:50%;height:2px;background:var(--bad);transform:rotate(-35deg)}
 .cell.good .l{color:var(--good)}
@@ -181,6 +190,7 @@ h2{margin:0;font:400 34px/1 var(--fv);letter-spacing:.02em}
 .hint{color:var(--mute);font-size:11.5px;line-height:1.45;margin-top:12px}
 .loading{padding:60px 0;text-align:center;color:var(--mute);font:400 13px/1 var(--fp);text-transform:uppercase}
 .kbd{display:none}
+.dock{display:block}
 /* Ergebnis */
 .modal{position:fixed;inset:0;z-index:20;background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:20px}
 .mcard{width:min(100%,400px);background:var(--paper);border:1.5px solid var(--line);outline:1.5px solid var(--line);outline-offset:4px;border-radius:2px;padding:22px;text-align:center;display:grid;gap:10px}
@@ -193,15 +203,25 @@ h2{margin:0;font:400 34px/1 var(--fv);letter-spacing:.02em}
 .mbtns .btn{height:46px}
 .mbtns .btn.p{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 @media(pointer:coarse){
- body.ingame{padding-bottom:calc(178px + env(safe-area-inset-bottom,0px))}
- .gridbox{max-width:min(100%,calc((100svh - 420px - env(safe-area-inset-bottom,0px)) * var(--ar)))}
+ body.ingame{padding-bottom:calc(var(--dockh,230px) + 8px)}
+ .gridbox{max-width:min(100%,calc(var(--gridmax,300px) * var(--ar)))}
+ body.ingame .dock{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--kb);border-top:1.5px solid color-mix(in srgb,var(--ink) 25%,transparent);padding:6px max(6px,env(safe-area-inset-left,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-right,0px))}
+ .dock .solution{margin:0 0 6px;padding:0;border:0}
+ .dock .solution h3{display:none}
+ .dock .solrow{max-width:none;margin:0 auto;gap:3px}
+ .dock .sbox{aspect-ratio:auto;height:28px;font-size:16px;background:var(--paper)}
+ .dock .sbox.cur{background:var(--hi)}
+ .dock .solrow.long .sbox{font-size:14px}
  .btn{height:36px;font-size:12px}
  .tools .btn{padding:0 6px}
- .cluebar{height:80px;padding:4px;margin-bottom:8px}.cluebar .nav{width:36px}.cluebar .txt{font-size:14px}
- body.ingame .kbd{display:grid;gap:6px;position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--kb);border-top:1.5px solid color-mix(in srgb,var(--ink) 25%,transparent);padding:8px max(6px,env(safe-area-inset-left,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-right,0px))}
+ .tools{margin-bottom:6px}.tools .btn{height:32px}
+ .cluebar{height:70px;padding:4px;margin-bottom:6px}
+ #game .gtop{margin-bottom:6px;padding-bottom:6px}#game .gtop .ib,#game .gtop .exit{height:36px}#game .gtop .ib{width:36px}
+ #game.wrap{padding-top:max(8px,env(safe-area-inset-top,0px))}.cluebar .nav{width:36px}.cluebar .txt{font-size:14px}
+ body.ingame .kbd{display:grid;gap:5px}
  .kbd .r{display:grid;grid-template-columns:repeat(22,minmax(0,1fr));column-gap:5px}
  .kbd .r button{grid-column:span 2}
- .kbd button{font:500 21px/1 var(--fb);height:44px;padding:0;border:0;border-radius:5px;background:var(--key);color:var(--ink);box-shadow:0 1px 0 var(--kshadow);touch-action:manipulation;-webkit-user-select:none;user-select:none}
+ .kbd button{font:500 21px/1 var(--fb);height:42px;padding:0;border:0;border-radius:5px;background:var(--key);color:var(--ink);box-shadow:0 1px 0 var(--kshadow);touch-action:manipulation;-webkit-user-select:none;user-select:none}
  .kbd button:active{background:var(--ink);color:var(--bg)}
  .kbd .fk{background:var(--fkey);font:400 22px/1 -apple-system,system-ui,sans-serif}
  .kbd .fk.l{grid-column:1/span 3}.kbd .fk.r{grid-column:20/span 3}
@@ -209,13 +229,12 @@ h2{margin:0;font:400 34px/1 var(--fv);letter-spacing:.02em}
  .kbd .uml{background:color-mix(in srgb,var(--acc) 14%,var(--key))}
  .hint .desk{display:none}
 }
-@media(min-width:720px){.lvgrid{grid-template-columns:repeat(10,minmax(0,1fr))}.homebtns{grid-template-columns:1fr 1fr}}
+@media(min-width:720px){.lvgrid{grid-template-columns:repeat(10,minmax(0,1fr))}.homebtns{grid-template-columns:1fr 1fr}#bDaily{grid-column:1/-1}}
 /* Handy quer: links das Gitter, rechts Leiste, Knöpfe, Frage, Lösungswort und Tastatur */
 @media(pointer:coarse) and (orientation:landscape) and (max-height:520px){
  body.ingame{padding-bottom:0}
- #game.wrap{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"g t" "g o" "g c" "g s" "g k";grid-template-rows:auto auto auto auto 1fr;column-gap:16px;row-gap:5px;max-width:none;min-height:100svh;padding-block:max(6px,env(safe-area-inset-top,0px)) 0;align-content:start}
+ #game.wrap{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"g t" "g o" "g c" "g k";grid-template-rows:auto auto auto 1fr;column-gap:16px;row-gap:5px;max-width:none;min-height:100svh;padding-block:max(6px,env(safe-area-inset-top,0px)) 0;align-content:start}
  #game .gtop{grid-area:t;margin:0;gap:5px}
- #game .ginfo{padding-bottom:4px;margin-bottom:1px;font-size:10.5px}
  #game .tools{grid-area:o;margin:0}
  #game .btn{height:30px;padding:0 6px;font-size:11.5px}
  #game .gtop .exit{height:30px;font-size:11.5px}
@@ -224,22 +243,22 @@ h2{margin:0;font:400 34px/1 var(--fv);letter-spacing:.02em}
  #game .cluebar .nav{width:30px}
  #game .cluebar .txt{font-size:13px}
  #game .gridbox{grid-area:g;width:calc((100svh - 12px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)) * var(--ar));max-width:52vw;margin:0;align-self:start}
- #game .solution{grid-area:s;margin:0;padding:4px 0 0;border:0}
- #game .solution h3{display:none}
- #game .hint{display:none}
- body.ingame #game .kbd{grid-area:k;position:static;align-self:end;background:transparent;border:0;padding:4px 0 max(6px,env(safe-area-inset-bottom,0px))}
+ body.ingame #game .dock{grid-area:k;position:static;align-self:end;background:transparent;border:0;padding:2px 0 max(6px,env(safe-area-inset-bottom,0px))}
+ #game .dock .solution{margin-bottom:5px}
+ #game .dock .sbox{height:24px;font-size:14px}
+ #game .gtop{padding-bottom:5px}
+ #game .ginfo{font-size:10px;gap:2px}#game .ginfo .st{font-size:10.5px}
  #game .kbd button{height:30px;font-size:15px}
- #game .sbox{aspect-ratio:auto;height:24px;font-size:14px}
  #game .sbox i{font-size:9px;left:2px;top:0}
  #game .pick{padding:2px 7px;font-size:12px;border-width:1.25px}
  #game .choose{gap:3px}
  #game .kbd .r{gap:3px}
- body.ingame #game .kbd{gap:4px;padding-top:2px}
+ body.ingame #game .kbd{gap:4px}
 }
 @media(pointer:coarse) and (orientation:landscape) and (max-height:330px){
  #game.wrap{row-gap:4px}
  #game .kbd button{height:27px;font-size:14px}
- #game .sbox{height:21px;font-size:13px}
+ #game .dock .sbox{height:21px;font-size:13px}
  #game .cluebar{height:54px}
 }
 </style>
@@ -253,7 +272,8 @@ h2{margin:0;font:400 34px/1 var(--fv);letter-spacing:.02em}
   <div><h1>Kreuzwort&shy;rätsel</h1><div class="meta">Allgemeinwissen · 50 Level · 10.000 Fragen</div></div></div>
   <div class="stats" id="stats"></div>
   <div class="homebtns">
-    <button class="big primary" id="bQuick"><b>Quick Play</b><span>Zufälliges Rätsel, mittlere Schwierigkeit</span></button>
+    <button class="big primary" id="bDaily"><b>Tagesrätsel</b><span id="dailySub"></span></button>
+    <button class="big" id="bQuick"><b>Quick Play</b><span>Zufälliges Rätsel, mittlere Schwierigkeit</span></button>
     <button class="big" id="bLevels"><b>Level</b><span id="lvSub"></span></button>
   </div>
   <button class="big" id="bResume" hidden><b id="resumeT"></b><span id="resumeS"></span></button>
@@ -270,11 +290,14 @@ h2{margin:0;font:400 34px/1 var(--fv);letter-spacing:.02em}
 <div id="game" class="wrap" hidden>
   <div class="gtop">
     <button class="exit" id="exit">‹ Menü</button>
-    <div class="ginfo"><b id="glabel"></b><span class="score" id="gscore"></span><span class="st" id="gstars"></span></div>
+    <div class="ginfo"><b id="glabel"></b><span><span class="score" id="gscore"></span> <span class="st" id="gstars"></span></span></div>
     <button class="ib" id="gClear" aria-label="Alle Eingaben löschen"><svg viewBox="0 0 16 16"><path d="M2.5 4h11M6 4V2.5h4V4M3.8 4l.8 9.5h6.8l.8-9.5M6.6 6.5v4.8M9.4 6.5v4.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg></button>
-    <button class="ib" id="gSfx" aria-label="Töne an oder aus"></button>
-    <button class="ib" id="gMusic" aria-label="Musik an oder aus"></button>
     <button class="ib themeb" aria-label="Hell oder dunkel"></button>
+    <button class="ib" id="gMore" aria-label="Ton und Musik" aria-expanded="false"><svg viewBox="0 0 16 16" aria-hidden="true"><g fill="currentColor"><rect x="1.5" y="6.5" width="3" height="3"/><rect x="6.5" y="6.5" width="3" height="3"/><rect x="11.5" y="6.5" width="3" height="3"/></g></svg></button>
+    <div class="gpop" id="gPop" hidden>
+      <div class="prow"><button class="ib" id="gSfx" aria-label="Töne an oder aus"></button><span>Soundeffekte</span></div>
+      <div class="prow"><button class="ib" id="gMusic" aria-label="Musik an oder aus"></button><span id="gMusicT">Lo-Fi-Musik</span><button class="ib" id="gNext" aria-label="Nächster Track"></button></div>
+    </div>
   </div>
   <div class="tools">
     <button class="btn" id="bCheck">Prüfen</button>
@@ -284,9 +307,10 @@ h2{margin:0;font:400 34px/1 var(--fv);letter-spacing:.02em}
   </div>
   <div class="cluebar"><button class="nav" id="prev" aria-label="Vorherige Frage">‹</button><div class="txt" id="cur"></div><button class="nav" id="next" aria-label="Nächste Frage">›</button></div>
   <div class="gridbox"><div class="grid" id="grid"></div></div>
-  <div class="solution" id="solution"><h3>Lösungswort <small>· antippen und direkt lösen</small></h3><div class="solrow" id="solrow"></div></div>
-  <p class="hint">Richtige Wörter werden grün · Ä, Ö, Ü füllen zwei Felder (AE, OE, UE), ß als SS · An Kreuzungen wählst du oben die Richtung<span class="desk"> · Pfeiltasten bewegen, Tab springt zur nächsten Frage</span></p>
-  <div class="kbd" id="kbd"></div>
+  <div class="dock" id="dock">
+    <div class="solution" id="solution"><h3>Lösungswort <small>· antippen und direkt lösen</small></h3><div class="solrow" id="solrow"></div></div>
+    <div class="kbd" id="kbd"></div>
+  </div>
 </div>
 
 <div class="modal" id="modal" hidden><div class="mcard" id="mcard"></div></div>
@@ -10466,9 +10490,15 @@ function renderHome(){
   const ts=totalStars(),un=unlocked();
   const done=Object.keys(save.levels).length,perf=Object.values(save.levels).filter(x=>x.stars===3).length;
   const bar=(lab,v,max,txt)=>{const on=Math.round(v/max*12);return`<div class="srow"><span>${lab}</span><div class="segs" aria-hidden="true">${Array.from({length:12},(_,i)=>`<i${i<on?' class="on"':''}></i>`).join('')}</div><span class="v">${txt}</span></div>`};
-  $('stats').innerHTML=bar('Level',done,LEVELS,`${done}/${LEVELS}`)+bar('Sterne',ts,LEVELS*3,`${ts}/${LEVELS*3}`)+bar('Perfekt',perf,LEVELS,`${perf}/${LEVELS}`);
-  const d=new Date();$('tick').innerHTML=`${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')} · Rätsel-Terminal · <span class="acc">★ ${ts}</span> · Lv ${String(un).padStart(2,'0')}`;
+  $('stats').innerHTML=done||ts?bar('Level',done,LEVELS,`${done}/${LEVELS}`)+bar('Sterne',ts,LEVELS*3,`${ts}/${LEVELS*3}`)+bar('Perfekt',perf,LEVELS,`${perf}/${LEVELS}`)
+    :'<div class="empty"><i>›</i><span>Noch kein Level geschafft – starte mit Level 1</span></div>';
+  const d=new Date();$('tick').innerHTML=`${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')} · <span class="acc">★ ${ts}</span> · Lv ${String(un).padStart(2,'0')}${streakNow()?` · Serie ${streakNow()}`:''}`;
   $('lvSub').textContent=`${Object.keys(save.levels).length} von ${LEVELS} geschafft · weiter mit Level ${un}`;
+  const today=dayKey(),dr=(save.daily||{})[today],dg=save.games.D,sn=streakNow();
+  $('dailySub').innerHTML=dr?`Heute gelöst · ${dr.score} Punkte ${'★'.repeat(dr.stars)}${sn?` · <span class="fire">Serie ${sn}</span>`:''} · tippen zum Teilen`
+    :dg&&dg.day===today&&!dg.done?`Angefangen · ${dg.score} Punkte · weiterspielen`
+    :`${dayLabel(today)} · gleiches Rätsel für alle${sn?` · <span class="fire">Serie ${sn}</span>`:''}`;
+  $('bDaily').onclick=()=>dr?shareDaily(today):startGame('D');
   const g=save.games.Q;const b=$('bResume');
   if(g&&!g.done){b.hidden=false;$('resumeT').textContent='Quick Play fortsetzen';$('resumeS').textContent=`${g.score} Punkte · angefangenes Rätsel`;b.onclick=()=>startGame('Q')}
   else b.hidden=true;
@@ -10485,33 +10515,49 @@ function renderLevels(){
 $('lvList').addEventListener('click',e=>{const b=e.target.closest('.lv');if(!b||b.disabled)return;startGame('L'+b.dataset.lv)});
 $('bLevels').onclick=()=>show('levels');$('lvBack').onclick=()=>show('home');
 $('bQuick').onclick=()=>{delete save.games.Q;startGame('Q')};
-$('exit').onclick=()=>{persist();show(G&&G.id==='Q'?'home':'levels')};
+$('exit').onclick=()=>{persist();$('gPop').hidden=true;show(G&&G.lv?'levels':'home')};
 
 /* ---------- Spiel ---------- */
 let solBuf=null,solMode=-1,choose=-1,G=null,P=null,cells=[],W=0,H=0,WORDS=[],order=[],cur={k:0,d:'A'},bad=new Set(),jumpFrom=null,flashT=0;
 const ARROW_A='<svg viewBox="0 0 24 11" aria-hidden="true"><path d="M0 5.5 9.5 0v11zM24 5.5 14.5 0v11z" fill="currentColor"/></svg>';
 const ARROW_D='<svg viewBox="0 0 24 11" aria-hidden="true"><path d="M5.5 0 11 9.5H0zM18.5 11 13 1.5h11z" fill="currentColor"/></svg>';
+// Tagesrätsel: jeden Tag dasselbe Rätsel für alle (Startwert aus dem Datum)
+const PAGES_URL='https://matzen040.github.io/word-by-word/',DAILY_CFG={count:14,mix:[.3,.5,.2],size:13};
+const dayKey=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const dayLabel=k=>{const [y,m,d]=k.split('-');return`${d}.${m}.${y}`};
+const prevDay=k=>{const [y,m,d]=k.split('-').map(Number);return dayKey(new Date(y,m-1,d-1))};
+const hashStr=t=>{let h=2166136261;for(const c of t){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
+const streakNow=()=>{const st=save.streak;if(!st)return 0;const t=dayKey();return st.last===t||st.last===prevDay(t)?st.n:0};
+function shareDaily(day){const r=(save.daily||{})[day];if(!r)return;const n=streakNow();
+  const text=`Kreuzworträtsel · Tagesrätsel ${dayLabel(day)}\n${'★'.repeat(r.stars)}${'☆'.repeat(3-r.stars)} ${r.score}/${MAXPTS} Punkte${n>1?` · 🔥 ${n} Tage in Folge`:''}\nSchaffst du mehr? ${PAGES_URL}`;
+  if(navigator.share)navigator.share({text}).catch(()=>{});
+  else if(navigator.clipboard)navigator.clipboard.writeText(text).then(()=>toast('Ergebnis kopiert – jetzt einfügen und schicken'),()=>toast(text));
+  else toast(text)}
+let toastT=0;
+function toast(t){let e=$('toast');if(!e){e=document.createElement('div');e.id='toast';e.className='toast';document.body.appendChild(e)}e.textContent=t;e.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>e.hidden=true,2600)}
 function startGame(id){solMode=-1;
   let g=save.games[id];
+  if(id==='D'&&g&&g.day!==dayKey())g=null;
   // angefangene Level aus einer älteren Version passen nicht mehr zum neuen Levelplan
   if(!g||g.done||(g.lv&&g.pv!==PLAN_V)){
     const lv=id[0]==='L'?+id.slice(1):0;
-    g={id,seed:lv?lv*7919+13:Math.floor(Math.random()*1e9),lv,pv:PLAN_V,L:null,rev:[],tips:[],score:MAXPTS,done:false};
+    const day=id==='D'?dayKey():undefined;
+    g={id,day,seed:lv?lv*7919+13:day?hashStr('kwr-tag-'+day):Math.floor(Math.random()*1e9),lv,pv:PLAN_V,L:null,rev:[],tips:[],score:MAXPTS,done:false};
     save.games[id]=g;
   }
   G=g;show('game');
   $('grid').innerHTML='<div class="loading">Rätsel wird gebaut …</div>';
   requestAnimationFrame(()=>setTimeout(()=>{
-    const cfg=G.lv?levelCfg(G.lv):{count:12+Math.floor(Math.random()*6),mix:[.35,.5,.15],size:13};
+    const cfg=G.lv?levelCfg(G.lv):G.id==='D'?DAILY_CFG:{count:12+Math.floor(Math.random()*6),mix:[.35,.5,.15],size:13};
     if(!G.cfg)G.cfg=cfg;
     if(G.lv)P=planPuzzle(G.lv)||buildPuzzle(G.seed,G.cfg);
     else{P=fromCompact(G.P);
-      if(!P){P=buildPuzzle(G.seed,G.cfg,{bank:quickBank(G.cfg)});G.P=toCompact(P);G.L=null;
+      if(!P){P=buildPuzzle(G.seed,G.cfg,{bank:G.id==='D'?BANK.filter(b=>!PLANWORDS.has(b.a)):quickBank(G.cfg)});G.P=toCompact(P);G.L=null;
         save.seen=[...new Set([...save.seen,...P.words.map(w=>w.a)])];persist()}}
     setupBoard();
   },20));
 }
-function setupBoard(){
+function setupBoard(){requestAnimationFrame(()=>requestAnimationFrame(fitGrid));
   W=P.W;H=P.H;WORDS=P.words;
   const grid=$('grid');grid.style.setProperty('--w',W);grid.style.setProperty('--h',H);grid.parentElement.style.setProperty('--ar',(W/H).toFixed(4));
   cells=Array(W*H).fill(null);
@@ -10528,7 +10574,7 @@ function setupBoard(){
   grid.innerHTML=cells.map((c,k)=>c?`<div class="cell${c.sol>=0?' sol':''}" data-k="${k}">${c.num?`<span class="n">${c.num}</span>`:''}<span class="l"></span>${c.sol>=0?`<span class="s">${c.sol+1}</span>`:''}</div>`:'<div class="cell x"></div>').join('');
   $('solution').hidden=!P.sol;
   if(P.sol){$('solrow').style.setProperty('--n',P.sol.word.length);$('solrow').classList.toggle('long',P.sol.word.length>=12);$('solrow').innerHTML=P.sol.word.split('').map((_,i)=>`<div class="sbox"><i>${i+1}</i><span></span></div>`).join('')}
-  $('glabel').textContent=G.lv?`Level ${G.lv}`:'Quick Play';
+  $('glabel').textContent=G.lv?`Level ${G.lv}`:G.id==='D'?`Tagesrätsel ${dayLabel(G.day).slice(0,6)}`:'Quick Play';
   const w0=WORDS[order[0]];cur={k:w0.cells.find(k=>!G.L[k])??w0.cells[0],d:w0.d};
   render();persist();
 }
@@ -10565,6 +10611,8 @@ function checkDone(delay=650){
   if(G.done||!cells.every((c,k)=>!c||G.L[k]===c.ch))return;
   G.done=true;bad.clear();WORDS.forEach((w,wi)=>{if(!G.sw.includes(wi))G.sw.push(wi)});cells.forEach((c,k)=>{if(c&&!G.ok.includes(k))G.ok.push(k)});
   const stars=starsFor(G.score);
+  if(G.id==='D'){save.daily=save.daily||{};if(!save.daily[G.day])save.daily[G.day]={score:G.score,stars};
+    const st=save.streak||{last:null,n:0};if(st.last!==G.day)save.streak={last:G.day,n:st.last===prevDay(G.day)?st.n+1:1}}
   if(G.lv){const old=save.levels[G.lv];if(!old||G.score>old.best)save.levels[G.lv]={best:G.score,stars:Math.max(stars,old?old.stars:0)}}
   persist();render();sfx('win');setTimeout(()=>result(stars),delay);
 }
@@ -10711,10 +10759,11 @@ function result(stars){
   $('mcard').innerHTML=`<div class="bigstars">${starHtml(stars)}</div><h2>${PRAISE[stars]}</h2>
     <div class="pts">${G.score} von ${MAXPTS} Punkten${isLv?` · Level ${G.lv}`:''}</div>
     ${P.sol?`<div>Lösungswort: <span class="sw">${P.sol.word}</span></div>`:''}
-    <div class="mbtns">${isLv?(last?'':`<button class="btn p" data-a="next">Level ${G.lv+1}</button>`)+`<button class="btn" data-a="again">Nochmal spielen</button>`:`<button class="btn p" data-a="quick">Neues Rätsel</button>`}<button class="btn" data-a="menu">Menü</button></div>`;
+    ${G.id==='D'?`<div class="pts">Tagesrätsel ${dayLabel(G.day)}${streakNow()?` · Serie: ${streakNow()} ${streakNow()===1?'Tag':'Tage'}`:''}</div>`:''}
+    <div class="mbtns">${G.id==='D'?`<button class="btn p" data-a="share">Ergebnis teilen</button>`:isLv?(last?'':`<button class="btn p" data-a="next">Level ${G.lv+1}</button>`)+`<button class="btn" data-a="again">Nochmal spielen</button>`:`<button class="btn p" data-a="quick">Neues Rätsel</button>`}<button class="btn" data-a="menu">Menü</button></div>`;
   $('modal').hidden=false;
 }
-$('mcard').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;$('modal').hidden=true;const a=b.dataset.a;
+$('mcard').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;if(b.dataset.a==='share'){shareDaily(G.day);return}$('modal').hidden=true;const a=b.dataset.a;
   if(a==='next')startGame('L'+(G.lv+1));else if(a==='again'){delete save.games[G.id];startGame(G.id)}else if(a==='quick'){delete save.games.Q;startGame('Q')}else show(G.lv?'levels':'home')});
 
 // Alles löschen: zweimal tippen; grüne (richtige) und aufgedeckte Felder bleiben stehen
@@ -10784,9 +10833,21 @@ function renderMusic(){
     <div class="mt"><b>${music.on?music.track.name:'Chill-Musik'}</b>${music.on?`Lo-Fi · ${music.track.bpm} BPM · kein Ton? iPhone lauter stellen`:(music.err?'Ton blockiert – bitte nochmal antippen':'Lo-Fi, live im Browser erzeugt – frei von Urheberrechten')}</div>
     <button class="ib" id="mNext" aria-label="Nächster Track">${IC_NEXT}</button>`;
   $('mToggle').onclick=()=>music.on?mStop():mPlay();$('mNext').onclick=mNext;
-  const g=$('gMusic');g.innerHTML=IC_NOTE;g.classList.toggle('on',music.on);
+  const g=$('gMusic');g.innerHTML=music.on?IC_PAUSE:IC_PLAY;g.classList.toggle('on',music.on);
+  $('gMusicT').textContent=music.on?music.track.name:'Lo-Fi-Musik';$('gNext').innerHTML=IC_NEXT;
 }
 $('gMusic').onclick=()=>music.on?mStop():mPlay();
+$('gNext').onclick=()=>mNext();
+$('gMore').onclick=e=>{e.stopPropagation();const p=$('gPop');p.hidden=!p.hidden;$('gMore').setAttribute('aria-expanded',String(!p.hidden))};
+document.addEventListener('pointerdown',e=>{const p=$('gPop');if(p.hidden||e.target.closest('#gPop')||e.target.closest('#gMore'))return;p.hidden=true;$('gMore').setAttribute('aria-expanded','false')});
+// Gitter so groß wie möglich: Platz zwischen Frage-Leiste und Tastatur ausmessen
+function fitGrid(){const b=document.body;if(!b.classList.contains('ingame'))return;
+  const dh=$('dock').getBoundingClientRect().height;b.style.setProperty('--dockh',Math.round(dh)+'px');
+  const gb=document.querySelector('.gridbox'),top=gb.getBoundingClientRect().top+scrollY;
+  b.style.setProperty('--gridmax',Math.max(160,Math.floor(innerHeight-top-dh-12))+'px')}
+addEventListener('resize',()=>requestAnimationFrame(fitGrid));
+if(window.ResizeObserver)new ResizeObserver(()=>fitGrid()).observe($('dock'));
+document.fonts?.ready?.then(fitGrid);
 // Soundeffekte: Tippen, Löschen, Prüfen, Gelöst
 // Soundeffekte wie haptisches Feedback: kurze, weiche „Tock“-Klänge im mittleren Tonbereich
 // (gut hörbar auf Handy-Lautsprechern, nicht schrill). Nur der Abschluss klingt musikalisch, mit etwas Hall.
