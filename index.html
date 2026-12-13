@@ -129,6 +129,7 @@ h2{margin:0;font-size:24px;font-weight:850}
 .sbox{cursor:pointer;transition:background .15s}
 .sbox.cur{background:var(--hi);border-color:var(--ink);border-width:2px}
 .sbox.ok span{color:var(--good)}
+.sbox.tent span{opacity:.45}
 .sbox.shake{animation:shake .4s}
 .solution.active{border-color:var(--solring);box-shadow:0 0 0 2px var(--solring)}
 .solution h3 small{font-weight:600;color:var(--mute);font-size:.8em}
@@ -10449,7 +10450,7 @@ $('bQuick').onclick=()=>{delete save.games.Q;startGame('Q')};
 $('exit').onclick=()=>{persist();show(G&&G.id==='Q'?'home':'levels')};
 
 /* ---------- Spiel ---------- */
-let solMode=-1,choose=-1,G=null,P=null,cells=[],W=0,H=0,WORDS=[],order=[],cur={k:0,d:'A'},bad=new Set(),jumpFrom=null,flashT=0;
+let solBuf=null,solMode=-1,choose=-1,G=null,P=null,cells=[],W=0,H=0,WORDS=[],order=[],cur={k:0,d:'A'},bad=new Set(),jumpFrom=null,flashT=0;
 const ARROW_A='<svg viewBox="0 0 24 11" aria-hidden="true"><path d="M0 5.5 9.5 0v11zM24 5.5 14.5 0v11z" fill="currentColor"/></svg>';
 const ARROW_D='<svg viewBox="0 0 24 11" aria-hidden="true"><path d="M5.5 0 11 9.5H0zM18.5 11 13 1.5h11z" fill="currentColor"/></svg>';
 function startGame(id){solMode=-1;
@@ -10501,7 +10502,8 @@ function render(){
   const wi=curWord(),wc=new Set(wi>=0?WORDS[wi].cells:[]);
   cells.forEach((c,k)=>{if(!c)return;const e=el(k);e.querySelector('.l').textContent=G.L[k];
     e.classList.toggle('word',wc.has(k));e.classList.toggle('cur',k===cur.k);e.classList.toggle('bad',bad.has(k));e.classList.toggle('good',G.ok.includes(k));e.classList.toggle('rev',G.rev.includes(k))});
-  if(P.sol)P.sol.cells.forEach(([r,c],i)=>{const b=$('solrow').children[i];b.querySelector('span').textContent=G.L[r*W+c];b.classList.toggle('cur',i===solMode);b.classList.toggle('ok',G.ok.includes(r*W+c))});
+  if(P.sol)P.sol.cells.forEach(([r,c],i)=>{const k=r*W+c,b=$('solrow').children[i],lk=locked(k);
+    b.querySelector('span').textContent=solMode>=0?solBuf[i]:G.L[k];b.classList.toggle('cur',i===solMode);b.classList.toggle('ok',lk);b.classList.toggle('tent',solMode<0&&!!G.L[k]&&!lk)});
   $('solution').classList.toggle('active',solMode>=0);
   const w=WORDS[wi];
   const opt=d=>{const v=WORDS[cells[cur.k][d]];return`<button class="pick${cur.d===d?' on':''}" data-d="${d}"><b>${v.num} <span class="dir">${d==='A'?ARROW_A:ARROW_D}</span></b><span class="c">${esc(v.clue)}</span></button>`};
@@ -10535,15 +10537,18 @@ function freeCur(){if(!locked(cur.k))return;const w=WORDS[curWord()],i=w.cells.i
 function type(ch){if(G.done)return;
   if(flashT){clearTimeout(flashT);flashT=0;document.querySelector('.cluebar').dataset.kind=''}
   sfx('key');const touched=[];
-  if(solMode>=0){const n=P.sol.cells.length;let last=false;
-    for(const x of ch){const [r,c]=P.sol.cells[solMode],k=r*W+c;if(!locked(k)){G.L[k]=x;bad.delete(k);touched.push(k)}
-      if(solMode<n-1)solMode++;else{last=true;break}}
-    cur.k=P.sol.cells[solMode][0]*W+P.sol.cells[solMode][1];if(cells[cur.k][cur.d]<0)cur.d=cur.d==='A'?'D':'A';
-    const r=evalWords(touched);persist();render();afterInput(r);
-    if(!G.done&&last&&P.sol.cells.every(([r,c])=>G.L[r*W+c])){penalty(5);persist();render();setTimeout(()=>sfx('bad'),40);
+  if(solMode>=0){const n=P.sol.cells.length,sk=i=>{const [r,c]=P.sol.cells[i];return r*W+c};
+    for(const x of ch){if(solMode>=n)break;
+      if(locked(sk(solMode))){if(solBuf[solMode]===x){solMode++;continue}while(solMode<n&&locked(sk(solMode)))solMode++;if(solMode>=n)break}
+      solBuf[solMode]=x;solMode++}
+    if(solBuf.every(Boolean)){
+      if(solBuf.join('')===P.sol.word){solveAll();return}
+      penalty(5);setTimeout(()=>sfx('bad'),40);
+      solBuf=P.sol.cells.map((_,i)=>locked(sk(i))?G.L[sk(i)]:'');solMode=solBuf.findIndex(x=>!x);if(solMode<0)solMode=0;
+      persist();solCur();render();
       [...$('solrow').children].forEach(b=>{b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake')});
-      status('✗ Das Lösungswort stimmt noch nicht (−5 Punkte)','bad',2200)}
-    return}
+      status('✗ Das Lösungswort stimmt noch nicht (−5 Punkte)','bad',2200);return}
+    solMode=Math.min(solMode,n-1);solCur();render();return}
   for(const x of ch){jumpFrom=null;
     // fester Buchstabe: gleicher Buchstabe = einfach weiter, anderer = ins nächste freie Feld
     if(locked(cur.k)){if(G.L[cur.k]===x){step();continue}freeCur();if(locked(cur.k))break}
@@ -10578,8 +10583,9 @@ function sparkle(wi){const w=WORDS[wi],box=document.querySelector('.gridbox'),b=
   w.cells.forEach((k,i)=>{const l=el(k).querySelector('.l');l.classList.remove('pop','shake');void l.offsetWidth;l.style.animationDelay=i*35+'ms';l.classList.add('pop')})}
 function shakeWord(wi){WORDS[wi].cells.forEach(k=>{if(locked(k))return;const l=el(k).querySelector('.l');l.classList.remove('shake','pop');l.style.animationDelay='';void l.offsetWidth;l.classList.add('shake')})}
 function back(){if(G.done)return;sfx('del');
-  if(solMode>=0){let [r,c]=P.sol.cells[solMode],k=r*W+c;if(!G.L[k]||locked(k)){if(solMode>0)solMode--;[r,c]=P.sol.cells[solMode];k=r*W+c}
-    if(!locked(k))G.L[k]='';bad.delete(k);cur.k=k;if(cells[k][cur.d]<0)cur.d=cur.d==='A'?'D':'A';persist();render();return}
+  if(solMode>=0){const sk=i=>{const [r,c]=P.sol.cells[i];return r*W+c};let i=solMode;
+    if(!solBuf[i]||locked(sk(i))){i--;while(i>=0&&locked(sk(i)))i--}
+    if(i>=0){solBuf[i]='';solMode=i}solCur();render();return}
   if(jumpFrom&&!G.L[cur.k]){cur=jumpFrom;jumpFrom=null;if(!locked(cur.k))G.L[cur.k]=''}
   else if(G.L[cur.k]&&!locked(cur.k))G.L[cur.k]='';
   else{const w=WORDS[curWord()];let i=w.cells.indexOf(cur.k)-1;while(i>=0&&locked(w.cells[i]))i--;if(i>=0){cur.k=w.cells[i];G.L[cur.k]=''}}
@@ -10603,7 +10609,8 @@ $('cur').addEventListener('click',e=>{const b=e.target.closest('.pick');if(!b)re
 addEventListener('pointerdown',e=>{if(choose<0||e.target.closest('.pick')||e.target.closest('#grid'))return;choose=-1;requestAnimationFrame(render)},true);
 addEventListener('keydown',()=>{if(choose>=0){choose=-1}},true);
 $('solrow').addEventListener('click',e=>{const b=e.target.closest('.sbox');if(!b||!G||G.done)return;
-  solMode=[...$('solrow').children].indexOf(b);const [r,c]=P.sol.cells[solMode];cur.k=r*W+c;if(cells[cur.k][cur.d]<0)cur.d=cur.d==='A'?'D':'A';
+  if(solMode<0)solBuf=P.sol.cells.map(([r,c])=>locked(r*W+c)?G.L[r*W+c]:'');
+  solMode=[...$('solrow').children].indexOf(b);solCur();
   choose=-1;jumpFrom=null;if(flashT){clearTimeout(flashT);flashT=0;document.querySelector('.cluebar').dataset.kind=''}sfx('key');render()});
 $('prev').onclick=()=>{jumpFrom=null;solMode=-1;nextWord(-1);render()};$('next').onclick=()=>{jumpFrom=null;solMode=-1;nextWord(1);render()};
 addEventListener('keydown',e=>{
@@ -10630,6 +10637,7 @@ $('kbd').addEventListener('pointerdown',e=>{const b=e.target.closest('button');i
 const isFull=()=>cells.every((c,k)=>!c||G.L[k]);
 const wrongWords=()=>WORDS.filter(w=>w.cells.some(k=>G.L[k]!==cells[k].ch)).length;
 function checkable(){const wi=curWord();if(!G||G.done||wi<0)return false;return WORDS[wi].cells.some(k=>G.L[k]&&!locked(k)&&!bad.has(k))}
+function solCur(){const [r,c]=P.sol.cells[solMode];cur.k=r*W+c;if(cells[cur.k][cur.d]<0)cur.d=cur.d==='A'?'D':'A'}
 function solveAll(){const un=WORDS.map((w,i)=>i).filter(i=>!G.sw.includes(i));
   cells.forEach((c,k)=>{if(c)G.L[k]=c.ch});bad.clear();solMode=-1;
   un.forEach((wi,j)=>setTimeout(()=>sparkle(wi),j*90));
