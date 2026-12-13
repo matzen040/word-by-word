@@ -1,0 +1,1692 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f6f3">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Rätsel">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<title>Kreuzworträtsel Allgemeinwissen</title>
+<meta name="claude:search" content="Ein Kreuzworträtsel-Spiel mit Allgemeinwissen: Startbildschirm mit Quick Play für ein zufälliges Rätsel und 50 Leveln mit steigender Schwierigkeit. Man füllt verzahnte Wortkästchen, am Handy über eine eigene Bildschirmtastatur, holt Tipps und sammelt pro Level bis zu 150 Punkte und drei Sterne. Dazu läuft auf Wunsch generierte Lo-Fi-Musik. Auch bekannt als Crossword-Spiel oder Rätsel-App.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday – entspanntes Rätselspiel
+   IDEA die Rätselseite einer Wochenendzeitung als kleine App: Gitter, Leuchtstift, Sterne
+   PICTURE das Rätselgitter; auf dem Start ein Mini-Kreuzworträtsel als Logo
+   COLOUR Papierweiß, Druckschwarz, Leuchtstift-Gelb, Blau für Markierungen, Gold für Sterne
+   TYPE Archivo breit und fett für Titel und Buchstaben, Archivo normal für Texte
+   LAYOUT Start und Level als ruhige Spalte; Spiel: Leiste, Gitter, Lösungswort, eigene Tastatur (quer: Gitter links) */
+:root{color-scheme:light dark;--bg:light-dark(#f6f6f3,#121212);--paper:light-dark(#ffffff,#1c1c1c);--ink:light-dark(#141414,#ededed);--mute:light-dark(#5e5e5a,#a3a3a0);--line:light-dark(#141414,#8a8a86);--soft:light-dark(#e7e7e2,#2c2c2c);--hl:light-dark(#fff0a6,#4d4300);--hi:light-dark(#ffd23f,#8a7400);--sol:light-dark(#e9f1ff,#1e2a40);--solring:light-dark(#2d5bd7,#7ea2ff);--bad:light-dark(#d1242f,#ff6b6b);--good:light-dark(#1a7f37,#4ad17a);--gold:light-dark(#e8a400,#ffc93c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit}
+.wrap{max-width:640px;margin:0 auto;padding-block:clamp(14px,3vw,36px) 32px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1{margin:0;font-size:clamp(32px,7vw,52px);line-height:1.05;letter-spacing:-.02em;font-weight:850;font-stretch:112%}
+h2{margin:0;font-size:24px;font-weight:850;font-stretch:108%}
+.meta{color:var(--mute);margin-top:4px}
+.btn{font-size:15px;font-weight:650;height:42px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--soft)}.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.38;cursor:default}
+.btn small{font-weight:600;color:var(--bad);margin-left:3px}
+.big{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;width:100%;min-height:76px;padding:12px 18px;border-radius:14px;border:2px solid var(--line);background:var(--paper);cursor:pointer;text-align:left}
+.big b{font-size:22px;font-weight:850;font-stretch:108%}
+.big span{color:var(--mute);font-size:14px}
+.big.primary{background:var(--ink);color:var(--paper)}.big.primary span{color:color-mix(in srgb,var(--paper) 70%,transparent)}
+.big:active{transform:translateY(1px)}
+.starline{display:flex;align-items:center;gap:8px;font-weight:700}
+.st{color:var(--gold);letter-spacing:1px}.st i{font-style:normal;color:color-mix(in srgb,var(--mute) 45%,transparent)}
+/* Start */
+.home{display:grid;gap:14px}
+.logo{display:grid;grid-template-columns:repeat(9,1fr);width:min(58vw,260px);margin:4px 0 2px}
+.logo span{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-weight:850;font-size:clamp(11px,3.4vw,19px);outline:1.25px solid var(--line);outline-offset:-.6px;background:var(--paper)}
+.logo span.e{outline:0;background:transparent}.logo span.h{background:var(--hl)}
+.homebtns{display:grid;gap:10px}
+/* Musik */
+.music{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;background:var(--paper);border:1.5px solid var(--soft)}
+.music .mt{flex:1;font-size:14px;color:var(--mute);line-height:1.25}.music .mt b{color:var(--ink);display:block;font-size:14px}
+.ib{width:38px;height:38px;flex:none;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.ib svg{width:18px;height:18px}
+.ib.on{background:var(--ink);color:var(--paper)}
+/* Level */
+.lvhead{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.band{margin:14px 0 6px;font-weight:800;font-size:15px;display:flex;justify-content:space-between}
+.band span{color:var(--mute);font-weight:500}
+.lvgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.lv{aspect-ratio:1;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0}
+.lv b{font-size:20px;font-weight:850;line-height:1}.lv .st{font-size:12px}
+.lv.lock{opacity:.35;cursor:default;border-style:dashed}
+.lv.next{background:var(--hl)}
+/* Spiel */
+.gtop{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.gtop .exit{height:38px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);font-weight:700;cursor:pointer}
+.ginfo{flex:1;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;justify-content:center}
+.ginfo b{font-size:17px;font-weight:850}
+.score{font-variant-numeric:tabular-nums;font-weight:800}
+.score.hit{animation:hit .5s}
+@keyframes hit{30%{color:var(--bad);transform:scale(1.15)}}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.cluebar{display:flex;align-items:center;gap:8px;background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:6px;margin-bottom:12px;min-height:56px}
+.cluebar .nav{flex:none;width:40px;height:40px;border-radius:9px;border:0;background:var(--soft);font-size:20px;font-weight:700;cursor:pointer}
+.cluebar .txt{flex:1;font-size:16px;line-height:1.3;padding:0 4px}
+.cluebar .txt b{font-weight:800;margin-right:6px}
+.cluebar .dir{display:inline-block;color:var(--solring);margin-left:3px;vertical-align:-.05em}
+.cluebar .dir svg{display:block;height:.72em;width:auto}
+.cluebar .tip{display:block;margin-top:3px;font-size:.92em;color:var(--solring)}
+.cluebar[data-kind=ok]{border-color:var(--good);background:color-mix(in srgb,var(--good) 14%,var(--paper))}
+.cluebar[data-kind=bad]{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--paper))}
+.cluebar[data-kind] .txt{font-weight:700}
+.gridbox{container-type:inline-size;width:100%;max-width:max(320px,calc(100svh - 400px));margin-inline:auto}
+.grid{display:grid;width:100%;aspect-ratio:var(--w)/var(--h);grid-template-columns:repeat(var(--w),minmax(0,1fr));user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.cell{position:relative;outline:1.25px solid var(--line);outline-offset:-.6px;background:var(--paper);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.cell.x{outline:0;background:transparent;cursor:default}
+.cell.sol{background:var(--sol)}
+.cell.word{background:var(--hl)}
+.cell.cur{background:var(--hi)}
+.cell .n{position:absolute;left:.8cqw;top:.4cqw;font-size:max(7.5px,calc(100cqw/var(--w)*.26));font-weight:700;line-height:1;color:var(--mute)}
+.cell .l{font-size:calc(100cqw/var(--w)*.58);padding-top:6%;font-weight:800;font-stretch:110%;line-height:1}
+.cell .s{position:absolute;right:.6cqw;bottom:.4cqw;font-size:max(7px,calc(100cqw/var(--w)*.22));font-weight:800;color:var(--solring);line-height:1}
+.cell.sol::after{content:'';position:absolute;width:56%;aspect-ratio:1;left:22%;top:57%;translate:0 -50%;border:1.5px solid var(--solring);border-radius:50%;opacity:.5;pointer-events:none}
+.cell.bad .l{color:var(--bad)}
+.cell.bad::before{content:'';position:absolute;left:12%;right:12%;top:50%;height:2px;background:var(--bad);transform:rotate(-35deg)}
+.cell.good .l{color:var(--good)}
+.cell.rev .l{color:var(--solring)}
+.solution{margin-top:14px;background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px}
+.solution h3{margin:0 0 6px;font-size:15px;font-weight:750}
+.solrow{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:4px;max-width:520px}
+.sbox{aspect-ratio:1;border:1.5px solid var(--solring);border-radius:6px;display:flex;align-items:center;justify-content:center;position:relative;font-weight:800;font-size:clamp(13px,3.2vw,21px);background:var(--sol)}
+.sbox i{position:absolute;left:3px;top:1px;font-style:normal;font-size:9px;font-weight:700;color:var(--solring)}
+.hint{color:var(--mute);font-size:14px;margin-top:12px}
+.loading{padding:60px 0;text-align:center;color:var(--mute)}
+.kbd{display:none}
+/* Ergebnis */
+.modal{position:fixed;inset:0;z-index:20;background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;padding:20px}
+.mcard{width:min(100%,400px);background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:24px;text-align:center;display:grid;gap:10px}
+.mcard .bigstars{font-size:48px;line-height:1;color:var(--gold);letter-spacing:4px}
+.mcard .bigstars i{font-style:normal;color:color-mix(in srgb,var(--mute) 35%,transparent)}
+.mcard .pts{font-size:15px;color:var(--mute)}
+.mcard .sw{font-weight:700;color:var(--solring)}
+.mbtns{display:grid;gap:8px;margin-top:6px}
+.mbtns .btn{height:46px}
+.mbtns .btn.p{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+@media(pointer:coarse){
+ body.ingame{padding-bottom:calc(178px + env(safe-area-inset-bottom,0px))}
+ .gridbox{max-width:min(100%,calc(100svh - 400px - env(safe-area-inset-bottom,0px)))}
+ .btn{height:36px;padding:0 9px;font-size:13.5px}
+ .tools{gap:6px}
+ .cluebar{min-height:48px;padding:4px;margin-bottom:8px}.cluebar .nav{width:38px;height:38px}.cluebar .txt{font-size:15px}
+ body.ingame .kbd{display:grid;gap:6px;position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--soft);border-top:1.5px solid var(--line);padding:8px max(6px,env(safe-area-inset-left,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-right,0px))}
+ .kbd .r{display:grid;gap:5px}
+ .kbd button{font-weight:750;font-size:19px;height:44px;border:0;border-radius:8px;background:var(--paper);box-shadow:0 1px 0 var(--line);touch-action:manipulation}
+ .kbd button:active{background:var(--hi)}
+ .kbd .wide{font-size:15px}
+ .hint .desk{display:none}
+}
+@media(min-width:720px){.lvgrid{grid-template-columns:repeat(10,minmax(0,1fr))}.homebtns{grid-template-columns:1fr 1fr}}
+/* Handy quer: links das Gitter, rechts Leiste, Knöpfe, Frage, Lösungswort und Tastatur */
+@media(pointer:coarse) and (orientation:landscape) and (max-height:520px){
+ body.ingame{padding-bottom:0}
+ #game.wrap{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"g t" "g o" "g c" "g s" "g k";grid-template-rows:auto auto auto auto 1fr;column-gap:16px;row-gap:5px;max-width:none;min-height:100svh;padding-block:max(6px,env(safe-area-inset-top,0px)) 0;align-content:start}
+ #game .gtop{grid-area:t;margin:0}
+ #game .tools{grid-area:o;margin:0;flex-wrap:nowrap}
+ #game .btn{height:32px;padding:0 7px;font-size:12.5px}
+ #game .gtop .exit{height:32px}
+ #game .cluebar{grid-area:c;margin:0;min-height:40px;padding:3px}
+ #game .cluebar .nav{width:32px;height:32px}
+ #game .cluebar .txt{font-size:13.5px}
+ #game .gridbox{grid-area:g;width:calc(100svh - 12px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));max-width:52vw;margin:0}
+ #game .solution{grid-area:s;margin:0;padding:5px 10px}
+ #game .solution h3{display:none}
+ #game .hint{display:none}
+ body.ingame #game .kbd{grid-area:k;position:static;align-self:end;background:transparent;border:0;padding:4px 0 max(6px,env(safe-area-inset-bottom,0px))}
+ #game .kbd button{height:32px;font-size:15px}
+}
+</style>
+
+</head>
+<body><title>Kreuzworträtsel Allgemeinwissen</title>
+<meta name="claude:search" content="Ein Kreuzworträtsel-Spiel mit Allgemeinwissen: Startbildschirm mit Quick Play für ein zufälliges Rätsel und 50 Leveln mit steigender Schwierigkeit. Man füllt verzahnte Wortkästchen, am Handy über eine eigene Bildschirmtastatur, holt Tipps und sammelt pro Level bis zu 150 Punkte und drei Sterne. Dazu läuft auf Wunsch generierte Lo-Fi-Musik. Auch bekannt als Crossword-Spiel oder Rätsel-App.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400..1000&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday – entspanntes Rätselspiel
+   IDEA die Rätselseite einer Wochenendzeitung als kleine App: Gitter, Leuchtstift, Sterne
+   PICTURE das Rätselgitter; auf dem Start ein gelbes Logo: Kästchen-Kreuz mit Fragezeichen
+   COLOUR Papierweiß, Druckschwarz, Leuchtstift-Gelb, Blau für Markierungen, Gold für Sterne
+   TYPE Nunito – rund und freundlich, sehr fett für Titel und Buchstaben, normal für Texte
+   LAYOUT Start und Level als ruhige Spalte; Spiel: Leiste, Gitter, Lösungswort, eigene Tastatur (quer: Gitter links) */
+:root{color-scheme:light dark;--bg:light-dark(#f6f6f3,#121212);--paper:light-dark(#ffffff,#1c1c1c);--ink:light-dark(#141414,#ededed);--mute:light-dark(#5e5e5a,#a3a3a0);--line:light-dark(#141414,#8a8a86);--soft:light-dark(#e7e7e2,#2c2c2c);--hl:light-dark(#fff0a6,#4d4300);--hi:light-dark(#ffd23f,#8a7400);--sol:light-dark(#e9f1ff,#1e2a40);--solring:light-dark(#2d5bd7,#7ea2ff);--bad:light-dark(#d1242f,#ff6b6b);--good:light-dark(#1a7f37,#4ad17a);--gold:light-dark(#e8a400,#ffc93c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit}
+.wrap{max-width:640px;margin:0 auto;padding-block:clamp(14px,3vw,36px) 32px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1{margin:0;font-size:clamp(28px,7.4vw,50px);line-height:1.05;letter-spacing:-.01em;font-weight:900}
+h2{margin:0;font-size:24px;font-weight:850}
+.meta{color:var(--mute);margin-top:4px}
+.btn{font-size:15px;font-weight:650;height:42px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--soft)}.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.38;cursor:default}
+.btn small{font-weight:600;color:var(--bad);margin-left:3px}
+.big{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;width:100%;min-height:76px;padding:12px 18px;border-radius:14px;border:2px solid var(--line);background:var(--paper);cursor:pointer;text-align:left}
+.big b{font-size:22px;font-weight:850}
+.big span{color:var(--mute);font-size:14px}
+.big.primary{background:var(--ink);color:var(--paper)}.big.primary span{color:color-mix(in srgb,var(--paper) 70%,transparent)}
+.big:active{transform:translateY(1px)}
+.starline{display:flex;align-items:center;gap:8px;font-weight:700}
+.st{color:var(--gold);letter-spacing:1px}.st i{font-style:normal;color:color-mix(in srgb,var(--mute) 45%,transparent)}
+/* Start */
+.home{display:grid;gap:14px}
+.brand{display:flex;align-items:center;gap:14px;margin-top:4px}
+.logo{flex:none;width:clamp(64px,18vw,84px);aspect-ratio:1;filter:drop-shadow(0 2px 0 #141414)}
+.logo svg{display:block;width:100%;height:100%}
+.homebtns{display:grid;gap:10px}
+/* Musik */
+.music{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;background:var(--paper);border:1.5px solid var(--soft)}
+.music .mt{flex:1;font-size:14px;color:var(--mute);line-height:1.25}.music .mt b{color:var(--ink);display:block;font-size:14px}
+.ib{width:38px;height:38px;flex:none;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.ib svg{width:18px;height:18px}
+.ib.on{background:var(--ink);color:var(--paper)}
+/* Level */
+.lvhead{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.band{margin:14px 0 6px;font-weight:800;font-size:15px;display:flex;justify-content:space-between}
+.band span{color:var(--mute);font-weight:500}
+.lvgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.lv{aspect-ratio:1;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0}
+.lv b{font-size:20px;font-weight:850;line-height:1}.lv .st{font-size:12px}
+.lv.lock{opacity:.35;cursor:default;border-style:dashed}
+.lv.next{background:var(--hl)}
+/* Spiel */
+.gtop{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.gtop .exit{height:38px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);font-weight:700;cursor:pointer}
+.ginfo{flex:1;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;justify-content:center}
+.ginfo b{font-size:17px;font-weight:850}
+.score{font-variant-numeric:tabular-nums;font-weight:800}
+.score.hit{animation:hit .5s}
+@keyframes hit{30%{color:var(--bad);transform:scale(1.15)}}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.cluebar{display:flex;align-items:center;gap:8px;background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:6px;margin-bottom:12px;height:84px;box-sizing:border-box}
+.cluebar .nav{flex:none;width:40px;height:40px;border-radius:9px;border:0;background:var(--soft);font-size:20px;font-weight:700;cursor:pointer}
+.cluebar .txt{flex:1;font-size:16px;line-height:1.3;padding:0 4px}
+.cluebar .txt b{font-weight:800;margin-right:6px}
+.cluebar .dir{display:inline-block;color:var(--solring);margin-left:3px;vertical-align:-.05em}
+.cluebar .dir svg{display:block;height:.72em;width:auto}
+.cluebar .txt{min-width:0;max-height:100%;overflow-y:auto;scrollbar-width:none}.cluebar .txt::-webkit-scrollbar{display:none}
+.choose{display:grid;gap:4px;grid-template-rows:1fr 1fr}
+.pick{display:flex;align-items:center;gap:6px;min-width:0;width:100%;text-align:left;font:inherit;font-size:.92em;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:8px;padding:5px 8px;cursor:pointer;touch-action:manipulation}
+.pick b{flex:none;margin:0!important;display:flex;align-items:center;gap:4px}
+.pick .dir{margin:0}
+.pick span.c{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.pick.on{background:var(--hl);border-width:2px}
+.cluebar .tip{display:block;margin-top:3px;font-size:.92em;color:var(--solring)}
+.cluebar[data-kind=ok]{border-color:var(--good);background:color-mix(in srgb,var(--good) 14%,var(--paper))}
+.cluebar[data-kind=bad]{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--paper))}
+.cluebar[data-kind] .txt{font-weight:700}
+.gridbox{--ar:1;position:relative;container-type:inline-size;width:100%;max-width:max(320px,calc((100svh - 400px) * var(--ar)));margin-inline:auto}
+.grid{display:grid;width:100%;aspect-ratio:var(--w)/var(--h);grid-template-columns:repeat(var(--w),minmax(0,1fr));user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.cell{position:relative;outline:1.25px solid var(--line);outline-offset:-.6px;background:var(--paper);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.cell.x{outline:0;background:transparent;cursor:default}
+.cell.sol{background:var(--sol)}
+.cell.word{background:var(--hl)}
+.cell.cur{background:var(--hi)}
+.cell .n{position:absolute;left:.8cqw;top:.4cqw;font-size:max(7.5px,calc(100cqw/var(--w)*.26));font-weight:700;line-height:1;color:var(--mute)}
+.cell .l{font-size:calc(100cqw/var(--w)*.58);padding-top:6%;font-weight:800;line-height:1}
+.cell .s{position:absolute;right:.6cqw;bottom:.4cqw;font-size:max(7px,calc(100cqw/var(--w)*.22));font-weight:800;color:var(--solring);line-height:1}
+.cell.sol::after{content:'';position:absolute;width:56%;aspect-ratio:1;left:22%;top:57%;translate:0 -50%;border:1.5px solid var(--solring);border-radius:50%;opacity:.5;pointer-events:none}
+.cell.bad .l{color:var(--bad)}
+.cell.bad::before{content:'';position:absolute;left:12%;right:12%;top:50%;height:2px;background:var(--bad);transform:rotate(-35deg)}
+.cell.good .l{color:var(--good)}
+.cell .l.shake{animation:shake .45s}
+.um{display:inline-block;white-space:nowrap;font-size:.82em;font-weight:800;line-height:1.3;padding:0 6px;border-radius:6px;background:var(--hl);color:var(--ink);vertical-align:1px}
+.cell .l.pop{animation:pop .5s ease-out}
+@keyframes pop{35%{transform:scale(1.35)}}
+.fx{position:absolute;pointer-events:none;z-index:4}
+.fx i{position:absolute;font-style:normal;line-height:1;color:var(--gold);text-shadow:0 0 6px color-mix(in srgb,var(--gold) 60%,transparent);animation:spark var(--t,.9s) ease-out forwards;opacity:0}
+@keyframes spark{0%{transform:translate(-50%,-50%) scale(.2) rotate(0);opacity:0}20%{opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1) rotate(var(--r));opacity:0}}
+.btn.dim{opacity:.38}
+@keyframes shake{15%,55%{transform:translateX(-18%)}35%,75%{transform:translateX(18%)}}
+.cell.rev .l{color:var(--solring)}
+.solution{margin-top:14px;background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px}
+.solution h3{margin:0 0 6px;font-size:15px;font-weight:750}
+.solrow{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:4px;max-width:520px}
+.sbox{aspect-ratio:1;border:1.5px solid var(--solring);border-radius:6px;display:flex;align-items:center;justify-content:center;position:relative;font-weight:800;font-size:clamp(13px,3.2vw,21px);background:var(--sol)}
+.solrow.long{gap:3px}.solrow.long .sbox{border-radius:4px;font-size:clamp(12px,3vw,20px);padding-top:3px}.solrow.long .sbox i{font-size:7px;left:2px;top:0}
+.sbox i{position:absolute;left:3px;top:1px;font-style:normal;font-size:9px;font-weight:700;color:var(--solring)}
+.hint{color:var(--mute);font-size:14px;margin-top:12px}
+.loading{padding:60px 0;text-align:center;color:var(--mute)}
+.kbd{display:none}
+/* Ergebnis */
+.modal{position:fixed;inset:0;z-index:20;background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;padding:20px}
+.mcard{width:min(100%,400px);background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:24px;text-align:center;display:grid;gap:10px}
+.mcard .bigstars{font-size:48px;line-height:1;color:var(--gold);letter-spacing:4px}
+.mcard .bigstars i{font-style:normal;color:color-mix(in srgb,var(--mute) 35%,transparent)}
+.mcard .pts{font-size:15px;color:var(--mute)}
+.mcard .sw{font-weight:700;color:var(--solring)}
+.mbtns{display:grid;gap:8px;margin-top:6px}
+.mbtns .btn{height:46px}
+.mbtns .btn.p{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+@media(pointer:coarse){
+ body.ingame{padding-bottom:calc(178px + env(safe-area-inset-bottom,0px))}
+ .gridbox{max-width:min(100%,calc((100svh - 400px - env(safe-area-inset-bottom,0px)) * var(--ar)))}
+ .btn{height:36px;padding:0 9px;font-size:13.5px}
+ .tools{gap:6px}
+ .cluebar{height:80px;padding:4px;margin-bottom:8px}.cluebar .nav{width:38px;height:38px}.cluebar .txt{font-size:15px}
+ body.ingame .kbd{display:grid;gap:6px;position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--soft);border-top:1.5px solid var(--line);padding:8px max(6px,env(safe-area-inset-left,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-right,0px))}
+ .kbd .r{display:grid;gap:4px}
+ .kbd button{font-weight:750;font-size:19px;height:44px;border:0;border-radius:8px;background:var(--paper);box-shadow:0 1px 0 var(--line);touch-action:manipulation}
+ .kbd button:active{background:var(--hi)}
+ .kbd .wide{font-size:15px}
+ .kbd .uml{background:color-mix(in srgb,var(--hl) 45%,var(--paper))}
+ .hint .desk{display:none}
+}
+@media(min-width:720px){.lvgrid{grid-template-columns:repeat(10,minmax(0,1fr))}.homebtns{grid-template-columns:1fr 1fr}}
+/* Handy quer: links das Gitter, rechts Leiste, Knöpfe, Frage, Lösungswort und Tastatur */
+@media(pointer:coarse) and (orientation:landscape) and (max-height:520px){
+ body.ingame{padding-bottom:0}
+ #game.wrap{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"g t" "g o" "g c" "g s" "g k";grid-template-rows:auto auto auto auto 1fr;column-gap:16px;row-gap:5px;max-width:none;min-height:100svh;padding-block:max(6px,env(safe-area-inset-top,0px)) 0;align-content:start}
+ #game .gtop{grid-area:t;margin:0}
+ #game .tools{grid-area:o;margin:0;flex-wrap:nowrap}
+ #game .btn{height:32px;padding:0 7px;font-size:12.5px}
+ #game .gtop .exit{height:32px}
+ #game .cluebar{grid-area:c;margin:0;height:62px;padding:3px}
+ #game .cluebar .nav{width:32px;height:32px}
+ #game .cluebar .txt{font-size:13.5px}
+ #game .gridbox{grid-area:g;width:calc((100svh - 12px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)) * var(--ar));max-width:52vw;margin:0;align-self:start}
+ #game .solution{grid-area:s;margin:0;padding:5px 10px}
+ #game .solution h3{display:none}
+ #game .hint{display:none}
+ body.ingame #game .kbd{grid-area:k;position:static;align-self:end;background:transparent;border:0;padding:4px 0 max(6px,env(safe-area-inset-bottom,0px))}
+ #game .kbd button{height:32px;font-size:15px}
+ #game .ginfo{flex-wrap:nowrap;gap:7px;white-space:nowrap}
+ #game .ginfo b{font-size:14px}#game .ginfo .score{font-size:13px}#game .ginfo .st{font-size:12px;letter-spacing:0}
+ #game .gtop .ib{width:32px;height:32px}
+ #game .sbox{aspect-ratio:auto;height:24px;font-size:14px}
+ #game .sbox i{font-size:7px;left:2px;top:0}
+ #game .pick{padding:2px 7px;font-size:12.5px;border-width:1.25px}
+ #game .choose{gap:3px}
+ #game .kbd .r{gap:3px}
+ body.ingame #game .kbd{gap:4px;padding-top:2px}
+}
+@media(pointer:coarse) and (orientation:landscape) and (max-height:330px){
+ #game.wrap{row-gap:4px}
+ #game .kbd button{height:28px;font-size:14px}
+ #game .sbox{height:21px;font-size:13px}
+ #game .cluebar{height:56px}
+}
+</style>
+
+<div id="home" class="wrap home">
+  <div class="brand"><div class="logo" aria-hidden="true" id="logo"></div>
+  <div><h1>Kreuzworträtsel</h1><div class="meta">Allgemeinwissen in 50 Leveln – oder ein zufälliges Rätsel</div></div></div>
+  <div class="starline"><span class="st" id="totalStars"></span><span id="totalTxt"></span></div>
+  <div class="homebtns">
+    <button class="big primary" id="bQuick"><b>Quick Play</b><span>Zufälliges Rätsel, mittlere Schwierigkeit</span></button>
+    <button class="big" id="bLevels"><b>Level</b><span id="lvSub"></span></button>
+  </div>
+  <button class="big" id="bResume" hidden><b id="resumeT"></b><span id="resumeS"></span></button>
+  <div class="music" id="musicHome"></div>
+  <p class="hint">Pro Rätsel gibt es 150 Punkte. Prüfen kostet 5 Punkte, Hilfen kosten auch etwas. 140+ Punkte = drei Sterne.</p>
+</div>
+
+<div id="levels" class="wrap" hidden>
+  <div class="lvhead"><button class="exit btn" id="lvBack">‹ Menü</button><h2>Level</h2></div>
+  <div class="starline"><span class="st" id="lvStars"></span><span id="lvTxt"></span></div>
+  <div id="lvList"></div>
+</div>
+
+<div id="game" class="wrap" hidden>
+  <div class="gtop">
+    <button class="exit" id="exit">‹ Menü</button>
+    <div class="ginfo"><b id="glabel"></b><span class="score" id="gscore"></span><span class="st" id="gstars"></span></div>
+    <button class="ib" id="gSfx" aria-label="Töne an oder aus"></button>
+    <button class="ib" id="gMusic" aria-label="Musik an oder aus"></button>
+  </div>
+  <div class="tools">
+    <button class="btn" id="bCheck">Prüfen</button>
+    <button class="btn" id="bTip">Tipp<small>−3</small></button>
+    <button class="btn" id="bLetter">Buchstabe<small>−5</small></button>
+    <button class="btn" id="bWord">Wort<small>−10</small></button>
+  </div>
+  <div class="cluebar"><button class="nav" id="prev" aria-label="Vorherige Frage">‹</button><div class="txt" id="cur"></div><button class="nav" id="next" aria-label="Nächste Frage">›</button></div>
+  <div class="gridbox"><div class="grid" id="grid"></div></div>
+  <div class="solution" id="solution"><h3>Lösungswort</h3><div class="solrow" id="solrow"></div></div>
+  <p class="hint">Richtige Wörter werden grün · Ä, Ö, Ü füllen zwei Felder (AE, OE, UE), ß als SS · An Kreuzungen wählst du oben die Richtung<span class="desk"> · Pfeiltasten bewegen, Tab springt zur nächsten Frage</span></p>
+  <div class="kbd" id="kbd"></div>
+</div>
+
+<div class="modal" id="modal" hidden><div class="mcard" id="mcard"></div></div>
+
+<script>
+{
+/* ---------- Begriffe: Antwort | Stufe (1 leicht, 2 mittel, 3 schwer) | Frage | Tipp ---------- */
+// Antworten stehen mit echten Umlauten in der Liste; im Gitter wird Ä zu AE usw. Die Frage zeigt dann einen Hinweis.
+const UML={'Ä':'AE','Ö':'OE','Ü':'UE','ß':'SS'};
+const BANK=`PARIS|1|Hauptstadt Frankreichs|Hier steht der Eiffelturm
+MOZART|1|Komponist der „Zauberflöte“|Wunderkind aus Salzburg
+MARS|1|Der „Rote Planet“|Benannt nach dem römischen Kriegsgott
+EVEREST|1|Höchster Berg der Erde|Liegt im Himalaya zwischen Nepal und China
+ATLANTIK|1|Ozean zwischen Europa und Amerika|Die Titanic sank in ihm
+GOETHE|1|Dichter des „Faust“|Vorname Johann Wolfgang
+EINSTEIN|1|Physiker der Relativitätstheorie|Berühmt für E = mc²
+TOKIO|1|Hauptstadt Japans|Gastgeber der Olympischen Spiele 2021
+KLAVIER|1|Tasteninstrument mit meist 88 Tasten|Schwarze und weiße Tasten
+ADLER|1|Wappentier Deutschlands|Greifvogel mit scharfem Blick
+KANADA|1|Land mit dem Ahornblatt in der Flagge|Zweitgrößtes Land der Erde
+GITARRE|1|Saiteninstrument, meist mit sechs Saiten|Wird gezupft oder geschlagen
+TIGER|1|Größte Raubkatze der Welt|Hat Streifen statt Flecken
+VENEDIG|1|Italienische Lagunenstadt mit Gondeln|Markusplatz und Rialtobrücke
+NEPTUN|1|Äußerster Planet unseres Sonnensystems|Blauer Eisriese, benannt nach dem Meeresgott
+PYRAMIDE|1|Grabmal ägyptischer Pharaonen|Die von Gizeh ist ein Weltwunder
+SAHARA|1|Größte Trockenwüste außerhalb der Polargebiete|Liegt im Norden Afrikas
+KOLUMBUS|1|Seefahrer, der 1492 Amerika erreichte|Vorname Christoph
+KIWI|1|Neuseeländischer Vogel – und eine Frucht|Die Frucht ist außen pelzig und innen grün
+OASE|1|Grüne Wasserstelle in der Wüste|Palmen inmitten von Sand
+ECHO|1|Zurückgeworfener Schall|Hallo … hallo … hallo
+ATOM|1|Kleinster Baustein eines chemischen Elements|Besteht aus Kern und Hülle
+SCHACH|1|Brettspiel mit König, Dame und Springer|Endet mit „matt“
+TANGO|1|Tanz aus Buenos Aires|Dazu gehören immer zwei
+WALZER|1|Tanz im Dreivierteltakt|Der Wiener ist besonders berühmt
+HAMLET|1|Shakespeares Prinz von Dänemark|„Sein oder Nichtsein“
+ISLAND|1|Inselstaat mit Geysiren im Nordatlantik|Hauptstadt Reykjavík
+ALPEN|1|Höchstes Gebirge Europas|Hier liegen Zugspitze und Mont Blanc
+OSLO|1|Hauptstadt Norwegens|Hier wird der Friedensnobelpreis verliehen
+OPER|1|Bühnenwerk mit Gesang und Orchester|„Die Zauberflöte“ ist eine
+ZEBRA|1|Gestreiftes Steppentier|Auch ein Fußgängerüberweg heißt so
+HONIG|1|Süßes Erzeugnis der Bienen|Winnie Puuh liebt ihn
+KAKTUS|1|Stachelige Pflanze trockener Gebiete|Speichert Wasser in seinem Stamm
+PINGUIN|1|Flugunfähiger Vogel der Antarktis|Trägt einen „Frack“
+ARKTIS|1|Region rund um den Nordpol|Heimat der Eisbären
+VULKAN|1|Feuer speiender Berg|Spuckt Lava und Asche
+DELFIN|1|Meeressäuger, der sich per Echoortung orientiert|„Flipper“ war einer
+SONNE|1|Zentralgestirn unseres Planetensystems|Ein Stern, der uns Tageslicht schenkt
+RHEIN|1|Fluss, an dem Köln und Düsseldorf liegen|An ihm thront der Loreley-Felsen
+KAFFEE|1|Getränk aus gerösteten Bohnen|Espresso und Cappuccino sind Varianten
+LONDON|1|Stadt mit Big Ben und Tower Bridge|Hauptstadt des Vereinigten Königreichs
+SATURN|1|Planet mit den auffälligsten Ringen|Zweitgrößter Planet
+ELEFANT|1|Größtes Landtier der Erde|Hat einen Rüssel
+GIRAFFE|1|Tier mit dem längsten Hals|Frisst Blätter von hohen Bäumen
+BERLIN|1|Stadt mit dem Brandenburger Tor|Deutsche Hauptstadt
+NORDSEE|1|Meer vor Sylt und Helgoland|Hier gibt es Ebbe, Flut und Watt
+DIAMANT|1|Härtestes natürliches Mineral|Besteht aus reinem Kohlenstoff
+GOLD|1|Edelmetall mit dem Symbol Au|Olympiasieger bekommen eine Medaille in dieser Farbe
+ROMEO|1|Julias Geliebter bei Shakespeare|Die Geschichte spielt in Verona
+ASTERIX|1|Gallier mit Zaubertrank-Kräften|Sein bester Freund heißt Obelix
+FUßBALL|1|Spiel mit elf Spielern pro Team|Alle vier Jahre gibt es eine WM
+APFEL|1|Obst, mit dem Schneewittchen vergiftet wurde|„An apple a day …“
+REGENBOGEN|1|Farbiges Lichtband nach dem Regen|Hat sieben Farben
+HERZ|1|Organ, das das Blut pumpt|Symbol der Liebe
+MOND|1|Erdtrabant|Neil Armstrong betrat ihn 1969
+SCHNEE|1|Weißer Niederschlag|Daraus baut man Männer mit Karottennasen
+INDIEN|1|Land mit dem Taj Mahal|Bevölkerungsreichstes Land der Erde
+AUSTRALIEN|1|Kontinent mit Kängurus|Hauptstadt Canberra
+MEXIKO|1|Land der Azteken und Tacos|Grenzt im Norden an die USA
+SPANIEN|1|Land des Flamenco|Hauptstadt Madrid
+WIEN|1|Österreichs Hauptstadt|Stadt des Stephansdoms
+BIENE|1|Insekt, das Honig sammelt|Lebt in einem Stock mit einer Königin
+LEUCHTTURM|1|Weist Schiffen nachts den Weg|Steht an der Küste und blinkt
+ZIRKUS|1|Manege mit Clowns und Akrobaten|Oft in einem großen Zelt
+PIRAT|1|Seeräuber mit Augenklappe|Fährt unter der Totenkopfflagge
+DRACHE|1|Feuer speiendes Fabelwesen|Man lässt ihn auch im Herbst steigen
+KROKODIL|1|Panzerechse mit gewaltigem Gebiss|Weint angeblich falsche Tränen
+SCHOKOLADE|1|Süßigkeit aus Kakao|Gibt es als Tafel, Riegel oder Hase
+KÄNGURU|1|Beuteltier, das hüpft|Wappentier Australiens
+ATHEN|1|Hauptstadt Griechenlands|Hier steht die Akropolis
+TITANIC|1|1912 gesunkener Ozeanriese|Kollidierte mit einem Eisberg
+GRIMM|1|Brüder mit berühmter Märchensammlung|Jacob und Wilhelm
+BEATLES|1|Pilzköpfe aus Liverpool|John, Paul, George und Ringo
+PLUTO|1|Seit 2006 nur noch Zwergplanet|Auch Mickys Hund heißt so
+JUPITER|1|Größter Planet unseres Sonnensystems|Hat einen riesigen roten Wirbelsturm
+KOALA|1|Eukalyptusfresser aus Australien|Kein Bär, sondern ein Beuteltier
+ELFMETER|1|Strafstoß im Fußball|Wird vom Punkt aus geschossen
+ESPRESSO|1|Kaffee aus dem Siebträger|Klein, stark und aus Italien
+MONOPOLY|1|Brettspiel mit der Schlossallee|„Gehe nicht über Los“
+ZEUS|1|Göttervater auf dem Olymp|Schleudert Blitze
+OLYMP|2|Sitz der griechischen Götter|Höchster Berg Griechenlands
+BEETHOVEN|2|Komponist der „Mondscheinsonate“|Wurde taub und komponierte weiter
+GALILEI|2|Astronom, der die Jupitermonde entdeckte|„Und sie bewegt sich doch“
+ODYSSEE|2|Homers Epos über eine zehnjährige Irrfahrt|Held ist der König von Ithaka
+AMAZONAS|2|Wasserreichster Fluss der Welt|Fließt durch den größten Regenwald
+INSULIN|2|Hormon, das den Blutzucker senkt|Wird in der Bauchspeicheldrüse gebildet
+HELIUM|2|Edelgas, das Ballons steigen lässt|Macht die Stimme quietschig hoch
+MEDUSA|2|Gorgone, deren Blick versteinerte|Hatte Schlangen statt Haaren
+LISSABON|2|Hauptstadt am Tejo|Hauptstadt Portugals mit gelben Straßenbahnen
+KAPSTADT|2|Stadt am Fuß des Tafelbergs|Südafrikas Metropole nahe dem Kap der Guten Hoffnung
+ISTANBUL|2|Metropole am Bosporus|Früher hieß sie Konstantinopel
+DONAU|2|Fluss, der durch vier Hauptstädte fließt|Johann Strauss widmete ihr einen berühmten Walzer
+ANDEN|2|Längstes Gebirge der Erde über Land|Erstreckt sich entlang der Westküste Südamerikas
+ETNA|2|Höchster aktiver Vulkan Europas|Raucht über Catania auf Sizilien
+NEPAL|2|Land mit acht Achttausendern|Hauptstadt Kathmandu
+MONACO|2|Zweitkleinster Staat der Welt|Hier rast die Formel 1 durch die Straßen
+HAVANNA|2|Kubas Hauptstadt|Berühmt für Zigarren und Oldtimer
+SYDNEY|2|Stadt mit dem Opernhaus in Segelform|Größte Stadt Australiens
+TEXAS|2|Zweitgrößter Bundesstaat der USA|Spitzname „Lone Star State“
+PANAMA|2|Land mit einem Kanal zwischen zwei Ozeanen|Auch ein Strohhut trägt den Namen dieses Landes
+MATTERHORN|2|Gipfel, der auf der Toblerone prangt|Markanter Pyramidengipfel über Zermatt
+KLEOPATRA|2|Letzte Pharaonin Ägyptens|Liebte Caesar und Marcus Antonius
+NAPOLEON|2|Kaiser, der bei Waterloo unterlag|Stammte von Korsika
+GUTENBERG|2|Mainzer Pionier des Buchdrucks|Eine 42-zeilige Bibel trägt seinen Namen
+LUTHER|2|Reformator, der die Bibel ins Deutsche übersetzte|Schlug 95 Thesen an
+CAESAR|2|Sagte angeblich: „Veni, vidi, vici“|An den Iden des März ermordet
+POMPEJI|2|Vom Vesuv verschüttete Stadt|Liegt bei Neapel, begraben im Jahr 79
+TROJA|2|Stadt, die durch ein hölzernes Pferd fiel|Schauplatz von Homers Ilias
+WIKINGER|2|Nordmänner mit Drachenbooten|Leif Eriksson war einer von ihnen
+MAYA|2|Hochkultur mit berühmtem Kalender|Bauten Stufenpyramiden in Mittelamerika
+INKA|2|Erbauer von Machu Picchu|Ihr Reich hatte Cusco als Hauptstadt
+SPARTA|2|Antiker Stadtstaat von König Leonidas|Im Film „300“ kämpfen seine Krieger
+PICASSO|2|Maler von „Guernica“|Mitbegründer des Kubismus
+FAUST|2|Gelehrter, der mit Mephisto paktiert|Goethes berühmteste Tragödie
+ODYSSEUS|2|Held, der zehn Jahre heimwärts irrte|König von Ithaka, Erfinder des hölzernen Pferds
+SCHILLER|2|Dichter von „Die Räuber“|Schrieb auch „Wilhelm Tell“
+ABBA|2|Gewannen 1974 mit „Waterloo“ den ESC|Schwedische Popband von „Mamma Mia“
+ELVIS|2|„King of Rock ’n’ Roll“|Graceland war sein Zuhause
+NEWTON|2|Ein fallender Apfel soll ihn inspiriert haben|Nach ihm ist die Einheit der Kraft benannt
+DARWIN|2|Begründer der Evolutionstheorie|Reiste mit der „Beagle“ zu den Galapagosinseln
+CURIE|2|Erste Frau mit Nobelpreis|Vorname Marie, entdeckte Polonium und Radium
+TESLA|2|Erfinder und Namensgeber einer physikalischen Einheit|Vorname Nikola – heute auch eine Automarke
+VENUS|2|Heißester Planet unseres Sonnensystems|Auch Morgen- und Abendstern genannt
+MERKUR|2|Sonnennächster Planet|Auch der Götterbote der Römer
+OZON|2|Gas, das in der Stratosphäre UV-Strahlung abfängt|Über der Antarktis hat seine Schicht ein Loch
+KUPFER|2|Metall der Freiheitsstatue|Die grüne Farbe ist seine Patina
+LEBER|2|Organ, das nachwachsen kann|Entgiftet den Körper
+GEPARD|2|Schnellstes Landtier|Schafft über 100 km/h im Sprint
+KOLIBRI|2|Vogel, der auch rückwärts fliegen kann|Kleinster Vogel der Welt
+KRAKE|2|Tier mit drei Herzen und acht Armen|Kann blitzschnell die Farbe wechseln
+FAULTIER|2|Hängt kopfüber und bewegt sich extrem langsam|Lebt in Süd- und Mittelamerika auf Bäumen
+BLAUWAL|2|Größtes Tier, das je gelebt hat|Ernährt sich von winzigem Krill
+ALPAKA|2|Wolllieferant aus den Anden|Kleiner Verwandter des Lamas
+MARATHON|2|Lauf über 42,195 Kilometer|Benannt nach einer griechischen Ebene
+WIMBLEDON|2|Tennisturnier auf Rasen|Hier spielt man ganz in Weiß
+OLYMPIA|2|Antiker Austragungsort der Spiele|Hier wird bis heute das olympische Feuer entzündet
+BITCOIN|2|Erste Kryptowährung|Erfunden vom geheimnisvollen Satoshi Nakamoto
+NOBEL|2|Erfinder des Dynamits|Stiftete einen berühmten Preis
+PAELLA|2|Reispfanne aus Valencia|Mit Safran gelb gefärbt
+ORIGAMI|2|Japanische Kunst des Papierfaltens|Der Kranich ist das bekannteste Motiv
+TETRIS|2|Videospiel mit fallenden Steinen aus der Sowjetunion|Volle Reihen verschwinden
+KOLOSSEUM|2|Größtes Amphitheater Roms|Hier kämpften Gladiatoren
+AKROPOLIS|2|Burgberg von Athen|Hier oben steht der Parthenon
+LOUVRE|2|Museum mit der Mona Lisa|Hat eine Glaspyramide im Hof
+BIGBEN|2|Glocke im Londoner Uhrturm|Schlägt am Parlament an der Themse
+ATLANTIS|2|Sagenhaft versunkenes Inselreich|Platon erzählte von ihm
+THOR|2|Nordischer Donnergott mit Hammer|Der Donnerstag ist nach ihm benannt
+ATHENE|2|Griechische Göttin der Weisheit|Ihr Symbol ist die Eule
+PEGASUS|2|Geflügeltes Pferd der Sage|Entsprang dem Hals der Medusa
+SPHINX|2|Löwenkörper mit Menschenkopf bei Gizeh|Stellte in der Sage tödliche Rätsel
+TSUNAMI|2|Riesenwelle nach einem Seebeben|Japanisch für „Hafenwelle“
+REYKJAVIK|3|Nördlichste Hauptstadt der Welt|Hauptstadt Islands
+ATACAMA|3|Extrem trockene Wüste in Chile|Große Sternwarten nutzen ihren klaren Himmel
+SAMBESI|3|Fluss der Victoriafälle|Grenzfluss zwischen Sambia und Simbabwe
+MALEDIVEN|3|Flachster Staat der Erde|Rund 1.200 Koralleninseln, Hauptstadt Malé
+TASMANIEN|3|Australische Insel, Heimat eines kleinen Teufels|Liegt südlich des australischen Festlands
+BAIKAL|3|Tiefster See der Erde|Liegt in Sibirien
+ZYPERN|3|Geteilte Insel im östlichen Mittelmeer|Laut Sage Geburtsort der Aphrodite
+AZTEKEN|3|Gründer von Tenochtitlan|Ihre Hauptstadt liegt unter dem heutigen Mexiko-Stadt
+BAROCK|3|Stilepoche von Bach und Rubens|Prunkvoller Stil des 17. Jahrhunderts
+VERDI|3|Komponist der Oper „Aida“|Italiener, schrieb auch „La Traviata“
+MONET|3|Malte immer wieder Seerosen|Französischer Impressionist aus Giverny
+DALI|3|Surrealist mit gezwirbeltem Schnurrbart|Malte zerfließende Uhren
+REMBRANDT|3|Maler der „Nachtwache“|Niederländischer Meister des Hell-Dunkel
+KAFKA|3|Autor von „Die Verwandlung“|Prager Schriftsteller, ein Wort für Absurdes stammt von ihm
+ORWELL|3|Erfinder des „Großen Bruders“|Schrieb „1984“ und „Farm der Tiere“
+HEMINGWAY|3|Autor von „Der alte Mann und das Meer“|Literaturnobelpreis 1954, lebte lange auf Kuba
+SONETT|3|Gedichtform mit 14 Zeilen|Shakespeare schrieb 154 davon
+KEPLER|3|Entdecker der Gesetze der Planetenbahnen|Nach ihm ist ein Weltraumteleskop benannt
+NEUTRON|3|Elektrisch neutraler Kernbaustein|Partner des Protons im Atomkern
+PHOTON|3|Lichtteilchen|Hat keine Masse und ist so schnell wie das Licht
+ARGON|3|Häufigstes Edelgas der Luft|Füllt oft Glühbirnen
+GENOM|3|Gesamtheit der Erbinformation|Beim Menschen rund drei Milliarden Basenpaare
+MITOSE|3|Zellteilung mit zwei identischen Tochterzellen|Gegenstück zur Meiose
+AXOLOTL|3|Mexikanischer Lurch, dem Beine nachwachsen|Bleibt ein Leben lang im Larvenstadium
+ESPERANTO|3|Plansprache von Ludwik Zamenhof|Ihr Name bedeutet „der Hoffende“
+HAIKU|3|Japanisches Kurzgedicht mit 17 Silben|Drei Zeilen: fünf, sieben, fünf Silben
+ALHAMBRA|3|Maurische Palaststadt in Granada|Liegt in Andalusien vor der Sierra Nevada
+AURORA|3|Römische Göttin der Morgenröte|Steckt im Fachbegriff für das Polarlicht: … borealis
+MONSUN|3|Jahreszeitlicher Wind mit Starkregen in Südasien|Bringt Indien die Regenzeit
+ISOBARE|3|Linie gleichen Luftdrucks auf der Wetterkarte|Verwandt mit der Isotherme
+SIRIUS|3|Hellster Stern am Nachthimmel|Liegt im Sternbild Großer Hund
+HUND|1|Bester Freund des Menschen|Bellt und wedelt mit dem Schwanz
+KATZE|1|Haustier, das schnurrt|Fängt gern Mäuse
+PFERD|1|Reittier mit Mähne und Hufen|Wiehert
+SCHAF|1|Tier, das Wolle liefert|Macht „Mäh“
+ZIEGE|1|Meckerndes Hoftier mit Bart|Ihre Milch wird oft zu Käse verarbeitet
+SCHWEIN|1|Rosa Hoftier mit Ringelschwanz|Suhlt sich gern im Schlamm
+HUHN|1|Gackert auf dem Bauernhof und legt Eier|Der Hahn ist das Männchen
+ENTE|1|Wasservogel, der quakt|Donald ist eine
+GANS|1|Wird traditionell zu Sankt Martin gebraten|Großer weißer Wasservogel
+EULE|1|Nachtvogel, Symbol der Weisheit|Kann den Kopf sehr weit drehen
+STORCH|1|Bringt der Sage nach die Babys|Klappert mit dem Schnabel
+PAPAGEI|1|Bunter Vogel, der sprechen lernen kann|Lebt oft in tropischen Wäldern
+LÖWE|1|„König der Tiere“|Männchen tragen eine Mähne
+BÄR|1|Großes Raubtier, das Winterruhe hält|Teddy ist seine Plüschversion
+WOLF|1|Wildtier, das im Rudel heult|Rotkäppchen begegnete ihm
+FUCHS|1|Schlaues rotes Raubtier aus der Fabel|Hat einen buschigen Schwanz
+HASE|1|Langohr, das zu Ostern Eier bringt|Schneller Feldbewohner
+IGEL|1|Stacheliges Tier, das sich einrollt|Hält Winterschlaf unter Laub
+AFFE|1|Kletterkünstler, der Bananen liebt|Schimpanse und Gorilla gehören dazu
+NASHORN|1|Dickhäuter mit Horn auf der Nase|Lebt in Afrika und Asien
+NILPFERD|1|Dickhäuter, der viel Zeit im Wasser verbringt|Auch Flusspferd genannt
+KAMEL|1|Wüstentier mit Höckern|Das Dromedar ist ein einhöckriger Verwandter
+LAMA|1|Spuckendes Tier aus den Anden|Naher Verwandter des Alpakas
+PANDA|1|Schwarz-weißer Bär, der Bambus frisst|Lebt in China
+HAIFISCH|1|Raubfisch mit spitzer Rückenflosse|Der Weiße ist besonders gefürchtet
+ORCA|1|Schwarz-weißer Meeressäuger, auch Schwertwal|Jagt im Familienverband
+ROBBE|1|Meeressäuger mit Flossen, z. B. der Seehund|Liegt gern auf Sandbänken
+QUALLE|1|Glibbriges Meerestier, das nesseln kann|Besteht zum Großteil aus Wasser
+SEESTERN|1|Meerestier mit meist fünf Armen|Kann verlorene Arme nachbilden
+SCHNECKE|1|Langsames Tier mit Haus auf dem Rücken|Hinterlässt eine Schleimspur
+SPINNE|1|Tier mit acht Beinen, das Netze webt|Gehört nicht zu den Insekten
+AMEISE|1|Fleißiges Insekt, das in Staaten lebt|Kann ein Vielfaches ihres Gewichts tragen
+FROSCH|1|Quakender Lurch im Teich|Im Märchen wird er zum Prinzen
+SCHLANGE|1|Reptil ohne Beine|Die Kobra ist eine
+EIDECHSE|1|Kleines Reptil, das den Schwanz abwerfen kann|Sonnt sich gern auf Steinen
+MAUS|1|Kleines Nagetier, das Käse liebt|Auch ein Computerzubehör heißt so
+BIBER|1|Nagetier, das Dämme baut|Fällt Bäume mit seinen Zähnen
+BROT|1|Gebacken aus Mehl, Wasser und Hefe|Gibt es als Laib oder in Scheiben
+BUTTER|1|Streichfett aus Sahne|Gehört aufs Frühstücksbrötchen
+KÄSE|1|Milchprodukt, z. B. Gouda oder Emmentaler|Manche Sorten haben Löcher
+PIZZA|1|Italienischer Fladen mit Tomate und Käse|Margherita ist der Klassiker
+NUDELN|1|Spaghetti, Penne und Fusilli|Kocht man in Salzwasser al dente
+SUSHI|1|Japanisches Gericht mit Reis und rohem Fisch|Wird oft mit Stäbchen gegessen
+BREZEL|1|Verschlungenes Laugengebäck|Typisch fürs Oktoberfest
+KARTOFFEL|1|Knolle für Pommes und Püree|Kam aus Südamerika nach Europa
+TOMATE|1|Rotes Gemüse für Ketchup|Botanisch eigentlich eine Beere
+GURKE|1|Grünes Gemüse, auch sauer eingelegt|Besteht fast nur aus Wasser
+KAROTTE|1|Orange Wurzel, die Hasen lieben|Auch Möhre genannt
+ZWIEBEL|1|Gemüse, das beim Schneiden Tränen treibt|Hat viele Schichten
+KNOBLAUCH|1|Würzige Knolle, die Vampire fernhalten soll|Macht strengen Atem
+BANANE|1|Gelbe, krumme Frucht|Wächst in großen Stauden
+ERDBEERE|1|Rote Frucht mit Nüsschen außen|Reift im Frühsommer
+KIRSCHE|1|Kleine rote Steinfrucht am Stiel|Ihre Blüte feiert man in Japan
+ZITRONE|1|Saure gelbe Zitrusfrucht|Reich an Vitamin C
+ANANAS|1|Tropenfrucht mit Blätterkrone|Außen schuppig, innen gelb
+MELONE|1|Große, saftige Frucht mit vielen Kernen|Im Sommer gekühlt besonders erfrischend
+TRAUBE|1|Wächst am Weinstock|Daraus macht man Wein
+KAKAO|1|Bohne, aus der Schokolade wird|Wächst in den Tropen am Baum
+MILCH|1|Weißes Getränk von der Kuh|Liefert viel Kalzium
+ZUCKER|1|Süßes Pulver aus Rüben oder Rohr|Steckt in Limo und Kuchen
+SALZ|1|Würze aus Meerwasser oder Bergwerken|Chemisch Natriumchlorid
+PFEFFER|1|Scharfes Gewürz aus Körnern|Gibt es schwarz, weiß und grün
+MÜSLI|1|Frühstück aus Haferflocken und Nüssen|Stammt aus der Schweiz
+WAFFEL|1|Gebäck mit Gittermuster|Wird in einem heißen Eisen gebacken
+KUCHEN|1|Süßes Gebäck vom Blech oder aus der Form|Gibt es oft am Sonntagnachmittag
+CURRYWURST|1|Berliner Imbissklassiker mit würziger Soße|Wird gern mit Pommes serviert
+DÖNER|1|Fleisch vom Drehspieß im Fladenbrot|In Berlin populär geworden
+POPCORN|1|Aufgeplatzter Mais fürs Kino|Gibt es süß oder salzig
+SCHERE|1|Werkzeug zum Schneiden von Papier|Hat zwei Klingen
+HAMMER|1|Werkzeug zum Einschlagen von Nägeln|Auch Thors Waffe Mjölnir ist einer
+LAMPE|1|Spendet Licht im Zimmer|Braucht eine Glühbirne oder LED
+SPIEGEL|1|Zeigt dein eigenes Bild|„… an der Wand“ im Märchen
+KERZE|1|Brennt mit Docht und Wachs|Steht auf dem Geburtstagskuchen
+SCHIRM|1|Schützt vor Regen|Wird aufgespannt
+WECKER|1|Klingelt am Morgen|Hat oft eine Schlummertaste
+SCHLÜSSEL|1|Öffnet das Schloss|Hängt oft am Bund
+BRILLE|1|Sehhilfe auf der Nase|Hat zwei Gläser
+KOFFER|1|Gepäckstück für die Reise|Hat oft Rollen
+TELEFON|1|Gerät zum Anrufen|Alexander Graham Bell gilt als Erfinder
+FAHRRAD|1|Zweirad mit Pedalen|Hat Lenker und Kette
+AUTO|1|Fahrzeug mit vier Rädern und Motor|Carl Benz baute 1886 ein frühes
+EISENBAHN|1|Fahrzeug auf Schienen|Die Dampflok war ihr Anfang
+FLUGZEUG|1|Fliegt mit Tragflächen durch die Luft|Startet und landet am Flughafen
+SCHIFF|1|Großes Wasserfahrzeug|Hat Bug und Heck
+RAKETE|1|Fliegt ins All|Startet senkrecht mit Feuerstrahl
+BALLON|1|Mit Gas gefüllt, steigt in die Luft|Platzt mit lautem Knall
+BUCH|1|Gebundene Seiten zum Lesen|Steht in der Bibliothek
+ZEITUNG|1|Erscheint täglich mit Nachrichten|Gibt es gedruckt und online
+BRIEF|1|Schriftliche Nachricht im Umschlag|Wird frankiert und eingeworfen
+KALENDER|1|Zeigt Tage, Wochen und Monate|Hängt oft an der Wand
+STUHL|1|Sitzmöbel mit Lehne|Hat meist vier Beine
+SOFA|1|Gepolstertes Sitzmöbel für mehrere|Auch Couch genannt
+BETT|1|Möbel zum Schlafen|Hat Matratze und Kissen
+FENSTER|1|Glasöffnung in der Wand|Lässt Licht herein
+TREPPE|1|Stufen zwischen Stockwerken|Hat oft ein Geländer
+GARTEN|1|Grünfläche am Haus mit Beeten|Hier wachsen Blumen und Gemüse
+GLOCKE|1|Läutet im Kirchturm|Klingt mit einem Klöppel
+WOLKE|1|Schwebt am Himmel aus Wassertröpfchen|Kann Regen bringen
+BLITZ|1|Elektrische Entladung beim Gewitter|Danach grollt der Donner
+DONNER|1|Grollen nach dem Blitz|Kommt später an, weil Schall langsamer als Licht ist
+STURM|1|Sehr starker Wind|Ein Orkan ist seine stärkste Form
+NEBEL|1|Wolke am Boden, die die Sicht nimmt|Typisch für Herbstmorgen
+HAGEL|1|Niederschlag aus Eiskörnern|Kann Autos verbeulen
+FRÜHLING|1|Jahreszeit, in der alles blüht|Beginnt im März
+SOMMER|1|Wärmste Jahreszeit|Zeit für Freibad und Ferien
+HERBST|1|Jahreszeit der bunten Blätter|Zeit der Ernte
+WINTER|1|Kälteste Jahreszeit|Zeit für Schnee und Schlitten
+WALD|1|Viele Bäume auf großer Fläche|Hier wohnen Reh und Fuchs
+WIESE|1|Grünfläche mit Gras und Blumen|Hier grasen Kühe
+INSEL|1|Land, das ringsum von Wasser umgeben ist|Robinson Crusoe strandete auf einer
+STRAND|1|Sandiger Uferstreifen am Meer|Hier liegt man in der Sonne
+WÜSTE|1|Trockenes, oft sandiges Gebiet|Kamele kommen hier zurecht
+GLETSCHER|1|Langsam fließende Eismasse|Gibt es in den Alpen
+HÖHLE|1|Natürlicher Hohlraum im Berg|Hier hängen Fledermäuse
+ROSE|1|Blume mit Dornen|Symbol der Liebe
+TULPE|1|Frühlingsblume, berühmt aus Holland|Wächst aus einer Zwiebel
+EICHE|1|Laubbaum, dessen Früchte Wildschweine lieben|Ein Zweig davon ziert deutsche Cent-Münzen
+TANNE|1|Nadelbaum, oft als Weihnachtsbaum|Bleibt im Winter grün
+PALME|1|Tropischer Baum mit großen Blattwedeln|Steht am Südseestrand
+KOKOSNUSS|1|Harte, haarige Frucht mit Milch im Inneren|Wächst hoch oben am Baum
+PILZ|1|Pfifferling und Champignon sind welche|Manche Sorten sind giftig
+STERN|1|Leuchtet nachts am Himmel|Die Sonne ist auch einer
+KOMET|1|Himmelskörper mit leuchtendem Schweif|Halley ist ein bekannter
+PLANET|1|Himmelskörper, der um einen Stern kreist|Die Erde ist einer
+ERDE|1|Unser Heimatplanet|Dritter Planet von der Sonne
+AUGE|1|Organ zum Sehen|Hat eine Pupille
+NASE|1|Organ zum Riechen|Pinocchios wurde beim Lügen länger
+ZUNGE|1|Organ zum Schmecken|Erkennt süß, sauer, salzig, bitter und umami
+HAND|1|Körperteil mit fünf Fingern|Man gibt sie zur Begrüßung
+LUNGE|1|Organ zum Atmen|Besteht aus zwei Flügeln
+MAGEN|1|Organ, das die Nahrung verdaut|Knurrt bei Hunger
+GEHIRN|1|Denkorgan im Kopf|Steuert den ganzen Körper
+SKELETT|1|Gesamtheit aller Knochen|Ein Erwachsener hat rund 206
+ZAHN|1|Hat Krone und Wurzel im Mund|Kinder verlieren die ersten mit etwa sechs Jahren
+BLUT|1|Rote Flüssigkeit in den Adern|Wird vom Herz durch den Körper gepumpt
+TENNIS|1|Rückschlagspiel mit Schläger und Filzball|Wird auf Sand, Rasen oder Hartplatz gespielt
+GOLF|1|Sport mit Schlägern und 18 Löchern|Ziel: möglichst wenige Schläge
+SCHWIMMEN|1|Fortbewegung im Wasser|Kraul und Brust sind Stile
+BOXEN|1|Kampfsport mit Handschuhen im Ring|Muhammad Ali war ein Star
+JUDO|1|Japanischer Kampfsport mit farbigen Gürteln|Der Name bedeutet „sanfter Weg“
+KARATE|1|Kampfsport mit Schlägen und Tritten aus Japan|Bekannt fürs Zerschlagen von Brettern
+HANDBALL|1|Mannschaftssport, bei dem der Ball ins Tor geworfen wird|Sieben Spieler pro Team
+VOLLEYBALL|1|Ballspiel über ein hohes Netz|Gibt es auch als Beachvariante
+BASKETBALL|1|Ballsport mit Korb|Michael Jordan war ein Superstar
+SCHLITTEN|1|Gefährt zum Rodeln im Schnee|Wird den Hügel hinaufgezogen
+MEDAILLE|1|Auszeichnung für die Besten bei Olympia|Gibt es in Gold, Silber und Bronze
+POKAL|1|Siegertrophäe zum Hochstemmen|Wird oft mit Sekt gefüllt
+STADION|1|Große Sportarena mit Tribünen|Hier finden Fußballspiele statt
+PUZZLE|1|Legespiel aus vielen Teilen|Ergibt am Ende ein Bild
+WÜRFEL|1|Spielstein mit sechs Seiten|Gegenüberliegende Augen ergeben zusammen sieben
+DOMINO|1|Spiel mit Steinen voller Augenzahlen|Aufgestellt fallen sie in einer Kettenreaktion
+ARZT|1|Behandelt Kranke in der Praxis|Trägt oft einen weißen Kittel
+LEHRER|1|Unterrichtet in der Schule|Korrigiert Klassenarbeiten
+BÄCKER|1|Backt Brot und Brötchen|Steht sehr früh auf
+KOCH|1|Arbeitet in der Restaurantküche|Trägt eine hohe weiße Mütze
+FRISEUR|1|Schneidet Haare|Arbeitet im Salon
+PILOT|1|Steuert ein Flugzeug|Sitzt im Cockpit
+FEUERWEHR|1|Löscht Brände|Notruf 112
+POLIZEI|1|Sorgt für Recht und Ordnung|Notruf 110
+ASTRONAUT|1|Reist ins Weltall|Trägt einen Raumanzug
+DETEKTIV|1|Löst Kriminalfälle|Sherlock Holmes war einer
+RITTER|1|Kämpfer in Rüstung im Mittelalter|Lebte auf einer Burg
+KÖNIG|1|Herrscher eines Reiches auf dem Thron|Trägt Krone und Zepter
+HEXE|1|Märchenfigur mit Besen|Wohnt im Lebkuchenhaus bei Hänsel und Gretel
+ZWERG|1|Kleiner Märchenmann, z. B. bei Schneewittchen|Dort sind es sieben
+RIESE|1|Märchenfigur von gewaltiger Größe|Gegenteil des Zwergs
+VAMPIR|1|Saugt Blut und meidet Sonnenlicht|Graf Dracula ist der bekannteste
+ROBOTER|1|Maschine, die Aufgaben selbstständig erledigt|R2-D2 ist einer
+CLOWN|1|Spaßmacher mit roter Nase|Tritt in der Manege auf
+MADRID|1|Hauptstadt Spaniens|Heimat von Real und Atlético
+MOSKAU|1|Hauptstadt Russlands|Hier steht der Kreml
+PEKING|1|Hauptstadt Chinas|Hier liegt die Verbotene Stadt
+KAIRO|1|Hauptstadt Ägyptens|Liegt am Nil
+AMERIKA|1|Doppelkontinent, den Kolumbus 1492 erreichte|Besteht aus Nord- und Südteil
+AFRIKA|1|Kontinent mit Sahara und Kilimandscharo|Zweitgrößter Kontinent
+EUROPA|1|Unser Kontinent|Auch ein Jupitermond trägt diesen Namen
+ASIEN|1|Größter Kontinent der Erde|Hier liegen China und Indien
+ITALIEN|1|Land in Stiefelform|Hauptstadt Rom
+FRANKREICH|1|Land mit dem Eiffelturm|Hauptstadt Paris
+SCHWEIZ|1|Land der Berge, Uhren und Schokolade|Bundesstadt Bern
+POLEN|1|Östliches Nachbarland Deutschlands|Hauptstadt Warschau
+BRASILIEN|1|Größtes Land Südamerikas|Fußball-Rekordweltmeister
+JAPAN|1|Inselstaat der aufgehenden Sonne|Hauptstadt Tokio
+CHINA|1|Land der Großen Mauer|Bevölkerungsreichstes Land bis 2023
+ÄGYPTEN|1|Land der Pyramiden|Hauptstadt Kairo
+HAMBURG|1|Hafenstadt mit der Elbphilharmonie|Zweitgrößte Stadt Deutschlands
+MÜNCHEN|1|Stadt des Oktoberfests|Hauptstadt Bayerns
+KÖLN|1|Stadt mit dem berühmten Dom am Rhein|Karnevalshochburg
+DRESDEN|1|Stadt mit der Frauenkirche an der Elbe|Hauptstadt Sachsens
+NEWYORK|1|Stadt mit der Freiheitsstatue|Spitzname „Big Apple“
+HOLLYWOOD|1|Filmviertel von Los Angeles|Großer weißer Schriftzug am Hang
+ELBE|1|Fluss durch Dresden und Hamburg|Mündet in die Nordsee
+OSTSEE|1|Meer vor Rügen und Usedom|Hat kaum Ebbe und Flut
+MITTELMEER|1|Meer zwischen Europa und Afrika|Hier liegen Mallorca und Kreta
+MALLORCA|1|Beliebte Baleareninsel|Hauptstadt Palma
+SIZILIEN|1|Größte Insel im Mittelmeer|Liegt vor der Stiefelspitze Italiens
+ZUGSPITZE|1|Höchster Berg Deutschlands|Liegt im Wettersteingebirge
+OSTERN|1|Fest mit Eiersuche|Erinnert an die Auferstehung Jesu
+SILVESTER|1|Letzter Tag des Jahres|Um Mitternacht knallen Raketen
+KARNEVAL|1|Fastnacht mit Kostümen und Umzügen|Hochburgen liegen am Rhein
+GEBURTSTAG|1|Jährlicher Ehrentag mit Kerzen auf dem Kuchen|Man bekommt Geschenke
+MICKYMAUS|1|Berühmteste Figur von Walt Disney|Seine Freundin heißt Minnie
+PINOCCHIO|1|Holzpuppe, deren Nase beim Lügen wächst|Geschnitzt von Geppetto
+ALADDIN|1|Junge mit der Wunderlampe|Aus „Tausendundeine Nacht“
+SIMPSONS|1|Gelbe Zeichentrickfamilie aus Springfield|Homer, Marge, Bart, Lisa und Maggie
+SUPERMAN|1|Superheld mit rotem Umhang und S auf der Brust|Stammt vom Planeten Krypton
+BATMAN|1|Superheld aus Gotham City|Heißt eigentlich Bruce Wayne
+SPIDERMAN|1|Superheld, der Netze schießt|Heißt eigentlich Peter Parker
+SHREK|1|Grüner Oger aus dem Animationsfilm|Sein Freund ist ein Esel
+NEMO|1|Clownfisch, den man finden muss|Pixar-Film von 2003
+TARZAN|1|Im Dschungel aufgewachsener Held|Schwingt sich an Lianen
+GEIGE|1|Streichinstrument, das man unters Kinn klemmt|Auch Violine genannt
+TROMPETE|1|Blechblasinstrument mit drei Ventilen|Louis Armstrong spielte sie
+FLÖTE|1|Blasinstrument aus Mozarts berühmter Oper|Gibt es als Quer- und Blockvariante
+SCHLAGZEUG|1|Instrument aus Trommeln und Becken|Gibt in der Band den Takt vor
+HARFE|1|Großes Zupfinstrument mit vielen Saiten|Wird gern Engeln zugeschrieben
+ORGEL|1|Tasteninstrument mit Pfeifen in der Kirche|„Königin der Instrumente“
+STOCKHOLM|2|Hauptstadt Schwedens|Hier werden die meisten Nobelpreise verliehen
+KOPENHAGEN|2|Hauptstadt Dänemarks|Hier sitzt die Kleine Meerjungfrau
+HELSINKI|2|Hauptstadt Finnlands|Liegt am Finnischen Meerbusen
+WARSCHAU|2|Hauptstadt Polens|Liegt an der Weichsel
+PRAG|2|Hauptstadt Tschechiens|Die Karlsbrücke führt über die Moldau
+BUDAPEST|2|Hauptstadt Ungarns|Die Donau trennt Buda und Pest
+BRÜSSEL|2|Hauptstadt Belgiens und Sitz der EU-Kommission|Bekannt für das Manneken Pis
+AMSTERDAM|2|Hauptstadt der Niederlande|Stadt der Grachten
+DUBLIN|2|Hauptstadt Irlands|Liegt am Fluss Liffey
+EDINBURGH|2|Hauptstadt Schottlands|Die Burg thront auf einem Vulkanfelsen
+BERN|2|Bundesstadt der Schweiz|Wappentier ist der Bär
+ANKARA|2|Hauptstadt der Türkei|Nicht Istanbul, wie viele denken
+TEHERAN|2|Hauptstadt Irans|Liegt am Fuß des Elburs-Gebirges
+BANGKOK|2|Hauptstadt Thailands|Berühmt für Tempel und Tuk-Tuks
+SEOUL|2|Hauptstadt Südkoreas|Austragungsort der Sommerspiele 1988
+HANOI|2|Hauptstadt Vietnams|Liegt am Roten Fluss
+NAIROBI|2|Hauptstadt Kenias|Ausgangspunkt für Safaris
+CANBERRA|2|Hauptstadt Australiens|Nicht Sydney!
+OTTAWA|2|Hauptstadt Kanadas|Liegt in der Provinz Ontario
+LIMA|2|Hauptstadt Perus|Liegt an der Pazifikküste
+SANTIAGO|2|Hauptstadt Chiles|Liegt vor der Kulisse der Anden
+BRASILIA|2|Hauptstadt Brasiliens|Am Reißbrett geplant, Bauten von Oscar Niemeyer
+WASHINGTON|2|Hauptstadt der USA|Sitz des Weißen Hauses
+KORSIKA|2|Französische Mittelmeerinsel|Geburtsinsel Napoleons
+SARDINIEN|2|Italienische Insel südlich von Korsika|Bekannt für die Costa Smeralda
+KRETA|2|Größte Insel Griechenlands|Hier spielt die Sage vom Minotaurus
+MADAGASKAR|2|Große Insel vor Ostafrika|Heimat der Lemuren
+GRÖNLAND|2|Größte Insel der Erde|Gehört zum Königreich Dänemark
+HAWAII|2|US-Inselstaat im Pazifik|Gilt als Wiege des Surfens
+BALI|2|Indonesische „Insel der Götter“|Bekannt für Reisterrassen und Tempel
+SIBIRIEN|2|Riesige Region im asiatischen Teil Russlands|Bekannt für eisige Winter
+PATAGONIEN|2|Südlichster Teil Südamerikas|Teilen sich Argentinien und Chile
+HIMALAYA|2|Gebirge mit dem Mount Everest|Name bedeutet „Wohnstätte des Schnees“
+PYRENÄEN|2|Grenzgebirge zwischen Spanien und Frankreich|Hier liegt Andorra
+KARPATEN|2|Gebirgsbogen in Osteuropa|Transsilvanien liegt in ihrem Bogen
+URAL|2|Gebirge zwischen Europa und Asien|Liegt in Russland
+THEMSE|2|Fluss durch London|Die Tower Bridge überspannt sie
+SEINE|2|Fluss durch Paris|Mündet in den Ärmelkanal
+TIBER|2|Fluss durch Rom|Romulus und Remus wurden der Sage nach darin ausgesetzt
+WOLGA|2|Längster Fluss Europas|Mündet ins Kaspische Meer
+GANGES|2|Heiliger Fluss Indiens|Mündet in den Golf von Bengalen
+JANGTSE|2|Längster Fluss Asiens|Am Drei-Schluchten-Damm gestaut
+BODENSEE|2|See zwischen Deutschland, Österreich und der Schweiz|Die Blumeninsel Mainau liegt darin
+GARDASEE|2|Größter See Italiens|Beliebt bei Surfern am Nordufer
+NIAGARA|2|Berühmte Wasserfälle an der Grenze USA–Kanada|Zwischen Eriesee und Ontariosee
+SERENGETI|2|Nationalpark in Tansania mit großer Tierwanderung|Gnus und Zebras ziehen hindurch
+KALAHARI|2|Wüste im südlichen Afrika|Lebensraum der Erdmännchen
+VATIKAN|2|Kleinster Staat der Erde|Sitz des Papstes
+ANDORRA|2|Kleinstaat in den Pyrenäen|Beliebt zum zollfreien Einkaufen
+LUXEMBURG|2|Großherzogtum zwischen Belgien, Frankreich und Deutschland|Sitz des Europäischen Gerichtshofs
+SCHOTTLAND|2|Land der Kilts und Dudelsäcke|Hauptstadt Edinburgh
+NORWEGEN|2|Land der Fjorde|Hauptstadt Oslo
+SCHWEDEN|2|Heimat von IKEA und ABBA|Hauptstadt Stockholm
+FINNLAND|2|Land der tausend Seen|Heimat der Sauna
+PORTUGAL|2|Westlichstes Land des europäischen Festlands|Hauptstadt Lissabon
+KROATIEN|2|Land an der Adria mit Dubrovnik|Hauptstadt Zagreb
+PERU|2|Land mit Machu Picchu|Hauptstadt Lima
+KUBA|2|Karibikinsel der Zigarren|Hauptstadt Havanna
+JAMAIKA|2|Karibikinsel des Reggae|Heimat von Usain Bolt
+MAROKKO|2|Königreich mit Marrakesch|Liegt in Nordwestafrika am Atlantik
+KENIA|2|Ostafrikanisches Land mit Safari-Parks|Hauptstadt Nairobi
+VIETNAM|2|Südostasiatisches Land in S-Form|Hauptstadt Hanoi
+MONGOLEI|2|Land der Jurten und Steppen|Dschingis Khan stammt von hier
+TIBET|2|Hochland, genannt „Dach der Welt“|Heimat des Dalai Lama
+RÖMER|2|Volk der Antike mit Kolosseum und Legionen|Ihr Reich hatte Rom als Zentrum
+KELTEN|2|Antikes Volk, zu dem die Gallier gehörten|Druiden waren ihre Priester
+GERMANEN|2|Stämme, die im Teutoburger Wald siegten|Arminius führte sie an
+SAMURAI|2|Japanischer Kriegeradel|Folgte dem Ehrenkodex Bushido
+PHARAO|2|Herrscher im alten Ägypten|Tutanchamun war einer
+MUMIE|2|Einbalsamierter Leichnam|Im alten Ägypten in Binden gewickelt
+KREUZZUG|2|Mittelalterlicher Kriegszug ins Heilige Land|Der erste begann 1096
+BURG|2|Befestigter Wohnsitz im Mittelalter|Hat oft Graben und Zugbrücke
+MAUERFALL|2|Ereignis am 9. November 1989|Öffnete die Grenze in Berlin
+GLADIATOR|2|Kämpfer in der römischen Arena|Kämpfte oft auf Leben und Tod
+SPARTACUS|2|Anführer eines Sklavenaufstands gegen Rom|Thrakischer Gladiator
+HANNIBAL|2|Feldherr, der mit Elefanten die Alpen überquerte|Stammte aus Karthago
+KARTHAGO|2|Antike Stadt im heutigen Tunesien|Roms großer Rivale
+BISMARCK|2|„Eiserner Kanzler“|Erster Reichskanzler des Kaiserreichs
+ADENAUER|2|Erster Bundeskanzler der Bundesrepublik|Regierte von 1949 bis 1963
+LINCOLN|2|US-Präsident, der die Sklaverei abschaffte|Wurde 1865 im Theater erschossen
+GANDHI|2|Indiens Anführer des gewaltlosen Widerstands|„Mahatma“ ist ein Ehrentitel
+MANDELA|2|Südafrikas erster schwarzer Präsident|Saß 27 Jahre in Haft
+CHURCHILL|2|Britischer Premier im Zweiten Weltkrieg|Bekannt für Zigarre und V-Zeichen
+MAGELLAN|2|Leiter der ersten Weltumseglung|Starb unterwegs auf den Philippinen
+COOK|2|Britischer Kapitän, der den Pazifik erkundete|Vorname James
+ARMSTRONG|2|Erster Mensch auf dem Mond|Vorname Neil
+GAGARIN|2|Erster Mensch im Weltall|Flog 1961 mit Wostok 1
+SPUTNIK|2|Erster künstlicher Satellit|Startete 1957
+APOLLO|2|Mondprogramm der NASA|Auch griechischer Gott des Lichts
+NOFRETETE|2|Ägyptische Königin, deren Büste in Berlin steht|Gattin des Pharaos Echnaton
+REVOLUTION|2|Umsturz, z. B. 1789 in Frankreich|Begann mit dem Sturm auf die Bastille
+BASTILLE|2|Pariser Festung, gestürmt 1789|Am 14. Juli ist Nationalfeiertag
+KAISER|2|Höchster Herrschertitel, abgeleitet von Caesar|Karl der Große trug ihn
+HABSBURGER|2|Herrscherhaus Österreichs|Sisi heiratete in die Familie ein
+SISI|2|Spitzname der Kaiserin Elisabeth|Romy Schneider spielte sie
+SAUERSTOFF|2|Gas, das wir zum Atmen brauchen|Chemisches Zeichen O
+STICKSTOFF|2|Häufigstes Gas der Luft|Chemisches Zeichen N
+EISEN|2|Metall mit dem Symbol Fe|Rostet an feuchter Luft
+SILBER|2|Edelmetall mit dem Symbol Ag|Gibt es für Platz zwei bei Olympia
+URAN|2|Radioaktives Element für Kernkraftwerke|Benannt nach einem Planeten
+MAGNET|2|Zieht Eisen an|Hat Nord- und Südpol
+ELEKTRON|2|Negativ geladenes Teilchen der Atomhülle|Entdeckt von J. J. Thomson
+PROTON|2|Positiv geladener Kernbaustein|Seine Anzahl bestimmt das Element
+MOLEKÜL|2|Verbund aus mehreren Atomen|H₂O ist eins
+VIRUS|2|Krankheitserreger, der Wirtszellen braucht|Grippe wird so verursacht
+BAKTERIE|2|Einzelliger Mikroorganismus|Antibiotika wirken gegen sie
+PENICILLIN|2|Erstes Antibiotikum|Alexander Fleming entdeckte es 1928
+IMPFUNG|2|Schutz vor Krankheiten durch Immunisierung|Edward Jenner machte sie gegen Pocken bekannt
+CHROMOSOM|2|Träger der Erbinformation im Zellkern|Der Mensch hat 46
+HORMON|2|Botenstoff des Körpers, z. B. Insulin|Wird von Drüsen ausgeschüttet
+ADRENALIN|2|Stresshormon für den Kick|Wird in der Nebenniere gebildet
+VITAMIN|2|Lebenswichtiger Nährstoff, z. B. C oder D|Fehlt C, droht Skorbut
+PROTEIN|2|Fachwort für Eiweiß|Besteht aus Aminosäuren
+VAKUUM|2|Luftleerer Raum|Im Weltall herrscht fast eines
+LASER|2|Gebündelter Lichtstrahl|Abkürzung aus dem Englischen
+RADAR|2|Ortung per Funkwellen|Ein Palindrom
+SATELLIT|2|Umkreist die Erde, z. B. für GPS|Der erste hieß Sputnik
+TELESKOP|2|Fernrohr für Sterne|Hubble ist eines im All
+MIKROSKOP|2|Macht Winziges sichtbar|Antoni van Leeuwenhoek war ein Pionier
+BAROMETER|2|Misst den Luftdruck|Fallender Wert kündigt schlechtes Wetter an
+KOMPASS|2|Zeigt nach Norden|Arbeitet mit einer Magnetnadel
+DYNAMIT|2|Sprengstoff von Alfred Nobel|Basiert auf Nitroglycerin
+GLÜHBIRNE|2|Lichtquelle mit Glühfaden|Edison machte sie alltagstauglich
+INTERNET|2|Weltweites Computernetz|Das World Wide Web läuft darüber
+COMPUTER|2|Rechner, der Daten verarbeitet|Konrad Zuse baute mit der Z3 einen frühen
+SMARTPHONE|2|Handy mit Touchscreen und Apps|Das erste iPhone kam 2007
+PIXEL|2|Kleinster Bildpunkt eines Bildschirms|Viele davon ergeben ein Foto
+EMOJI|2|Kleines Bildsymbol in Chats|Stammt aus Japan
+WIKIPEDIA|2|Freie Online-Enzyklopädie|Startete 2001
+GOOGLE|2|Größte Suchmaschine der Welt|Gegründet von Larry Page und Sergey Brin
+APPLE|2|Konzern mit dem angebissenen Apfel im Logo|Gegründet von Steve Jobs und Steve Wozniak
+ZEPPELIN|2|Starres Luftschiff|Benannt nach einem Grafen
+PRISMA|2|Glaskörper, der Licht in Farben zerlegt|Zeigt das Farbspektrum
+FOSSIL|2|Versteinerter Überrest aus der Urzeit|Ammoniten sind bekannte Beispiele
+MAMMUT|2|Eiszeitlicher Elefant mit dichtem Fell|Starb vor etwa 4000 Jahren aus
+URKNALL|2|Theorie vom Anfang des Universums|Vor etwa 13,8 Milliarden Jahren
+GALAXIE|2|Riesige Ansammlung von Sternen|Die Milchstraße ist eine
+SUPERNOVA|2|Explosion eines sterbenden Sterns|Kann eine ganze Galaxie überstrahlen
+ASTEROID|2|Kleiner Gesteinskörper im All|Ein solcher löschte wohl die Dinosaurier aus
+METEORIT|2|Gestein aus dem All, das auf die Erde fiel|Vorher leuchtet er als Sternschnuppe
+URANUS|2|Planet, der auf der Seite rollt|Siebter Planet von der Sonne
+EVOLUTION|2|Entwicklung der Arten über Generationen|Darwin begründete die Theorie
+DÜRER|2|Nürnberger Maler des „Feldhasen“|Bekannt für Selbstbildnisse und Holzschnitte
+DAVINCI|2|Maler der „Mona Lisa“|Vorname Leonardo
+RAFFAEL|2|Renaissance-Maler der „Schule von Athen“|Bekannt für seine Madonnen
+VANGOGH|2|Maler der „Sternennacht“|Schnitt sich einen Teil des Ohrs ab
+WARHOL|2|Pop-Art-Künstler der Suppendosen|Vorname Andy
+KLIMT|2|Maler des goldenen „Kusses“|Wiener Jugendstil
+MUNCH|2|Maler von „Der Schrei“|Norweger
+BANKSY|2|Anonymer Streetart-Künstler|Ein Bild zerschredderte sich bei einer Auktion
+MONALISA|2|Berühmtestes Gemälde im Louvre|Lächelt geheimnisvoll
+BACH|2|Komponist der Brandenburgischen Konzerte|Thomaskantor in Leipzig
+HÄNDEL|2|Komponist des „Messias“|Lebte lange in London
+VIVALDI|2|Komponist der „Vier Jahreszeiten“|Venezianer
+WAGNER|2|Komponist des „Rings des Nibelungen“|Gründete die Bayreuther Festspiele
+CHOPIN|2|Polnischer „Poet des Klaviers“|Lebte in Paris
+SCHUBERT|2|Komponist der „Unvollendeten“|Schrieb über 600 Lieder
+STRAUSS|2|Komponist des Walzers „An der schönen blauen Donau“|Genannt „Walzerkönig“
+QUEEN|2|Band von Freddie Mercury|„Bohemian Rhapsody“
+NIRVANA|2|Grunge-Band von Kurt Cobain|„Smells Like Teen Spirit“
+MADONNA|2|„Queen of Pop“|„Like a Virgin“
+EMINEM|2|US-Rapper, alias Slim Shady|Film „8 Mile“
+RAMMSTEIN|2|Deutsche Band mit Feuershows|Sänger Till Lindemann
+KRAFTWERK|2|Düsseldorfer Elektronik-Pioniere|„Autobahn“ und „Das Model“
+NENA|2|Sängerin von „99 Luftballons“|Neue Deutsche Welle
+JAZZ|2|Musikstil aus New Orleans|Improvisation ist sein Herz
+REGGAE|2|Musikstil aus Jamaika|Bob Marley machte ihn weltberühmt
+TECHNO|2|Elektronische Musik, z. B. auf der Love Parade|Berlin ist eine Hochburg
+MUSICAL|2|Bühnenstück mit Gesang und Tanz|„Cats“ und „König der Löwen“
+SINFONIE|2|Großes Orchesterwerk in mehreren Sätzen|Beethoven schrieb neun
+DIRIGENT|2|Leitet das Orchester mit Taktstock|Steht vorne auf dem Podium
+NOTE|2|Zeichen für einen Ton|Steht auf fünf Linien
+DANTE|2|Dichter der „Göttlichen Komödie“|Führt durch Hölle, Fegefeuer und Paradies
+HOMER|2|Dichter von Ilias und Odyssee|Auch der Vater der Simpsons heißt so
+TOLKIEN|2|Autor von „Der Herr der Ringe“|Erfand die Hobbits
+ROWLING|2|Autorin von „Harry Potter“|Vorname Joanne
+GRASS|2|Autor der „Blechtrommel“|Nobelpreis 1999
+BRECHT|2|Dramatiker der „Dreigroschenoper“|Begründer des epischen Theaters
+HEINE|2|Dichter des „Loreley“-Gedichts|Vorname Heinrich
+LESSING|2|Autor von „Nathan der Weise“|Dichter der Aufklärung
+FONTANE|2|Autor von „Effi Briest“|Wanderte durch die Mark Brandenburg
+MANN|2|Autor der „Buddenbrooks“|Vorname Thomas
+HESSE|2|Autor von „Siddhartha“ und „Steppenwolf“|Vorname Hermann
+DRACULA|2|Vampirroman von Bram Stoker|Der Graf stammt aus Transsilvanien
+ROBINSON|2|Gestrandeter in Defoes Roman|Sein Gefährte heißt Freitag
+SHERLOCK|2|Meisterdetektiv aus der Baker Street|Sein Freund ist Dr. Watson
+GULLIVER|2|Reisender ins Land der Liliputaner|Von Jonathan Swift
+MOBYDICK|2|Weißer Wal im Roman von Melville|Kapitän Ahab jagt ihn
+NIBELUNGEN|2|Sage um Siegfried und einen Schatz|Der Schatz liegt im Rhein
+SIEGFRIED|2|Drachentöter der Nibelungensage|Badete im Drachenblut
+LORELEY|2|Sagenhafte Nixe auf dem Rheinfelsen|Lockte Schiffer ins Verderben
+MERLIN|2|Zauberer am Hof von König Artus|Berater des Königs
+EXCALIBUR|2|Schwert von König Artus|Nur er konnte es aus dem Stein ziehen
+ROBINHOOD|2|Gesetzloser aus dem Sherwood Forest|Nahm den Reichen, gab den Armen
+HERKULES|2|Held der zwölf Arbeiten|Römischer Name des Herakles
+ACHILLES|2|Held, dessen Ferse verwundbar war|Kämpfte vor Troja
+PROMETHEUS|2|Titan, der den Menschen das Feuer brachte|Zur Strafe fraß ein Adler seine Leber
+APHRODITE|2|Griechische Göttin der Liebe|Römisch: Venus
+POSEIDON|2|Griechischer Meeresgott mit Dreizack|Römisch: Neptun
+HADES|2|Griechischer Gott der Unterwelt|Bruder von Zeus
+HERMES|2|Götterbote mit Flügelschuhen|Römisch: Merkur
+ODIN|2|Nordischer Göttervater mit einem Auge|Hat zwei Raben
+LOKI|2|Nordischer Gott der List|In den Marvel-Filmen Thors Bruder
+WALHALLA|2|Halle der gefallenen Krieger bei Odin|Walküren bringen sie dorthin
+ZYKLOP|2|Einäugiger Riese der Sage|Odysseus blendete einen
+MINOTAURUS|2|Stiermensch im Labyrinth|Theseus besiegte ihn
+LABYRINTH|2|Irrgarten mit verschlungenen Gängen|Ariadne half mit einem Faden hinaus
+EINHORN|2|Fabelwesen mit einem Horn auf der Stirn|Schottlands Wappentier
+PHÖNIX|2|Vogel, der aus der Asche aufersteht|Symbol der Wiedergeburt
+NARZISS|2|Jüngling, der sich in sein Spiegelbild verliebte|Eine gelbe Frühlingsblume trägt seinen Namen
+PANDORA|2|Öffnete die Büchse mit allen Übeln|Am Ende blieb die Hoffnung
+SCHUMACHER|2|Siebenfacher Formel-1-Weltmeister aus Kerpen|Vorname Michael
+BUNDESLIGA|2|Höchste deutsche Fußballliga|Gegründet 1963
+ABSEITS|2|Fußballregel, über die man ewig streitet|Der Assistent hebt die Fahne
+BIATHLON|2|Wintersport aus Langlauf und Schießen|Das Gewehr wird auf dem Rücken getragen
+SURFEN|2|Wellenreiten auf einem Brett|Hawaii gilt als Wiege
+YOGA|2|Indische Lehre mit Körperübungen|Der „Herabschauende Hund“ ist eine Übung
+EISHOCKEY|2|Mannschaftssport mit Puck|Kanada ist eine Hochburg
+CRICKET|2|Schlagballspiel, in England und Indien beliebt|Spiele können Tage dauern
+RUGBY|2|Ballsport mit eiförmigem Ball aus England|Neuseelands Team tanzt den Haka
+DART|2|Pfeilwerfen auf eine Scheibe|Höchste Punktzahl mit drei Pfeilen: 180
+TRIATHLON|2|Schwimmen, Radfahren und Laufen am Stück|Ironman ist die Langdistanz
+BOLT|2|Schnellster Sprinter der Welt|Vorname Usain
+JORDAN|2|Basketballlegende der Chicago Bulls|Trug die Nummer 23
+PELE|2|Brasilianische Fußballlegende|Dreifacher Weltmeister
+MESSI|2|Argentinischer Fußballstar|Weltmeister 2022
+NADAL|2|Spanischer „Sandplatzkönig“|Gewann 14-mal die French Open
+FEDERER|2|Schweizer Tennislegende|Gewann achtmal Wimbledon
+GRAF|2|Deutsche Tennisspielerin mit „Golden Slam“ 1988|Vorname Steffi
+BECKER|2|Jüngster Wimbledonsieger 1985|Vorname Boris
+ALPHABET|2|Gesamtheit der Buchstaben von A bis Z|Hat im Deutschen 26 Grundbuchstaben
+PALINDROM|2|Wort, das rückwärts gleich lautet|„Anna“ und „Rentner“ sind Beispiele
+SYNONYM|2|Wort mit gleicher Bedeutung|„Auto“ und „Wagen“ sind eines
+GRAMMATIK|2|Regelwerk einer Sprache|Lehre von Satzbau und Wortformen
+DIALEKT|2|Regionale Sprachform, z. B. Bairisch|Auch Mundart genannt
+LATEIN|2|Sprache der alten Römer|Gilt heute als „tote“ Sprache
+DUDEN|2|Standardwerk der deutschen Rechtschreibung|Erscheint seit 1880
+METAPHER|2|Sprachbild wie „Löwenmut“|Bildhafter Vergleich ohne „wie“
+GEDICHT|2|Text in Versen und Strophen|Reimt sich oft
+MÄRCHEN|2|Erzählung mit Hexen, Feen und Zauber|Beginnt mit „Es war einmal“
+FABEL|2|Lehrreiche Geschichte mit sprechenden Tieren|Äsop schrieb viele
+ROMAN|2|Lange erzählende Prosa|„Krieg und Frieden“ ist einer
+KRIMI|2|Spannende Geschichte um ein Verbrechen|Am Ende wird der Täter überführt
+TATORT|2|Sonntagskrimi im Ersten|Läuft seit 1970
+OSCAR|2|Goldene Filmtrophäe aus Hollywood|Wird jährlich in Los Angeles verliehen
+BERLINALE|2|Internationales Filmfestival der Hauptstadt|Hauptpreis ist der Goldene Bär
+CANNES|2|Filmfestival an der Côte d’Azur|Hauptpreis: Goldene Palme
+AVATAR|2|Film mit blauen Wesen auf Pandora|Regie: James Cameron
+STARWARS|2|Saga mit Jedi und Lichtschwertern|„Möge die Macht mit dir sein“
+MATRIX|2|Film mit roter und blauer Pille|Neo ist der Auserwählte
+ROCKY|2|Boxerfilm mit Sylvester Stallone|Berühmter Treppenlauf in Philadelphia
+GODZILLA|2|Japanisches Riesenmonster|Erstmals 1954 im Kino
+JAMESBOND|2|Geheimagent 007|„Geschüttelt, nicht gerührt“
+MINIONS|2|Gelbe Helferlein mit Latzhose|Aus „Ich – Einfach unverbesserlich“
+POKEMON|2|Taschenmonster, die man fängt|Pikachu ist das bekannteste
+MARIO|2|Klempner von Nintendo|Rettet Prinzessin Peach
+MINECRAFT|2|Videospiel aus Blöcken|Bestverkauftes Videospiel aller Zeiten
+LEGO|2|Klemmbausteine aus Dänemark|Name aus „leg godt“ – spiel gut
+BARBIE|2|Berühmte Puppe von Mattel|Ihr Freund heißt Ken
+TEDDY|2|Plüschbär, benannt nach einem US-Präsidenten|Theodore Roosevelt
+SCRABBLE|2|Brettspiel, bei dem man Wörter legt|Buchstaben haben Punktwerte
+EURO|2|Gemeinsame Währung vieler EU-Staaten|Als Bargeld seit 2002
+DOLLAR|2|Währung der USA|Zeichen $
+BUNDESTAG|2|Deutsches Parlament|Tagt im Reichstagsgebäude
+REICHSTAG|2|Gebäude mit Glaskuppel in Berlin|Sitz des Bundestags
+KANZLER|2|Chef der deutschen Bundesregierung|Wird vom Bundestag gewählt
+DEMOKRATIE|2|Herrschaft des Volkes|Begriff aus dem Griechischen
+MONARCHIE|2|Staatsform mit König oder Königin an der Spitze|Großbritannien ist eine
+INFLATION|2|Allgemeiner Preisanstieg|Das Geld verliert an Wert
+AKTIE|2|Anteil an einem Unternehmen|Wird an der Börse gehandelt
+BÖRSE|2|Marktplatz für Wertpapiere|Frankfurt ist der wichtigste Standort Deutschlands
+STEUER|2|Abgabe an den Staat|Auch das Lenkrad heißt so
+ULANBATOR|3|Hauptstadt der Mongolei|Gilt als kälteste Hauptstadt der Welt
+TIFLIS|3|Hauptstadt Georgiens|Liegt am Südrand des Kaukasus
+ERIWAN|3|Hauptstadt Armeniens|Mit Blick auf den Ararat
+BAKU|3|Hauptstadt Aserbaidschans|Liegt am Kaspischen Meer
+ASTANA|3|Hauptstadt Kasachstans|Seit 1997 Regierungssitz
+KABUL|3|Hauptstadt Afghanistans|Liegt am Hindukusch
+KATHMANDU|3|Hauptstadt Nepals|Ausgangspunkt für Himalaya-Expeditionen
+THIMPHU|3|Hauptstadt Bhutans|Kommt ohne eine einzige Ampel aus
+ADDISABEBA|3|Hauptstadt Äthiopiens|Sitz der Afrikanischen Union
+DAKAR|3|Hauptstadt Senegals|Einst Ziel einer berühmten Rallye
+ACCRA|3|Hauptstadt Ghanas|Liegt am Golf von Guinea
+LUANDA|3|Hauptstadt Angolas|Hier spricht man Portugiesisch
+MAPUTO|3|Hauptstadt Mosambiks|Liegt am Indischen Ozean
+WINDHUK|3|Hauptstadt Namibias|Ehemals Zentrum einer deutschen Kolonie
+QUITO|3|Hauptstadt Ecuadors|Liegt fast direkt am Äquator
+BOGOTA|3|Hauptstadt Kolumbiens|Liegt auf über 2600 Metern Höhe
+CARACAS|3|Hauptstadt Venezuelas|Geburtsort Simón Bolívars
+MONTEVIDEO|3|Hauptstadt Uruguays|Liegt am Río de la Plata
+ASUNCION|3|Hauptstadt Paraguays|Liegt am Río Paraguay
+VADUZ|3|Hauptstadt Liechtensteins|Über der Stadt thront das Fürstenschloss
+VALLETTA|3|Hauptstadt Maltas|Kleinste Hauptstadt der EU
+TALLINN|3|Hauptstadt Estlands|Bekannt für ihre mittelalterliche Altstadt
+RIGA|3|Hauptstadt Lettlands|Größte Stadt des Baltikums
+VILNIUS|3|Hauptstadt Litauens|Auf Deutsch auch Wilna
+LJUBLJANA|3|Hauptstadt Sloweniens|Ein Drache ist ihr Stadtsymbol
+SKOPJE|3|Hauptstadt Nordmazedoniens|Geburtsort von Mutter Teresa
+TIRANA|3|Hauptstadt Albaniens|Bekannt für bunte Hausfassaden
+SOFIA|3|Hauptstadt Bulgariens|Mit der Alexander-Newski-Kathedrale
+BUKAREST|3|Hauptstadt Rumäniens|Hat einen riesigen Parlamentspalast
+MINSK|3|Hauptstadt von Belarus|Liegt am Fluss Swislatsch
+ATOLL|3|Ringförmiges Korallenriff mit Lagune|Die Malediven bestehen daraus
+FJORD|3|Vom Gletscher geformte Meeresbucht|Typisch für Norwegens Küste
+DELTA|3|Mündungsgebiet, das sich verzweigt|Das des Nils ist berühmt
+TUNDRA|3|Baumlose Kältesteppe im hohen Norden|Hier leben Rentiere
+TAIGA|3|Borealer Nadelwald|Größtes Waldgebiet der Erde
+SAVANNE|3|Grasland mit vereinzelten Bäumen|Heimat von Löwen und Giraffen
+PAMPA|3|Grassteppe in Argentinien|Heimat der Gauchos
+LAGUNE|3|Vom Meer abgetrenntes Flachgewässer|Venedig liegt in einer
+GEYSIR|3|Heiße Quelle, die Wasser in die Höhe schießt|Island hat viele
+MAGMA|3|Glutflüssiges Gestein im Erdinneren|An der Oberfläche heißt es Lava
+TEKTONIK|3|Lehre von der Bewegung der Erdplatten|Erklärt Erdbeben und Gebirge
+ARARAT|3|Berg, auf dem die Arche Noah gelandet sein soll|Liegt in der Osttürkei
+ACONCAGUA|3|Höchster Berg Amerikas|Liegt in Argentinien
+ELBRUS|3|Höchster Berg des Kaukasus|Wird oft als höchster Berg Europas gezählt
+TITICACA|3|Höchstgelegener schiffbarer See der Erde|Liegt zwischen Peru und Bolivien
+TANGANJIKA|3|Zweittiefster See der Erde|Liegt in Ostafrika
+MEKONG|3|Fluss durch Laos, Kambodscha und Vietnam|Endet in einem großen Delta
+ORINOKO|3|Großer Fluss Venezuelas|Mündet in den Atlantik
+KONGO|3|Tiefster Fluss der Erde|Fließt durch den zweitgrößten Regenwald
+ENZYM|3|Biokatalysator im Körper|Pepsin im Magen ist eines
+RIBOSOM|3|Eiweißfabrik der Zelle|Liest die mRNA ab
+MEIOSE|3|Zellteilung zur Bildung von Keimzellen|Halbiert den Chromosomensatz
+OSMOSE|3|Wanderung von Wasser durch eine Membran|Lässt Kirschen im Regen platzen
+KATALYSE|3|Beschleunigung einer Reaktion durch einen Hilfsstoff|Der Kat im Auto nutzt sie
+ISOTOP|3|Atomsorte mit anderer Neutronenzahl|C-14 dient der Altersbestimmung
+ENTROPIE|3|Maß für Unordnung in der Thermodynamik|Nimmt in geschlossenen Systemen zu
+QUARK|3|Elementarteilchen in Protonen und Neutronen|Auch ein Milchprodukt heißt so
+NEUTRINO|3|Fast masseloses „Geisterteilchen“|Durchdringt die Erde nahezu ungehindert
+HIGGS|3|Namensgeber des „Gottesteilchens“|Nachweis 2012 am CERN
+PULSAR|3|Rotierender Neutronenstern mit Strahlpulsen|Blinkt wie ein kosmischer Leuchtturm
+QUASAR|3|Extrem leuchtender Galaxienkern|Gehört zu den hellsten Objekten des Alls
+EKLIPTIK|3|Scheinbare Jahresbahn der Sonne am Himmel|Hier liegen die Tierkreiszeichen
+ZENIT|3|Punkt senkrecht über dem Beobachter|Gegenteil: Nadir
+SOLSTITIUM|3|Fachwort für Sonnenwende|Im Sommer bringt es den längsten Tag
+PLANKTON|3|Im Wasser treibende Kleinstlebewesen|Nahrung vieler Wale
+SYMBIOSE|3|Zusammenleben zum gegenseitigen Nutzen|Clownfisch und Seeanemone sind ein Beispiel
+PARASIT|3|Lebewesen, das auf Kosten eines Wirts lebt|Zecken sind Beispiele
+NEURON|3|Nervenzelle|Leitet elektrische Signale
+SYNAPSE|3|Kontaktstelle zwischen Nervenzellen|Hier wirken Neurotransmitter
+DOPAMIN|3|Botenstoff des Belohnungssystems|Wird oft „Glückshormon“ genannt
+KERATIN|3|Faserprotein in Haaren und Nägeln|Auch Hörner bestehen daraus
+LEUKOZYT|3|Weißes Blutkörperchen|Teil der Immunabwehr
+TITAN|3|Leichtes, festes Metall für Implantate|Auch größter Saturnmond
+KOBALT|3|Metall mit dem Symbol Co|Färbt Glas tiefblau
+WOLFRAM|3|Metall mit dem höchsten Schmelzpunkt|Steckte in Glühfäden
+LITHIUM|3|Leichtestes Metall|Steckt in Akkus
+PLATIN|3|Edelmetall mit dem Symbol Pt|Steckt in Schmuck und Katalysatoren
+XENON|3|Edelgas für helle Autoscheinwerfer|Symbol Xe
+NEON|3|Edelgas, das rot leuchtet|Bekannt aus Leuchtreklamen
+PYTHAGORAS|3|Mathematiker des Satzes a² + b² = c²|Griechischer Philosoph aus Samos
+EUKLID|3|„Vater der Geometrie“|Verfasste „Die Elemente“
+GAUß|3|„Fürst der Mathematiker“|Zierte den Zehn-Mark-Schein
+LEIBNIZ|3|Miterfinder der Infinitesimalrechnung|Entwickelte das Binärsystem
+PRIMZAHL|3|Nur durch 1 und sich selbst teilbar|2, 3, 5, 7, 11 …
+FIBONACCI|3|Zahlenfolge 1, 1, 2, 3, 5, 8 …|Benannt nach einem Mathematiker aus Pisa
+HYPOTENUSE|3|Längste Seite im rechtwinkligen Dreieck|Liegt dem rechten Winkel gegenüber
+ALGEBRA|3|Rechnen mit Variablen|Name aus dem Arabischen
+HAMMURABI|3|Babylonischer König mit frühem Gesetzeskodex|„Auge um Auge“
+BABYLON|3|Antike Stadt mit sagenhaftem Turm|Berühmt für ihre Hängenden Gärten
+SUMERER|3|Volk, das die Keilschrift erfand|Lebte in Mesopotamien
+PHÖNIZIER|3|Seefahrervolk, das ein frühes Alphabet schuf|Kam aus dem heutigen Libanon
+ETRUSKER|3|Volk in Italien vor den Römern|Lebte in der heutigen Toskana
+BYZANZ|3|Alter Name von Istanbul|Später hieß die Stadt Konstantinopel
+OSMANEN|3|Herrscher eines Reichs mit Sultan an der Spitze|Eroberten 1453 Konstantinopel
+MEDICI|3|Florentiner Bankiersfamilie der Renaissance|Förderte Michelangelo
+BORGIA|3|Berüchtigte Papstfamilie der Renaissance|Lucrezia war eine Tochter
+CALVIN|3|Reformator in Genf|Lehrte die Prädestination
+HUGENOTTEN|3|Französische Protestanten|Viele flohen nach Preußen
+PREUßEN|3|Königreich mit Hauptstadt Berlin|Friedrich der Große regierte es
+VERSAILLES|3|Prunkschloss Ludwigs XIV.|Hier wurde 1919 ein Friedensvertrag unterzeichnet
+WATERLOO|3|Ort von Napoleons letzter Schlacht|1815 im heutigen Belgien
+TRAFALGAR|3|Seeschlacht von 1805|Admiral Nelson fiel dort
+ELBA|3|Insel von Napoleons erster Verbannung|Liegt vor der Toskana
+STALINGRAD|3|Schlacht an der Wolga 1942/43|Wendepunkt des Zweiten Weltkriegs
+POTSDAM|3|Stadt der Konferenz von 1945|Hier steht Schloss Sanssouci
+SANSSOUCI|3|Schloss Friedrichs des Großen|Bedeutet „ohne Sorge“
+WEIMAR|3|Stadt der Klassik von Goethe und Schiller|Namensgeberin der ersten deutschen Republik
+KUBAKRISE|3|Konflikt um Atomraketen 1962|Die Welt stand am Rand eines Atomkriegs
+WATERGATE|3|Skandal, der Nixon zum Rücktritt zwang|1974
+APARTHEID|3|Rassentrennung in Südafrika|Endete Anfang der 1990er
+PLATON|3|Schüler des Sokrates|Gründete die Akademie in Athen
+SOKRATES|3|„Ich weiß, dass ich nichts weiß“|Musste den Schierlingsbecher trinken
+KANT|3|Philosoph des kategorischen Imperativs|Lebte in Königsberg
+NIETZSCHE|3|„Gott ist tot“|Schrieb „Also sprach Zarathustra“
+HEGEL|3|Philosoph der Dialektik|Stuttgarter, lehrte in Berlin
+MARX|3|Autor des „Kapitals“|Geboren in Trier
+DESCARTES|3|„Ich denke, also bin ich“|Französischer Philosoph
+FREUD|3|Begründer der Psychoanalyse|Deutete Träume
+STOIKER|3|Anhänger einer gelassenen antiken Philosophie|Seneca und Mark Aurel gehörten dazu
+UTOPIA|3|Idealstaat im Werk von Thomas Morus|Heute ein Wort für Wunschbild
+ILIAS|3|Homers Epos über den Trojanischen Krieg|Beginnt mit dem Zorn des Achilles
+DONQUIJOTE|3|Ritter, der gegen Windmühlen kämpft|Roman von Cervantes
+WERTHER|3|Goethes leidender junger Held|Briefroman von 1774
+WOYZECK|3|Dramenfragment von Georg Büchner|Ein Soldat tötet seine Geliebte
+MEPHISTO|3|Teufel in Goethes Tragödie|„Ein Teil von jener Kraft …“
+GRETCHEN|3|Fausts Geliebte|„Nun sag, wie hast du’s mit der Religion?“
+DORIANGRAY|3|Held, dessen Bildnis statt ihm altert|Roman von Oscar Wilde
+ULYSSES|3|Roman von James Joyce|Spielt an einem einzigen Tag in Dublin
+LOLITA|3|Skandalroman von Nabokov|Erschien 1955
+KANDINSKY|3|Pionier der abstrakten Malerei|Mitbegründer des „Blauen Reiters“
+MAGRITTE|3|Maler von „Das ist keine Pfeife“|Belgischer Surrealist
+VERMEER|3|Maler des „Mädchens mit dem Perlenohrring“|Stammte aus Delft
+CARAVAGGIO|3|Barockmaler des Hell-Dunkel|Führte ein wildes Leben in Rom
+BOTTICELLI|3|Maler der „Geburt der Venus“|Florentiner Renaissance
+HOKUSAI|3|Schöpfer der „Großen Welle vor Kanagawa“|Japanischer Holzschnittkünstler
+KAHLO|3|Mexikanische Malerin der Selbstbildnisse|Vorname Frida
+BAUHAUS|3|Kunstschule von Walter Gropius|Gegründet 1919 in Weimar
+JUGENDSTIL|3|Kunststil um 1900 mit floralen Formen|Französisch: Art nouveau
+DADAISMUS|3|Antikunstbewegung aus Zürich 1916|Entstand im Cabaret Voltaire
+FRESKO|3|Wandmalerei auf feuchtem Putz|Die Sixtinische Kapelle ist berühmt dafür
+MOSAIK|3|Bild aus vielen kleinen Steinchen|Ravenna ist berühmt dafür
+GOTIK|3|Baustil mit Spitzbögen|Der Kölner Dom ist ein Beispiel
+ROKOKO|3|Verspielter Stil nach dem Barock|Typisch sind Muschelornamente
+LIBRETTO|3|Text einer Oper|Italienisch für „Büchlein“
+ARIE|3|Sologesang in der Oper|„Nessun dorma“ ist eine
+FUGE|3|Kunstvolle mehrstimmige Komposition|Bach war ihr Meister
+OKTAVE|3|Intervall über acht Tonstufen|Entspricht der doppelten Frequenz
+STRADIVARI|3|Berühmter Geigenbauer aus Cremona|Seine Instrumente sind Millionen wert
+PUCCINI|3|Komponist von „La Bohème“ und „Tosca“|Schrieb auch „Turandot“
+ROSSINI|3|Komponist des „Barbiers von Sevilla“|Liebte gutes Essen
+BRAHMS|3|Komponist des berühmten „Wiegenlieds“|Hamburger Romantiker
+MAHLER|3|Komponist der „Auferstehungssinfonie“|Leitete die Wiener Hofoper
+STRAWINSKY|3|Komponist von „Le Sacre du printemps“|Die Uraufführung 1913 endete im Skandal
+SMETANA|3|Komponist der „Moldau“|Tschechischer Romantiker
+DVORAK|3|Komponist der Sinfonie „Aus der Neuen Welt“|Tschechischer Romantiker
+OXYMORON|3|Widerspruch in sich, z. B. „bittersüß“|Eine Stilfigur
+ANAGRAMM|3|Wort aus umgestellten Buchstaben|„Ampel“ wird zu „Lampe“
+IRONIE|3|Sagen, was man nicht meint|„Na toll!“ bei strömendem Regen
+LIMERICK|3|Fünfzeiliger Scherzvers|Reimschema aabba
+MANDALA|3|Kreisförmiges Meditationsbild|Aus Buddhismus und Hinduismus
+KARMA|3|Prinzip von Ursache und Wirkung der Taten|Aus Hinduismus und Buddhismus
+SCHOGUN|3|Militärherrscher im alten Japan|Der Kaiser war daneben fast machtlos
+GEISHA|3|Japanische Unterhaltungskünstlerin|Kyoto ist ihre Hochburg
+IKEBANA|3|Japanische Kunst des Blumensteckens|Wörtlich „lebende Blumen“
+BONSAI|3|Miniaturbaum in der Schale|Japanische Gartenkunst
+KIMONO|3|Traditionelles japanisches Gewand|Wird mit einem breiten Gürtel namens Obi getragen
+FLAMENCO|3|Andalusischer Tanz mit Kastagnetten|Begleitet von Gitarre und Klatschen
+SIRTAKI|3|Griechischer Tanz aus „Alexis Sorbas“|Wird immer schneller
+CAPOEIRA|3|Brasilianische Kampfkunst mit Tanz|Begleitet vom Berimbau
+SUMO|3|Japanisches Ringen der Schwergewichte|Die Ringer heißen Rikishi
+FECHTEN|3|Kampfsport mit Florett, Degen oder Säbel|Treffer werden elektrisch gemeldet
+DRESSUR|3|Reitdisziplin mit Lektionen|Piaffe und Passage gehören dazu
+CURLING|3|Wintersport mit Besen und Steinen|Stammt aus Schottland
+ZEHNKAMPF|3|Mehrkampf über zwei Tage in der Leichtathletik|Der Sieger gilt als „König der Athleten“`.trim().split('\n').map(l=>{const[raw,t,clue,tip]=l.split('|');
+  const um=[...new Set(raw.match(/[ÄÖÜß]/g)||[])].map(ch=>`${ch} = ${UML[ch]}`);
+  return{a:raw.replace(/[ÄÖÜß]/g,ch=>UML[ch]),t:+t,clue,tip,um}});
+const SOLWORDS=['SCHLAUBERGER','WELTENBUMMLER','GEISTESBLITZ','STERNSTUNDE','WORTAKROBAT','VOLLTREFFER','GLUECKSPILZ','QUIZMEISTER','DENKSPORT','KNOBELEI','KOPFNUSS','TREFFER','GENIAL','KLASSE','SPITZE','BRAVO','SUPER','BINGO','HURRA','RAETSELPROFI','SCHLAUKOPF','WISSENSDURST','ALLESKOENNER','BESSERWISSER','GEHIRNJOGGING','KOPFZERBRECHEN','MEISTERLEISTUNG','GLANZLEISTUNG','SPITZENKLASSE','ERFOLGSERLEBNIS','HOCHGENUSS','TAUSENDSASSA','NEUNMALKLUG','DENKMASCHINE','WUNDERKIND','MEISTERSTUECK','GLANZSTUECK','PRACHTKERL','FEUERWERK','TOPLEISTUNG','SIEGERTYP','ENTDECKER','ZAUBEREI','GEDANKENBLITZ','SONNENSCHEIN','WELTKLASSE','SPITZENREITER','KNOBELKOENIG','DENKERMUETZE','GROSSARTIG','FANTASTISCH','HERVORRAGEND','UNSCHLAGBAR','AUSGEZEICHNET','WUNDERBAR','PERFEKT','MEISTER','CHAMPION','GEWINNER','JACKPOT','TREFFSICHER','SCHARFSINN','GEISTREICH','ERLEUCHTUNG','DURCHBLICK','KOMBINATION','SPUERNASE','DETEKTIVARBEIT','SCHATZSUCHE','WORTSCHATZ','BUCHSTABENSALAT','LOESUNGSWORT','TRAUMERGEBNIS','HELDENTAT','GLANZLICHT','HIMMELSSTURM','SIEGESZUG','REKORDJAGD','DENKSPIEL','RAETSELSPASS','WISSENSRIESE','ABENTEUER','SCHLAGFERTIG','ALLWISSEND','UNIVERSALGENIE','GEDANKENSPIEL','KNIFFELIG','HELLE','STARK','KLASSIKER','STERNCHEN','BESTLEISTUNG'];
+// Lösungswörter, die nicht zugleich als Antwort im Rätsel vorkommen
+const SOLS=SOLWORDS.filter(w=>!BANK.some(b=>b.a===w));
+const BANKMAP=new Map(BANK.map(b=>[b.a,b]));
+// Fest vorgeplante Level: jedes Wort kommt in allen 50 Leveln nur einmal vor, jedes Level hat ein eigenes Lösungswort
+const PLAN_V=2,PLAN=[{"W":10,"H":11,"w":[["ELFMETER",3,0,"A"],["CURRYWURST",0,7,"D"],["KOKOSNUSS",8,0,"A"],["ASTRONAUT",6,0,"A"],["ANANAS",5,5,"D"],["TOKIO",6,2,"D"],["SOMMER",1,3,"D"],["EICHE",0,5,"A"]],"s":["STERNCHEN",[[1,3],[6,2],[3,0],[3,7],[6,5],[0,7],[0,8],[0,5],[8,5]]]},{"W":11,"H":11,"w":[["STADION",3,0,"A"],["FRANKREICH",0,6,"D"],["PINOCCHIO",2,4,"D"],["MUENCHEN",6,0,"A"],["SCHACH",8,2,"A"],["HARFE",2,2,"D"],["KAFFEE",0,3,"A"],["ASIEN",2,6,"A"]],"s":["KOPFNUSS",[[0,3],[5,4],[2,4],[5,2],[3,6],[6,1],[2,7],[8,2]]]},{"W":10,"H":10,"w":[["FRUEHLING",5,0,"A"],["FLUGZEUG",2,8,"D"],["HANDBALL",3,1,"A"],["SPINNE",0,3,"D"],["GEHIRN",1,1,"D"],["SPIEGEL",0,3,"A"],["VENEDIG",9,2,"A"],["LAMPE",5,5,"D"],["TOMATE",7,3,"A"]],"s":["ZAUBEREI",[[6,8],[7,6],[8,8],[3,5],[9,5],[5,1],[5,3],[0,5]]]},{"W":11,"H":11,"w":[["REGENBOGEN",5,0,"A"],["KAENGURU",3,1,"D"],["BRASILIEN",9,0,"A"],["SPIDERMAN",1,8,"D"],["BRILLE",5,5,"D"],["PYRAMIDE",3,3,"A"],["TREPPE",0,3,"D"],["KATZE",0,1,"A"],["OASE",1,6,"A"]],"s":["KNOBELEI",[[0,1],[6,1],[1,6],[9,0],[0,5],[9,5],[5,3],[3,8]]]},{"W":10,"H":10,"w":[["SPANIEN",7,3,"A"],["KOLUMBUS",0,3,"D"],["SCHOKOLADE",0,5,"D"],["ZIRKUS",0,0,"A"],["PLUTO",3,1,"A"],["ITALIEN",3,7,"D"],["PFEFFER",3,1,"D"],["RIESE",9,1,"A"],["CHINA",4,9,"D"]],"s":["ENTDECKER",[[7,8],[9,7],[3,4],[8,5],[9,5],[4,9],[0,3],[5,1],[9,1]]]},{"W":10,"H":10,"w":[["NEWYORK",9,1,"A"],["AEGYPTEN",2,1,"D"],["GLETSCHER",4,1,"A"],["POLIZEI",6,1,"A"],["RHEIN",3,7,"D"],["EULE",4,3,"D"],["FAHRRAD",2,0,"A"],["ARZT",1,4,"D"],["ASTERIX",0,9,"D"]],"s":["DENKSPORT",[[2,6],[4,3],[7,7],[9,7],[4,5],[6,1],[9,5],[2,4],[2,9]]]},{"W":11,"H":11,"w":[["KROKODIL",10,0,"A"],["SILVESTER",2,1,"D"],["KARNEVAL",3,7,"D"],["HERBST",6,0,"A"],["EVEREST",0,5,"D"],["SONNE",2,1,"A"],["LUNGE",4,1,"A"],["NEBEL",4,3,"D"],["TULPE",8,1,"A"],["RAKETE",3,5,"A"]],"s":["DENKSPIEL",[[10,5],[4,5],[2,3],[3,7],[6,4],[8,4],[3,1],[6,1],[8,3]]]},{"W":11,"H":11,"w":[["NILPFERD",4,1,"A"],["ZUGSPITZE",0,4,"D"],["ZWIEBEL",2,2,"D"],["BUTTER",6,2,"A"],["DETEKTIV",3,6,"D"],["WOLKE",8,0,"A"],["FUSSBALL",1,3,"A"],["KANADA",0,8,"D"],["TANGO",8,6,"A"],["BALLON",4,10,"D"]],"s":["KLASSIKER",[[0,8],[7,10],[8,7],[1,6],[3,4],[4,2],[8,3],[6,6],[4,7]]]},{"W":11,"H":11,"w":[["VOLLEYBALL",4,1,"A"],["SCHLITTEN",1,9,"D"],["KNOBLAUCH",2,2,"D"],["ERDBEERE",1,7,"D"],["WIESE",8,5,"A"],["AMEISE",1,5,"A"],["KAESE",0,5,"D"],["HAGEL",10,2,"A"],["BLITZ",6,1,"A"],["BLUT",8,0,"A"]],"s":["ABENTEUER",[[10,3],[6,1],[1,10],[9,9],[6,4],[8,7],[8,2],[4,5],[2,7]]]},{"W":11,"H":11,"w":[["FEUERWEHR",5,0,"A"],["SEESTERN",3,1,"D"],["EINSTEIN",8,1,"A"],["ELEFANT",3,3,"D"],["SKELETT",3,1,"A"],["GOETHE",0,6,"D"],["WINTER",5,5,"D"],["KARTOFFEL",1,2,"A"],["FLOETE",0,10,"D"],["BREZEL",10,4,"A"],["ENTE",7,8,"D"]],"s":["WELTKLASSE",[[5,5],[5,6],[4,3],[8,5],[1,2],[1,10],[7,3],[6,1],[3,1],[10,8]]]},{"W":12,"H":12,"w":[["PANDORA",5,5,"A"],["SCHLAGZEUG",1,11,"D"],["MONOPOLY",1,5,"D"],["MINIONS",1,5,"A"],["INDIEN",0,7,"D"],["GODZILLA",4,9,"D"],["JAPAN",11,6,"A"],["GALILEI",7,1,"A"],["MICKYMAUS",1,2,"D"],["KUCHEN",3,0,"A"],["WECKER",0,0,"D"]],"s":["WUNDERKIND",[[0,0],[9,11],[11,10],[6,9],[7,6],[5,10],[4,2],[1,6],[3,5],[2,7]]]},{"W":12,"H":12,"w":[["SUPERMAN",0,4,"A"],["PYRENAEEN",0,6,"D"],["ARMSTRONG",0,10,"D"],["KLAVIER",5,4,"A"],["GEDICHT",2,8,"D"],["BIENE",3,4,"A"],["HAND",7,8,"A"],["KAROTTE",5,4,"D"],["POPCORN",8,0,"A"],["SCHNECKE",11,0,"A"],["ATOM",6,1,"D"]],"s":["PRACHTKERL",[[0,6],[7,4],[7,9],[8,3],[11,2],[7,1],[11,6],[3,8],[5,10],[5,5]]]},{"W":12,"H":12,"w":[["FENSTER",9,0,"A"],["MINOTAURUS",0,3,"D"],["MONARCHIE",1,5,"D"],["DOENER",3,2,"A"],["AKROPOLIS",5,3,"A"],["EUROPA",1,7,"D"],["ASTEROID",4,11,"D"],["BAECKER",4,1,"D"],["EISEN",1,7,"A"],["STUHL",1,9,"D"],["ROSE",7,8,"A"]],"s":["SCHARFSINN",[[5,11],[6,5],[4,9],[5,1],[3,7],[9,0],[7,10],[1,3],[1,11],[3,5]]]},{"W":11,"H":12,"w":[["SIZILIEN",9,1,"A"],["SCHLANGE",2,7,"D"],["ATLANTIK",3,2,"D"],["NEPTUN",7,2,"A"],["BIATHLON",4,5,"D"],["ISLAND",5,5,"A"],["INSULIN",11,4,"A"],["DRESDEN",5,10,"D"],["TELESKOP",2,3,"A"],["CHOPIN",0,9,"D"],["FROSCH",0,5,"A"],["BALI",5,0,"A"]],"s":["DURCHBLICK",[[5,10],[7,6],[0,6],[3,7],[8,5],[5,0],[11,8],[9,2],[0,9],[2,8]]]},{"W":11,"H":11,"w":[["PINGUIN",8,3,"A"],["AUSTRALIEN",1,4,"D"],["GROENLAND",1,9,"D"],["TRAUBE",4,4,"A"],["ZEITUNG",0,7,"D"],["GEIGE",1,6,"A"],["GOLF",6,7,"A"],["DONNER",10,2,"A"],["MAMMUT",2,0,"A"],["AMERIKA",1,0,"D"],["KENIA",6,0,"A"],["NEMO",0,2,"D"]],"s":["KOMBINATION",[[6,0],[3,9],[2,2],[4,8],[2,7],[8,9],[1,4],[4,4],[1,8],[6,8],[10,5]]]},{"W":12,"H":12,"w":[["NIBELUNGEN",4,0,"A"],["BUNDESLIGA",2,6,"D"],["MADAGASKAR",7,0,"A"],["NIRVANA",3,1,"D"],["ACHILLES",9,3,"A"],["KARATE",6,3,"D"],["ADLER",7,8,"D"],["ROBBE",2,3,"A"],["KOELN",1,4,"D"],["TIGER",11,0,"A"],["MAGEN",0,9,"D"],["NASE",1,8,"A"]],"s":["SONNENSCHEIN",[[7,6],[2,4],[4,6],[8,1],[10,8],[4,9],[1,10],[9,4],[9,5],[11,3],[4,1],[5,4]]]},{"W":12,"H":12,"w":[["BASKETBALL",4,2,"A"],["WASHINGTON",2,4,"D"],["GUTENBERG",9,2,"A"],["EISENBAHN",1,6,"D"],["SCHWEIZ",2,1,"A"],["NARZISS",11,4,"A"],["GANGES",6,10,"D"],["INSEL",0,11,"D"],["CLOWN",7,0,"A"],["ORGEL",7,2,"D"],["SCHAF",6,0,"D"],["ERDE",6,8,"D"],["HASE",0,1,"D"]],"s":["BESSERWISSER",[[4,2],[1,6],[11,10],[4,4],[4,6],[11,6],[7,3],[0,11],[2,1],[6,0],[9,8],[8,2]]]},{"W":11,"H":12,"w":[["MOZART",10,5,"A"],["LEUCHTTURM",1,5,"D"],["SUPERNOVA",2,8,"D"],["EIDECHSE",2,2,"A"],["PROTEIN",7,2,"A"],["SCHNEE",5,3,"A"],["STRAUSS",5,3,"D"],["STEUER",9,0,"A"],["KAKTUS",4,0,"D"],["PLANET",5,10,"D"],["PFERD",0,2,"D"],["ZEUS",11,0,"A"],["ALPEN",0,0,"A"]],"s":["STERNSTUNDE",[[5,3],[6,5],[0,3],[9,5],[5,6],[9,0],[10,10],[11,2],[7,8],[4,2],[2,2]]]},{"W":12,"H":12,"w":[["SCHWIMMEN",2,1,"A"],["BEETHOVEN",0,8,"D"],["GLUEHBIRNE",8,0,"A"],["METEORIT",2,6,"D"],["GIRAFFE",5,0,"A"],["ZUCKER",0,2,"D"],["ATHEN",5,3,"D"],["WOLF",2,4,"D"],["ZWERG",0,2,"A"],["AUGE",3,0,"D"],["HUND",4,8,"A"],["ALADDIN",1,11,"D"],["GANS",8,0,"D"]],"s":["GLANZSTUECK",[[5,0],[4,4],[3,11],[8,8],[0,2],[11,0],[9,6],[4,9],[8,3],[2,2],[3,2]]]},{"W":12,"H":12,"w":[["SHERLOCK",8,1,"A"],["ADRENALIN",2,5,"D"],["TROMPETE",3,3,"D"],["NUDELN",10,0,"A"],["FRISEUR",5,1,"D"],["OPER",5,3,"A"],["HAVANNA",2,4,"A"],["MALLORCA",1,10,"D"],["GLOCKE",4,8,"D"],["GOLD",4,8,"A"],["BROT",3,0,"A"],["ECHO",0,2,"D"],["ZEPPELIN",0,1,"A"]],"s":["TOPLEISTUNG",[[3,3],[3,2],[7,3],[4,10],[5,5],[0,7],[8,1],[9,3],[10,1],[2,8],[4,8]]]},{"W":12,"H":12,"w":[["FAULTIER",2,1,"A"],["LABYRINTH",2,4,"D"],["MAUERFALL",1,2,"D"],["ATLANTIS",8,0,"A"],["ELBE",4,2,"A"],["NORWEGEN",0,8,"D"],["ROEMER",6,4,"A"],["PEKING",5,6,"D"],["WALHALLA",4,0,"D"],["FONTANE",0,3,"A"],["AFFE",11,0,"A"],["NEPAL",4,7,"A"],["LATEIN",4,11,"D"],["LAMA",1,10,"D"]],"s":["RAETSELPROFI",[[6,4],[4,10],[7,11],[0,6],[8,7],[4,2],[9,0],[5,6],[2,8],[0,4],[11,2],[8,6]]]},{"W":12,"H":12,"w":[["NEUTRINO",11,1,"A"],["SCHUMACHER",2,5,"D"],["SINFONIE",4,2,"D"],["KARTHAGO",4,8,"D"],["KAPSTADT",7,4,"A"],["BAKTERIE",4,11,"D"],["AMSTERDAM",2,3,"A"],["NENA",6,0,"A"],["BODENSEE",2,0,"D"],["ETNA",9,0,"A"],["URAL",0,10,"D"],["MAUS",0,8,"A"],["URAN",0,3,"D"],["HUHN",0,2,"A"]],"s":["ERLEUCHTUNG",[[9,0],[2,8],[3,10],[11,2],[0,10],[3,5],[8,8],[7,11],[0,3],[6,0],[10,8]]]},{"W":12,"H":12,"w":[["EISHOCKEY",9,3,"A"],["CHURCHILL",3,4,"D"],["ELEKTRON",11,3,"A"],["SCHWEIN",5,10,"D"],["TATORT",6,7,"D"],["STORCH",6,6,"A"],["TEHERAN",4,2,"A"],["TEDDY",4,2,"D"],["RADAR",6,0,"A"],["EDINBURGH",0,0,"D"],["DIAMANT",1,0,"A"],["STERN",0,8,"D"],["OSCAR",0,7,"A"],["ROCKY",0,11,"D"]],"s":["MEISTERSTUECK",[[1,3],[9,10],[9,4],[0,8],[6,7],[11,5],[6,0],[5,10],[4,2],[5,4],[0,0],[2,11],[3,11]]]},{"W":13,"H":13,"w":[["SCHUBERT",4,0,"A"],["KRAFTWERK",0,7,"D"],["NOFRETETE",0,5,"D"],["KANDINSKY",0,0,"A"],["JUPITER",7,1,"A"],["FLAMENCO",2,5,"A"],["EVOLUTION",0,12,"D"],["GEPARD",1,9,"D"],["BUCH",2,1,"D"],["WUERFEL",6,2,"D"],["KALENDER",12,0,"A"],["RAFFAEL",10,0,"A"],["KIWI",8,7,"A"],["BIBER",7,10,"D"],["BURG",11,8,"A"]],"s":["TRAUMERGEBNIS",[[7,5],[7,7],[0,1],[11,9],[2,8],[12,6],[10,0],[1,9],[11,2],[2,1],[8,12],[8,10],[4,0]]]},{"W":13,"H":13,"w":[["ESPRESSO",3,3,"A"],["SCHLUESSEL",3,8,"D"],["OXYMORON",3,10,"D"],["EURO",7,7,"A"],["SEOUL",9,8,"A"],["SCHOTTLAND",3,12,"D"],["TRIATHLON",12,2,"A"],["NIAGARA",6,5,"D"],["PARIS",10,4,"A"],["ALPHABET",5,2,"D"],["PHARAO",8,1,"A"],["BOLT",6,0,"A"],["LASER",1,4,"D"],["WOLGA",1,2,"A"],["KAIRO",0,6,"D"]],"s":["GEDANKENSPIEL",[[9,5],[3,7],[12,12],[1,6],[12,10],[0,6],[4,4],[10,10],[9,8],[8,1],[10,7],[7,7],[6,2]]]},{"W":13,"H":13,"w":[["JAMESBOND",7,3,"A"],["SARDINIEN",2,10,"D"],["BUNDESTAG",3,6,"D"],["TANNE",9,6,"A"],["EXCALIBUR",4,4,"D"],["MOLEKUEL",4,1,"A"],["ALGEBRA",10,0,"A"],["MUSICAL",4,1,"D"],["MESSI",2,7,"A"],["PAELLA",0,8,"D"],["SAHARA",12,0,"A"],["IMPFUNG",0,6,"A"],["APFEL",0,3,"D"],["WAFFEL",2,0,"A"],["TEXAS",0,0,"A"]],"s":["SCHLAGFERTIG",[[2,10],[8,1],[12,2],[4,8],[7,4],[0,12],[2,3],[0,1],[4,10],[9,6],[0,6],[10,2]]]},{"W":13,"H":13,"w":[["SOLSTITIUM",2,3,"A"],["SMARTPHONE",1,12,"D"],["WIKINGER",4,5,"A"],["DIRIGENT",1,8,"D"],["LESSING",0,6,"D"],["ZIEGE",1,10,"D"],["SMETANA",2,3,"D"],["PUZZLE",10,7,"A"],["JAMAIKA",8,0,"A"],["CANBERRA",1,1,"D"],["MUESLI",0,2,"A"],["KERZE",7,10,"D"],["KONGO",8,5,"D"],["CHROMOSOM",12,0,"A"],["DELFIN",10,0,"A"]],"s":["WELTENBUMMLER",[[4,5],[5,10],[0,6],[8,8],[11,10],[10,5],[4,1],[10,8],[12,4],[8,2],[2,5],[4,3],[4,12]]]},{"W":13,"H":13,"w":[["TITANIC",7,1,"A"],["PALINDROM",4,2,"D"],["GERMANEN",10,0,"A"],["SCHILLER",4,6,"D"],["STARWARS",5,4,"D"],["MARS",5,1,"A"],["ISTANBUL",4,5,"A"],["NAPOLEON",4,9,"D"],["OLYMP",8,8,"A"],["PAPAGEI",6,12,"D"],["NOTE",11,9,"A"],["VAKUUM",0,11,"D"],["AFRIKA",2,7,"A"],["LOKI",1,5,"D"],["MONACO",2,0,"A"],["KAMEL",0,0,"D"]],"s":["UNIVERSALGENIE",[[4,11],[2,2],[4,5],[0,11],[10,6],[11,4],[5,4],[5,2],[8,9],[10,0],[3,0],[7,5],[2,10],[11,12]]]},{"W":13,"H":13,"w":[["MIKROSKOP",8,1,"A"],["HUGENOTTEN",3,8,"D"],["HABSBURGER",6,0,"A"],["FRESKO",5,6,"D"],["PORTUGAL",10,5,"A"],["MONGOLEI",5,12,"D"],["INTERNET",12,3,"A"],["KRIMI",8,3,"D"],["KALAHARI",3,4,"A"],["MARIO",8,1,"D"],["ZAHN",4,0,"D"],["TETRIS",0,10,"D"],["KOBALT",0,5,"A"],["KAKAO",0,5,"D"],["MEDUSA",1,0,"A"],["HERZ",0,1,"D"]],"s":["SPITZENKLASSE",[[1,4],[8,9],[11,1],[0,10],[4,0],[7,6],[12,8],[8,3],[10,12],[3,5],[6,3],[5,10],[1,1]]]},{"W":13,"H":13,"w":[["APHRODITE",7,4,"A"],["PROMETHEUS",1,6,"D"],["STOCKHOLM",1,8,"D"],["HERKULES",5,5,"A"],["GARDASEE",0,12,"D"],["KOMPASS",1,3,"A"],["TOLKIEN",3,10,"D"],["MOND",9,8,"A"],["KRETA",1,3,"D"],["CANNES",6,4,"D"],["DONAU",9,2,"A"],["GRASS",11,1,"A"],["BOXEN",3,0,"A"],["SYNONYM",0,1,"D"],["ORCA",9,9,"D"],["GAGARIN",12,6,"A"]],"s":["TAUSENDSASSA",[[7,11],[7,4],[9,6],[0,1],[3,3],[9,10],[9,2],[5,12],[12,9],[11,4],[1,8],[1,12]]]},{"W":13,"H":13,"w":[["WATERLOO",5,2,"A"],["PATAGONIEN",0,9,"D"],["WIMBLEDON",0,5,"D"],["BAIKAL",3,5,"A"],["IKEBANA",1,5,"A"],["LISSABON",1,3,"D"],["PHOTON",7,1,"A"],["URKNALL",9,6,"A"],["BLAUWAL",3,12,"D"],["PELE",7,1,"D"],["REGGAE",10,0,"A"],["SISI",2,0,"A"],["ABSEITS",0,0,"D"],["PRAG",8,7,"D"],["GOOGLE",11,7,"A"],["DART",9,4,"D"],["KERATIN",12,0,"A"]],"s":["MEISTERLEISTUNG",[[2,5],[10,1],[1,5],[4,3],[12,4],[5,5],[12,2],[3,10],[11,12],[3,7],[2,0],[7,4],[6,12],[9,9],[11,7]]]},{"W":13,"H":13,"w":[["FIBONACCI",8,2,"A"],["DONQUIJOTE",3,3,"D"],["STRADIVARI",11,2,"A"],["TITICACA",4,9,"D"],["MADONNA",5,5,"D"],["AKTIE",8,7,"D"],["EMINEM",5,0,"A"],["REICHSTAG",4,0,"D"],["SIRTAKI",4,6,"A"],["PRIMZAHL",2,12,"D"],["RIGA",3,7,"D"],["ANDEN",3,1,"A"],["MAYA",1,10,"D"],["HELIUM",1,5,"A"],["ODIN",0,2,"D"],["COOK",0,0,"A"]],"s":["GEDANKENBLITZ",[[5,7],[5,0],[3,3],[4,10],[3,2],[0,3],[1,6],[9,5],[8,4],[9,12],[11,7],[4,9],[6,12]]]},{"W":13,"H":13,"w":[["WARSCHAU",0,2,"A"],["HYPOTENUSE",0,7,"D"],["BRUESSEL",8,2,"A"],["KUBAKRISE",3,3,"D"],["ATHENE",6,3,"A"],["PHOENIX",5,5,"D"],["BONSAI",10,0,"A"],["COMPUTER",2,4,"A"],["PREUSSEN",1,11,"D"],["FABEL",8,0,"D"],["LEGO",8,9,"D"],["PROTON",11,7,"A"],["VENUS",4,0,"A"],["POKEMON",1,1,"D"],["MANN",9,12,"D"],["THOR",2,9,"D"]],"s":["ALLESKOENNER",[[10,4],[8,9],[12,0],[4,1],[0,5],[3,3],[4,9],[11,0],[6,7],[11,12],[8,5],[2,11]]]},{"W":13,"H":13,"w":[["BUKAREST",9,1,"A"],["ULANBATOR",1,5,"D"],["APARTHEID",7,1,"A"],["BANKSY",6,3,"D"],["GEYSIR",6,7,"D"],["KATHMANDU",0,9,"D"],["LOLITA",2,5,"A"],["TALLINN",4,0,"A"],["KARMA",3,1,"D"],["KARPATEN",11,5,"A"],["PENICILLIN",2,12,"D"],["HANOI",5,8,"A"],["KRAKE",0,6,"A"],["KABUL",0,3,"D"],["BERN",9,1,"D"]],"s":["DENKMASCHINE",[[7,9],[10,1],[11,12],[9,3],[6,1],[1,3],[9,7],[6,12],[5,8],[2,8],[4,5],[0,10]]]},{"W":13,"H":13,"w":[["REYKJAVIK",9,2,"A"],["PYTHAGORAS",1,7,"D"],["MATTERHORN",1,2,"D"],["STICKSTOFF",3,1,"A"],["KLEOPATRA",7,4,"A"],["AZTEKEN",5,10,"D"],["ASTANA",5,7,"A"],["MARATHON",4,12,"D"],["BOERSE",5,0,"A"],["BABYLON",5,0,"D"],["KIMONO",1,0,"A"],["KUBA",9,5,"D"],["INFLATION",12,1,"A"],["GRAF",0,10,"D"],["RUGBY",0,8,"A"]],"s":["GLANZLEISTUNG",[[6,7],[7,5],[9,7],[5,11],[6,10],[12,4],[5,2],[1,1],[3,6],[8,12],[10,5],[11,0],[0,10]]]},{"W":13,"H":13,"w":[["REVOLUTION",7,2,"A"],["KOPENHAGEN",3,11,"D"],["BERLINALE",4,6,"D"],["LORELEY",11,6,"A"],["TUNDRA",7,8,"D"],["OSMANEN",9,2,"A"],["ODYSSEUS",2,3,"D"],["SUMERER",5,3,"A"],["SAMURAI",1,9,"D"],["KORSIKA",1,6,"A"],["JORDAN",3,0,"A"],["AURORA",0,1,"D"],["PANAMA",0,0,"A"],["OZON",9,2,"D"],["DANTE",12,0,"A"],["EUKLID",7,0,"D"],["YOGA",0,7,"D"]],"s":["HERVORRAGEND",[[8,11],[12,6],[1,8],[7,4],[9,2],[5,9],[11,8],[0,1],[2,7],[7,3],[3,5],[12,0]]]},{"W":13,"H":13,"w":[["RAMMSTEIN",8,2,"A"],["PHOENIZIER",3,9,"D"],["JUGENDSTIL",1,7,"D"],["SATELLIT",10,3,"A"],["EINHORN",5,5,"A"],["CAESAR",7,3,"D"],["SPUTNIK",1,11,"D"],["SIBIRIEN",12,5,"A"],["LITHIUM",2,2,"A"],["HADES",2,5,"D"],["VILNIUS",0,2,"D"],["VIVALDI",0,0,"A"],["VATIKAN",0,0,"D"],["ABBA",11,0,"A"],["DUDEN",8,12,"D"],["LIMA",8,0,"D"]],"s":["AUSGEZEICHNET",[[11,0],[5,2],[10,3],[3,7],[11,12],[9,9],[12,11],[0,1],[7,3],[2,5],[5,11],[8,8],[2,0]]]},{"W":13,"H":14,"w":[["HELSINKI",9,0,"A"],["GRAMMATIK",2,4,"D"],["SOKRATES",7,0,"A"],["ROSSINI",5,7,"D"],["KOLIBRI",7,2,"D"],["ANAGRAMM",2,1,"A"],["MAROKKO",1,1,"D"],["OTTAWA",4,1,"A"],["LINCOLN",13,1,"A"],["ROMAN",0,8,"D"],["AVATAR",0,3,"A"],["KLIMT",11,5,"A"],["GLADIATOR",5,9,"D"],["SYDNEY",8,7,"A"],["WOYZECK",6,12,"D"],["ARIE",10,9,"A"],["APPLE",3,8,"A"],["MAHLER",0,11,"D"]],"s":["DETEKTIVARBEIT",[[8,9],[7,6],[8,4],[10,12],[5,1],[11,9],[13,2],[0,4],[3,8],[2,5],[11,2],[4,11],[9,7],[4,2]]]},{"W":14,"H":14,"w":[["LUXEMBURG",8,0,"A"],["DORIANGRAY",2,8,"D"],["LJUBLJANA",10,0,"A"],["HIMALAYA",6,4,"D"],["BAUHAUS",6,6,"D"],["TRAFALGAR",4,0,"A"],["SCHWEDEN",2,3,"A"],["ACCRA",0,4,"D"],["FINNLAND",0,10,"D"],["NADAL",7,8,"A"],["PICASSO",0,1,"A"],["EKLIPTIK",5,12,"D"],["ARARAT",13,0,"A"],["JAZZ",3,2,"D"],["KAFKA",12,9,"A"],["INKA",1,10,"A"],["GAUSS",0,13,"D"],["DAKAR",9,10,"D"]],"s":["BUCHSTABENSALAT",[[6,6],[8,6],[2,4],[6,4],[0,6],[13,5],[1,13],[10,3],[5,12],[7,8],[12,6],[4,2],[4,10],[12,10],[10,12]]]},{"W":14,"H":14,"w":[["BISMARCK",3,6,"A"],["CARAVAGGIO",1,11,"D"],["DEMOKRATIE",1,9,"D"],["SPARTA",6,6,"A"],["MEKONG",10,8,"A"],["KREUZZUG",3,13,"D"],["ESPERANTO",5,6,"D"],["ROBINHOOD",13,5,"A"],["FREUD",1,5,"A"],["ODYSSEE",8,1,"A"],["KOLOSSEUM",4,4,"D"],["MANDELA",10,0,"A"],["ISOBARE",6,1,"D"],["GENOM",12,0,"A"],["GOTIK",4,0,"A"],["SONETT",0,2,"D"],["MONET",2,0,"A"],["TESLA",0,0,"A"]],"s":["ERFOLGSERLEBNIS",[[1,7],[4,13],[1,5],[4,1],[0,3],[10,13],[6,6],[10,4],[3,11],[6,4],[12,1],[13,7],[2,2],[9,9],[8,4]]]},{"W":14,"H":14,"w":[["SANTIAGO",5,4,"A"],["BOTTICELLI",3,7,"D"],["HAMMURABI",4,9,"D"],["ALHAMBRA",10,6,"A"],["SIRIUS",12,6,"A"],["SAMBESI",7,11,"D"],["SERENGETI",5,4,"D"],["NAIROBI",7,1,"A"],["ZEHNKAMPF",5,13,"D"],["STRAWINSKY",4,2,"D"],["APOLLO",0,11,"D"],["ORIGAMI",0,7,"A"],["ROKOKO",2,8,"A"],["TROJA",1,5,"D"],["HOMER",2,1,"A"],["SUMO",0,3,"D"],["MINSK",0,0,"A"]],"s":["LOESUNGSWORT",[[10,7],[0,7],[2,4],[12,11],[8,9],[8,13],[5,10],[0,3],[8,2],[2,11],[7,4],[1,5]]]},{"W":14,"H":14,"w":[["REMBRANDT",8,0,"A"],["ROBINSON",1,6,"D"],["GULLIVER",1,0,"D"],["ADENAUER",1,4,"D"],["HANNIBAL",4,2,"A"],["KANZLER",0,9,"D"],["ORINOKO",2,6,"A"],["AXOLOTL",0,12,"D"],["ORWELL",6,8,"A"],["ANKARA",0,7,"A"],["OKTAVE",6,8,"D"],["ENTROPIE",11,1,"A"],["ARGON",8,5,"D"],["GEISHA",0,2,"D"],["VIRUS",10,8,"A"],["ELBRUS",6,11,"D"],["NEON",10,1,"D"],["ENZYM",13,0,"A"]],"s":["KNOBELKOENIG",[[0,9],[13,1],[11,5],[4,7],[7,4],[4,0],[7,8],[2,12],[6,11],[8,6],[10,9],[0,2]]]},{"W":14,"H":14,"w":[["AMAZONAS",3,6,"A"],["ADDISABEBA",3,12,"D"],["SAUERSTOFF",2,6,"D"],["SYMBIOSE",7,6,"A"],["CRICKET",5,10,"D"],["DUERER",10,8,"A"],["MANDALA",7,8,"D"],["SOFIA",11,4,"A"],["SPARTACUS",3,4,"D"],["THIMPHU",4,0,"A"],["STALINGRAD",3,0,"D"],["LEBER",6,0,"A"],["DRACULA",13,2,"A"],["BARBIE",6,2,"D"],["MOSAIK",0,8,"D"],["HERMES",0,5,"A"],["VERDI",0,2,"D"],["QUEEN",1,0,"A"]],"s":["KOPFZERBRECHEN",[[5,8],[7,11],[4,4],[11,6],[3,9],[10,10],[6,4],[9,12],[10,0],[1,2],[13,5],[0,5],[11,2],[9,8]]]},{"W":14,"H":14,"w":[["DESCARTES",6,2,"A"],["MALEDIVEN",5,6,"D"],["MEPHISTO",10,2,"A"],["ISOTOP",5,4,"D"],["KROATIEN",8,0,"A"],["TECHNO",5,9,"D"],["OSMOSE",8,2,"D"],["TEKTONIK",13,1,"A"],["MOBYDICK",1,0,"D"],["MONALISA",1,0,"A"],["BECKER",3,0,"A"],["TAIGA",0,7,"D"],["THEMSE",0,7,"A"],["ELVIS",0,12,"D"],["MUNCH",0,10,"D"],["HESSE",8,9,"A"],["TSUNAMI",7,11,"D"],["POSEIDON",5,13,"D"]],"s":["HIMMELSSTURM",[[8,9],[13,7],[10,2],[0,10],[8,6],[1,12],[7,13],[6,4],[0,7],[9,11],[3,5],[1,0]]]},{"W":14,"H":14,"w":[["DYNAMIT",8,5,"A"],["MINECRAFT",0,11,"D"],["SIEGFRIED",0,5,"D"],["BAROMETER",5,3,"A"],["VIETNAM",2,9,"D"],["SAVANNE",2,7,"A"],["MAGNET",5,7,"D"],["MONTEVIDEO",10,4,"A"],["ILIAS",8,10,"D"],["ETRUSKER",12,6,"A"],["ANDORRA",7,13,"D"],["SILBER",2,3,"D"],["CURIE",7,1,"A"],["NIETZSCHE",1,1,"D"],["DOPAMIN",0,7,"A"],["EMOJI",9,4,"D"],["HEINE",9,0,"A"],["CALVIN",13,0,"A"],["ELBA",2,13,"D"]],"s":["SPITZENREITER",[[12,10],[0,9],[6,5],[10,7],[5,1],[5,8],[9,3],[12,13],[4,9],[13,4],[8,11],[2,13],[7,3]]]},{"W":14,"H":14,"w":[["TANGANJIKA",12,2,"A"],["HEMINGWAY",5,3,"D"],["BRASILIA",6,9,"D"],["MAGELLAN",5,7,"D"],["METAPHER",8,6,"A"],["LEIBNIZ",10,7,"A"],["ZENIT",7,12,"D"],["HIGGS",10,1,"A"],["BRAHMS",5,0,"A"],["WEIMAR",7,0,"A"],["SURFEN",3,1,"D"],["DRESSUR",1,5,"D"],["SEINE",3,1,"A"],["ROWLING",2,5,"A"],["PEGASUS",0,11,"D"],["MONSUN",4,8,"A"],["SKOPJE",0,8,"A"],["FJORD",1,1,"A"],["KANT",2,13,"D"]],"s":["GEHIRNJOGGING",[[7,7],[3,5],[8,11],[10,9],[5,1],[9,12],[1,2],[0,10],[12,5],[10,3],[7,2],[4,13],[2,11]]]},{"W":14,"H":14,"w":[["KATALYSE",1,5,"A"],["SANSSOUCI",1,11,"D"],["ACONCAGUA",7,4,"A"],["ASUNCION",1,6,"D"],["DADAISMUS",4,4,"D"],["TASMANIEN",3,9,"D"],["KAISER",4,8,"A"],["MEIOSE",10,4,"A"],["NOBEL",11,9,"A"],["DOLLAR",8,13,"D"],["FEDERER",13,7,"A"],["QUASAR",12,1,"A"],["SCHOGUN",7,2,"D"],["DELTA",5,0,"A"],["DIALEKT",5,0,"D"],["LAGUNE",0,1,"D"],["BACH",1,0,"A"],["PERU",2,13,"D"],["FUGE",3,0,"A"]],"s":["SCHLAUBERGER",[[12,4],[8,2],[1,3],[8,0],[1,6],[7,11],[11,11],[5,1],[4,13],[3,2],[10,9],[13,13]]]},{"W":14,"H":14,"w":[["WATERGATE",10,5,"A"],["WIKIPEDIA",5,8,"D"],["PLANKTON",13,6,"A"],["PARASIT",7,11,"D"],["ZYKLOP",7,6,"A"],["XENON",9,13,"D"],["WARHOL",5,8,"A"],["KEPLER",2,13,"D"],["SCRABBLE",3,6,"A"],["TIBER",1,10,"D"],["VALLETTA",1,5,"A"],["FAUST",0,6,"D"],["TIBET",4,2,"A"],["WERTHER",1,2,"D"],["BAROCK",4,4,"D"],["QUARK",9,0,"A"],["PULSAR",8,1,"D"],["MATRIX",12,0,"A"]],"s":["WORTAKROBAT",[[5,8],[7,10],[10,9],[4,2],[1,6],[9,4],[7,13],[12,13],[3,10],[12,1],[13,11]]]},{"W":14,"H":14,"w":[["LIMERICK",4,6,"A"],["VERSAILLES",3,9,"D"],["BUDAPEST",7,6,"A"],["BASTILLE",0,11,"D"],["KELTEN",4,13,"D"],["PLATIN",9,8,"A"],["POTSDAM",12,6,"A"],["TITAN",9,11,"D"],["HOKUSAI",1,6,"A"],["FOSSIL",0,7,"D"],["BAKU",7,6,"D"],["MERKUR",10,2,"A"],["MAERCHEN",4,3,"D"],["ATACAMA",8,0,"A"],["LEUKOZYT",1,1,"D"],["MEDICI",2,0,"A"],["ATOLL",8,0,"D"]],"s":["RAETSELSPASS",[[4,10],[12,11],[2,1],[7,13],[12,9],[10,3],[12,0],[3,7],[9,8],[8,6],[2,11],[1,10]]]},{"W":14,"H":14,"w":[["LIBRETTO",6,6,"A"],["GRETCHEN",0,10,"D"],["CAPOEIRA",2,6,"A"],["BANGKOK",1,13,"D"],["GANDHI",1,7,"D"],["LUANDA",4,3,"A"],["CURLING",1,3,"D"],["BORGIA",7,0,"A"],["BITCOIN",3,1,"D"],["NEURON",9,1,"A"],["BRECHT",1,0,"A"],["MAGMA",0,8,"A"],["BOGOTA",6,8,"D"],["DAVINCI",11,7,"A"],["URANUS",8,11,"D"],["CARACAS",13,5,"A"],["QUITO",9,13,"D"]],"s":["UNSCHLAGBAR",[[10,13],[9,1],[13,11],[1,3],[5,7],[4,3],[2,13],[0,10],[6,8],[11,8],[7,2]]]}];
+function planPuzzle(lv){const p=PLAN[lv-1];if(!p)return null;const words=[];
+  for(const[a,r,c,d]of p.w){const b=BANKMAP.get(a);if(!b)return null;words.push({...b,r,c,d})}
+  return{W:p.W,H:p.H,words,sol:{word:p.s[0],cells:p.s[1]}}}
+const LEVELS=50,MAXPTS=150;
+const KEY='kwr-app-v1';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* ---------- Speicher ---------- */
+let save={levels:{},games:{},music:false};
+try{const s=window.claude?.hot?.data||JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.levels)save=Object.assign(save,s)}catch(e){}
+const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(save))}catch(e){}};
+window.claude?.hot?.snapshot?.(()=>save);
+const starsFor=p=>p>=140?3:p>=100?2:p>=50?1:0;
+const starHtml=n=>'★'.repeat(n)+'<i>'+'★'.repeat(3-n)+'</i>';
+const unlocked=()=>{let n=1;while(n<LEVELS&&save.levels[n])n++;return n};
+const totalStars=()=>Object.values(save.levels).reduce((s,l)=>s+(l.stars||0),0);
+
+/* ---------- Rätsel-Generator (feste Level über Seed, Quick Play zufällig) ---------- */
+function rng(seed){let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function levelCfg(lv){
+  const t=(lv-1)/(LEVELS-1);
+  const count=Math.round(8+t*14);
+  const mix=lv<=10?[1,0,0]:lv<=20?[.7,.3,0]:lv<=30?[.3,.6,.1]:lv<=40?[0,.65,.35]:[0,.5,.5];
+  return{count,mix,size:count<=10?11:count<=14?12:count<=18?13:14};
+}
+function buildPuzzle(seed,cfg,opts={}){
+  const R=rng(seed);
+  // Wortpool nach Schwierigkeits-Mischung ziehen
+  const byT=[1,2,3].map(t=>(opts.bank||BANK).filter(w=>w.t===t));
+  const pool=[];const want=Math.round(cfg.count*3.2);
+  const taken=new Set();
+  let guard=0;
+  while(pool.length<want&&guard++<5000){
+    let r=R(),t=r<cfg.mix[0]?0:r<cfg.mix[0]+cfg.mix[1]?1:2;
+    const list=byT[t];if(!list.length)continue;
+    const w=list[Math.floor(R()*list.length)];if(taken.has(w.a))continue;taken.add(w.a);pool.push(w);
+  }
+  const res=[];
+  for(let attempt=0;attempt<40;attempt++){
+    const r=buildOnce(R,pool,cfg);
+    const sc=r.inter*3+r.words.length*2-r.area*.03-Math.abs(r.H-r.W)*.5-Math.max(0,cfg.count-r.words.length)*6;
+    res.push({...r,sc});
+  }
+  res.sort((a,b)=>b.sc-a.sc);
+  // bestes Gitter nehmen, bei dem sich das Lösungswort über alle Wörter verteilen lässt
+  for(const P of res){if(addSolution(P,R,opts.noSol))return P}
+  return res[0];
+}
+function buildOnce(R,pool,cfg){
+  const words=pool.slice().sort(()=>R()-.5);
+  const G=new Map(),dirs=new Set(),placed=[],byCh=new Map();
+  const key=(r,c)=>r*1000+c;
+  let r0=0,r1=0,c0=0,c1=0;
+  const put=(w,r,c,d)=>{const dr=d==='A'?0:1,dc=d==='A'?1:0;
+    for(let i=0;i<w.a.length;i++){const rr=r+dr*i,cc=c+dc*i,k=key(rr,cc);if(!G.has(k)){G.set(k,w.a[i]);if(!byCh.has(w.a[i]))byCh.set(w.a[i],[]);byCh.get(w.a[i]).push([rr,cc])}dirs.add(k+d)}
+    if(!placed.length){r0=r;r1=r+dr*(w.a.length-1);c0=c;c1=c+dc*(w.a.length-1)}
+    else{r0=Math.min(r0,r);c0=Math.min(c0,c);r1=Math.max(r1,r+dr*(w.a.length-1));c1=Math.max(c1,c+dc*(w.a.length-1))}
+    placed.push({...w,r,c,d})};
+  const fits=(a,r,c,d)=>{const dr=d==='A'?0:1,dc=d==='A'?1:0,L=a.length;
+    if(G.has(key(r-dr,c-dc))||G.has(key(r+dr*L,c+dc*L)))return -1;
+    let inter=0;
+    for(let i=0;i<L;i++){const rr=r+dr*i,cc=c+dc*i,k=key(rr,cc),g=G.get(k);
+      if(g!==undefined){if(g!==a[i]||dirs.has(k+d))return -1;inter++}
+      else if(G.has(key(rr+dc,cc+dr))||G.has(key(rr-dc,cc-dr)))return -1}
+    const nr0=Math.min(r0,r),nr1=Math.max(r1,r+dr*(L-1)),nc0=Math.min(c0,c),nc1=Math.max(c1,c+dc*(L-1));
+    if(nr1-nr0+1>cfg.size||nc1-nc0+1>cfg.size)return -1;
+    return inter?inter*12+L*.6-(nr1-nr0+1)*(nc1-nc0+1)*.04:-1};
+  let fi=0;for(let i=1;i<Math.min(8,words.length);i++)if(words[i].a.length>words[fi].a.length)fi=i;
+  put(words.splice(fi,1)[0],0,0,'A');
+  while(placed.length<cfg.count){
+    let best=null;
+    for(let wi=0;wi<words.length;wi++){const a=words[wi].a;
+      for(let i=0;i<a.length;i++){const cs=byCh.get(a[i]);if(!cs)continue;
+        for(const[pr,pc]of cs)for(const d of'AD'){const r=d==='A'?pr:pr-i,c=d==='A'?pc-i:pc;const s=fits(a,r,c,d);
+          if(s>0){const sc=s+R()*2;if(!best||sc>best.sc)best={sc,wi,r,c,d}}}}}
+    if(!best)break;
+    put(words.splice(best.wi,1)[0],best.r,best.c,best.d);
+  }
+  for(const p of placed){p.r-=r0;p.c-=c0}
+  const H=r1-r0+1,W=c1-c0+1;
+  return{words:placed,H,W,area:H*W,inter:placed.reduce((s,p)=>s+p.a.length,0)-G.size};
+}
+// Lösungswort so verteilen, dass JEDES Wort mindestens ein Lösungsfeld enthält
+// (man muss also alle Wörter lösen, um das Lösungswort zu bekommen). Kreuzungsfelder decken zwei Wörter ab.
+function addSolution(P,R,noSol){
+  const cell=new Map();
+  P.words.forEach((w,wi)=>{const dr=w.d==='A'?0:1,dc=w.d==='A'?1:0;
+    for(let i=0;i<w.a.length;i++){const k=(w.r+dr*i)*100+(w.c+dc*i);if(!cell.has(k))cell.set(k,{k,ch:w.a[i],ws:[]});cell.get(k).ws.push(wi)}});
+  const all=[...cell.values()],nw=P.words.length;
+  const cnt={};for(const c of all)cnt[c.ch]=(cnt[c.ch]||0)+1;
+  const byWord=P.words.map((_,wi)=>all.filter(c=>c.ws.includes(wi)));
+  const target=Math.min(15,Math.max(7,Math.round(nw*.7)+2));
+  const cands=SOLS.filter(sw=>sw.length*2>=nw&&!(noSol&&noSol.has(sw))).map(sw=>({sw,o:Math.abs(sw.length-target)+R()*3})).sort((a,b)=>a.o-b.o).map(x=>x.sw);
+  for(const sw of cands){
+    const need={};for(const ch of sw)need[ch]=(need[ch]||0)+1;
+    if(!Object.entries(need).every(([k,v])=>(cnt[k]||0)>=v))continue;
+    const cov=new Array(nw).fill(0),used=new Set(),chosen=[];let left=sw.length,nodes=0,unc=nw;
+    const take=c=>{used.add(c.k);chosen.push(c);need[c.ch]--;left--;for(const w of c.ws){if(!cov[w]++)unc--}};
+    const undo=c=>{used.delete(c.k);chosen.pop();need[c.ch]++;left++;for(const w of c.ws){if(!--cov[w])unc++}};
+    const dfs=()=>{if(unc===0)return true;if(left*2<unc||++nodes>4000)return false;
+      // unabgedecktes Wort mit den wenigsten Möglichkeiten zuerst
+      let bw=-1,bo=null;
+      for(let w=0;w<nw;w++){if(cov[w])continue;const o=byWord[w].filter(c=>!used.has(c.k)&&need[c.ch]>0);if(!o.length)return false;if(!bo||o.length<bo.length){bw=w;bo=o}}
+      bo=bo.map(c=>({c,g:c.ws.filter(w=>!cov[w]).length*10+R()*5})).sort((a,b)=>b.g-a.g).map(x=>x.c);
+      for(const c of bo){take(c);if(dfs())return true;undo(c)}
+      return false};
+    if(!dfs())continue;
+    // restliche Buchstaben möglichst weit verteilt auf freie Felder
+    const dist=(a,b)=>Math.abs((a/100|0)-(b/100|0))+Math.abs(a%100-b%100);
+    let ok=true;
+    for(const ch of Object.keys(need))while(need[ch]>0){
+      const free=all.filter(c=>c.ch===ch&&!used.has(c.k));if(!free.length){ok=false;break}
+      let best=null,bd=-1;for(const c of free){const d=Math.min(99,...chosen.map(x=>dist(x.k,c.k)))+R()*.5;if(d>bd){bd=d;best=c}}
+      take(best)}
+    if(!ok)continue;
+    // Buchstaben des Lösungsworts den gewählten Feldern zuordnen (gleiche Buchstaben zufällig gemischt)
+    const pool={};for(const c of chosen.sort(()=>R()-.5))(pool[c.ch]=pool[c.ch]||[]).push(c);
+    P.sol={word:sw,cells:sw.split('').map(ch=>{const c=pool[ch].pop();return[c.k/100|0,c.k%100]})};
+    return true;
+  }
+  P.sol=null;return false;
+}
+
+/* ---------- Bildschirme ---------- */
+function show(id){for(const s of['home','levels','game'])$(s).hidden=s!==id;document.body.classList.toggle('ingame',id==='game');scrollTo(0,0);if(id==='home')renderHome();if(id==='levels')renderLevels()}
+// Logo: gelbes Quadrat mit einem Kreuz aus Kästchen, Fragezeichen in der Mitte und einem Funkeln (feste Farben wie ein App-Symbol)
+function logoSvg(icon){
+  const Y='#ffd23f',W='#ffffff',K='#141414',M='#6b6b66';
+  const t=(x,y,n)=>`<rect x="${x}" y="${y}" width="22" height="22" rx="5" fill="${W}" stroke="${K}" stroke-width="2"/>${n?`<text x="${x+3.5}" y="${y+8.5}" font-size="7" font-weight="800" fill="${M}" font-family="Nunito,system-ui,sans-serif">${n}</text>`:''}`;
+  const bg=icon?`<rect width="100" height="100" fill="${Y}"/>`:`<rect x="1" y="1" width="98" height="98" rx="24" fill="${Y}" stroke="${K}" stroke-width="2"/>`;
+  return`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">${bg}<g${icon?' transform="translate(50 50) scale(.86) translate(-50 -50)"':''}>`+
+    t(39,13,1)+t(13,39,2)+t(65,39)+t(39,65)+
+    `<rect x="39" y="39" width="22" height="22" rx="5" fill="${K}" stroke="${K}" stroke-width="2"/><text x="50" y="57" text-anchor="middle" font-size="18" font-weight="900" fill="${W}" font-family="Nunito,system-ui,sans-serif">?</text>`+
+    `<path d="M80 9 Q81.6 18.4 91 20 Q81.6 21.6 80 31 Q78.4 21.6 69 20 Q78.4 18.4 80 9Z" fill="${W}" stroke="${K}" stroke-width="1.6" stroke-linejoin="round"/>`+
+    `<path d="M20 70 Q20.8 74.2 25 75 Q20.8 75.8 20 80 Q19.2 75.8 15 75 Q19.2 74.2 20 70Z" fill="${W}" stroke="${K}" stroke-width="1.2" stroke-linejoin="round"/></g></svg>`;
+}
+function renderLogo(){$('logo').innerHTML=logoSvg(false)}
+function renderHome(){
+  const ts=totalStars(),un=unlocked();
+  $('totalStars').innerHTML='★';$('totalTxt').textContent=`${ts} von ${LEVELS*3} Sternen`;
+  $('lvSub').textContent=`${Object.keys(save.levels).length} von ${LEVELS} geschafft · weiter mit Level ${un}`;
+  const g=save.games.Q;const b=$('bResume');
+  if(g&&!g.done){b.hidden=false;$('resumeT').textContent='Quick Play fortsetzen';$('resumeS').textContent=`${g.score} Punkte · angefangenes Rätsel`;b.onclick=()=>startGame('Q')}
+  else b.hidden=true;
+  renderMusic();
+}
+const BANDS=[[1,10,'Leicht','Kurze Rätsel, bekannte Begriffe'],[11,25,'Mittel','Mehr Wörter, kniffligere Fragen'],[26,40,'Schwer','Große Rätsel, harte Brocken'],[41,50,'Experte','Nur für Rätselprofis']];
+function renderLevels(){
+  const un=unlocked();
+  $('lvStars').innerHTML='★';$('lvTxt').textContent=`${totalStars()} von ${LEVELS*3} Sternen`;
+  $('lvList').innerHTML=BANDS.map(([a,b,n,d])=>`<div class="band">${n}<span>${d}</span></div><div class="lvgrid">`+
+    Array.from({length:b-a+1},(_,i)=>{const lv=a+i,s=save.levels[lv];const lock=lv>un;
+      return`<button class="lv${lock?' lock':''}${lv===un&&!s?' next':''}" data-lv="${lv}" ${lock?'disabled aria-label="gesperrt"':''}><b>${lock?'<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2h1v7h-9V7zm1.5 0h4V5a2 2 0 0 0-4 0z" fill="currentColor"/></svg>':lv}</b><span class="st">${s?starHtml(s.stars):lock?'':'<i>★★★</i>'}</span></button>`}).join('')+'</div>').join('');
+}
+$('lvList').addEventListener('click',e=>{const b=e.target.closest('.lv');if(!b||b.disabled)return;startGame('L'+b.dataset.lv)});
+$('bLevels').onclick=()=>show('levels');$('lvBack').onclick=()=>show('home');
+$('bQuick').onclick=()=>{delete save.games.Q;startGame('Q')};
+$('exit').onclick=()=>{persist();show(G&&G.id==='Q'?'home':'levels')};
+
+/* ---------- Spiel ---------- */
+let choose=-1,G=null,P=null,cells=[],W=0,H=0,WORDS=[],order=[],cur={k:0,d:'A'},bad=new Set(),jumpFrom=null,flashT=0;
+const ARROW_A='<svg viewBox="0 0 24 11" aria-hidden="true"><path d="M0 5.5 9.5 0v11zM24 5.5 14.5 0v11z" fill="currentColor"/></svg>';
+const ARROW_D='<svg viewBox="0 0 24 11" aria-hidden="true"><path d="M5.5 0 11 9.5H0zM18.5 11 13 1.5h11z" fill="currentColor"/></svg>';
+function startGame(id){
+  let g=save.games[id];
+  // angefangene Level aus einer älteren Version passen nicht mehr zum neuen Levelplan
+  if(!g||g.done||(g.lv&&g.pv!==PLAN_V)){
+    const lv=id[0]==='L'?+id.slice(1):0;
+    g={id,seed:lv?lv*7919+13:Math.floor(Math.random()*1e9),lv,pv:PLAN_V,L:null,rev:[],tips:[],score:MAXPTS,done:false};
+    save.games[id]=g;
+  }
+  G=g;show('game');
+  $('grid').innerHTML='<div class="loading">Rätsel wird gebaut …</div>';
+  requestAnimationFrame(()=>setTimeout(()=>{
+    const cfg=G.lv?levelCfg(G.lv):{count:12+Math.floor(Math.random()*6),mix:[.35,.5,.15],size:13};
+    if(!G.cfg)G.cfg=cfg;
+    P=(G.lv&&planPuzzle(G.lv))||buildPuzzle(G.seed,G.cfg);setupBoard();
+  },20));
+}
+function setupBoard(){
+  W=P.W;H=P.H;WORDS=P.words;
+  const grid=$('grid');grid.style.setProperty('--w',W);grid.style.setProperty('--h',H);grid.parentElement.style.setProperty('--ar',(W/H).toFixed(4));
+  cells=Array(W*H).fill(null);
+  WORDS.forEach((w,wi)=>{w.cells=[];const dr=w.d==='A'?0:1,dc=w.d==='A'?1:0;
+    for(let i=0;i<w.a.length;i++){const k=(w.r+dr*i)*W+(w.c+dc*i);w.cells.push(k);if(!cells[k])cells[k]={ch:w.a[i],A:-1,D:-1,sol:-1,num:0};cells[k][w.d]=wi}});
+  if(P.sol)P.sol.cells.forEach(([r,c],i)=>{cells[r*W+c].sol=i});
+  let num=0;for(let k=0;k<W*H;k++){const s=WORDS.filter(w=>w.cells[0]===k);if(s.length){num++;cells[k].num=num;s.forEach(w=>w.num=num)}}
+  order=[...WORDS.keys()].sort((a,b)=>(WORDS[a].d===WORDS[b].d?0:WORDS[a].d==='A'?-1:1)||WORDS[a].num-WORDS[b].num);
+  // altes Spielstand-Gitter passt nicht mehr (z. B. nach einem Update) -> Rätsel frisch beginnen
+  if(!G.L||G.L.length!==W*H||G.L.some((x,k)=>x&&!cells[k])){G.L=Array(W*H).fill('');G.rev=[];G.tips=[];G.ok=[];G.sw=[];G.score=MAXPTS}
+  if(!G.ok)G.ok=[];if(!G.sw)G.sw=[];
+  WORDS.forEach((w,wi)=>{if(!G.sw.includes(wi)&&w.cells.every(k=>G.L[k]===cells[k].ch)){G.sw.push(wi);w.cells.forEach(k=>{if(!G.ok.includes(k))G.ok.push(k)})}});
+  bad.clear();jumpFrom=null;
+  grid.innerHTML=cells.map((c,k)=>c?`<div class="cell${c.sol>=0?' sol':''}" data-k="${k}">${c.num?`<span class="n">${c.num}</span>`:''}<span class="l"></span>${c.sol>=0?`<span class="s">${c.sol+1}</span>`:''}</div>`:'<div class="cell x"></div>').join('');
+  $('solution').hidden=!P.sol;
+  if(P.sol){$('solrow').style.setProperty('--n',P.sol.word.length);$('solrow').classList.toggle('long',P.sol.word.length>=12);$('solrow').innerHTML=P.sol.word.split('').map((_,i)=>`<div class="sbox"><i>${i+1}</i><span></span></div>`).join('')}
+  $('glabel').textContent=G.lv?`Level ${G.lv}`:'Quick Play';
+  const w0=WORDS[order[0]];cur={k:w0.cells.find(k=>!G.L[k])??w0.cells[0],d:w0.d};
+  render();persist();
+}
+const el=k=>$('grid').children[k];
+const wordAt=(k,d)=>cells[k]?cells[k][d]:-1;
+const curWord=()=>wordAt(cur.k,cur.d);
+function render(){
+  if(!P)return;
+  const wi=curWord(),wc=new Set(wi>=0?WORDS[wi].cells:[]);
+  cells.forEach((c,k)=>{if(!c)return;const e=el(k);e.querySelector('.l').textContent=G.L[k];
+    e.classList.toggle('word',wc.has(k));e.classList.toggle('cur',k===cur.k);e.classList.toggle('bad',bad.has(k));e.classList.toggle('good',G.ok.includes(k));e.classList.toggle('rev',G.rev.includes(k))});
+  if(P.sol)P.sol.cells.forEach(([r,c],i)=>{$('solrow').children[i].querySelector('span').textContent=G.L[r*W+c]});
+  const w=WORDS[wi];
+  const opt=d=>{const v=WORDS[cells[cur.k][d]];return`<button class="pick${cur.d===d?' on':''}" data-d="${d}"><b>${v.num} <span class="dir">${d==='A'?ARROW_A:ARROW_D}</span></b><span class="c">${esc(v.clue)}</span></button>`};
+  if(!flashT&&choose===cur.k&&cells[cur.k]&&cells[cur.k].A>=0&&cells[cur.k].D>=0)$('cur').innerHTML=`<div class="choose" role="group" aria-label="Richtung wählen">${opt('A')}${opt('D')}</div>`;
+  else if(!flashT)$('cur').innerHTML=w?`<b>${w.num} <span class="dir" aria-label="${w.d==='A'?'waagerecht':'senkrecht'}">${w.d==='A'?ARROW_A:ARROW_D}</span></b>${esc(w.clue)} <span style="color:var(--mute)">(${w.a.length})</span>${w.um&&w.um.length?w.um.map(u=>` <span class="um">${u}</span>`).join(''):''}${G.tips.includes(wi)?`<span class="tip"><b>Tipp:</b> ${esc(w.tip)}</span>`:''}`:'';
+  $('bCheck').classList.toggle('dim',!checkable());
+  $('gscore').textContent=`${G.score} Punkte`;$('gstars').innerHTML=starHtml(starsFor(G.score));
+}
+function penalty(n){if(n<=0)return;G.score=Math.max(0,G.score-n);const s=$('gscore');s.classList.remove('hit');void s.offsetWidth;s.classList.add('hit')}
+function status(t,kind,ms=3200){const bar=document.querySelector('.cluebar');$('cur').textContent=t;bar.dataset.kind=kind||'';clearTimeout(flashT);flashT=setTimeout(()=>{flashT=0;bar.dataset.kind='';render()},ms)}
+function select(k,d){if(!cells[k])return;if(cells[k][d]<0)d=d==='A'?'D':'A';cur={k,d};jumpFrom=null;choose=-1;render()}
+function nextWord(dir){
+  const p=order.indexOf(curWord());let n=p;
+  for(let t=0;t<order.length;t++){n=(n+dir+order.length)%order.length;if(WORDS[order[n]].cells.some(k=>!G.L[k])||t===order.length-1)break}
+  const w=WORDS[order[n]];cur={k:w.cells.find(k=>!G.L[k])??w.cells.find(k=>!locked(k))??w.cells[0],d:w.d};
+}
+function step(){const w=WORDS[curWord()],i=w.cells.indexOf(cur.k)+1;if(i<w.cells.length){cur.k=w.cells[i];return}
+  const from={...cur},hole=w.cells.find(k=>!G.L[k]);if(hole!==undefined){cur.k=hole;return}nextWord(1);jumpFrom=from}
+function checkDone(){
+  if(G.done||!cells.every((c,k)=>!c||G.L[k]===c.ch))return;
+  G.done=true;bad.clear();WORDS.forEach((w,wi)=>{if(!G.sw.includes(wi))G.sw.push(wi)});cells.forEach((c,k)=>{if(c&&!G.ok.includes(k))G.ok.push(k)});
+  const stars=starsFor(G.score);
+  if(G.lv){const old=save.levels[G.lv];if(!old||G.score>old.best)save.levels[G.lv]={best:G.score,stars:Math.max(stars,old?old.stars:0)}}
+  persist();render();sfx('win');setTimeout(()=>result(stars),650);
+}
+// Feste Buchstaben: per Prüfen bestätigt, Teil eines gelösten Worts oder aufgedeckt
+const locked=k=>G.ok.includes(k)||G.rev.includes(k);
+function freeCur(){if(!locked(cur.k))return;const w=WORDS[curWord()],i=w.cells.indexOf(cur.k);
+  const n=w.cells.slice(i).find(k=>!locked(k))??w.cells.find(k=>!locked(k));if(n!==undefined){cur.k=n;return}nextWord(1)}
+function type(ch){if(G.done)return;
+  if(flashT){clearTimeout(flashT);flashT=0;document.querySelector('.cluebar').dataset.kind=''}
+  sfx('key');const touched=[];
+  for(const x of ch){jumpFrom=null;
+    // fester Buchstabe: gleicher Buchstabe = einfach weiter, anderer = ins nächste freie Feld
+    if(locked(cur.k)){if(G.L[cur.k]===x){step();continue}freeCur();if(locked(cur.k))break}
+    G.L[cur.k]=x;bad.delete(cur.k);touched.push(cur.k);step()}
+  const r=evalWords(touched);persist();render();afterInput(r)}
+// Prüft alle Wörter, die durch die Eingabe komplett geworden sind
+function evalWords(keys){const solved=[],wrong=[],seen=new Set();
+  for(const k of keys)for(const d of['A','D']){const wi=cells[k][d];if(wi<0||seen.has(wi))continue;seen.add(wi);const w=WORDS[wi];
+    if(!w.cells.every(c=>G.L[c]))continue;
+    if(w.cells.every(c=>G.L[c]===cells[c].ch)){if(!G.sw.includes(wi)){G.sw.push(wi);w.cells.forEach(c=>{if(!G.ok.includes(c))G.ok.push(c)});solved.push(wi)}}
+    else wrong.push(wi)}
+  return{solved,wrong}}
+function sparkle(wi){const w=WORDS[wi],box=document.querySelector('.gridbox'),b=box.getBoundingClientRect();
+  const a=el(w.cells[0]).getBoundingClientRect(),z=el(w.cells[w.cells.length-1]).getBoundingClientRect();
+  const fx=document.createElement('div');fx.className='fx';
+  const x0=a.left-b.left,y0=a.top-b.top,ww=z.right-a.left,hh=z.bottom-a.top,cs=a.width;
+  Object.assign(fx.style,{left:x0+'px',top:y0+'px',width:ww+'px',height:hh+'px'});
+  const n=Math.min(24,8+w.cells.length*2);
+  for(let i=0;i<n;i++){const s=document.createElement('i');s.textContent=Math.random()<.7?'✦':'★';
+    // Startpunkt am Rand des Worts, Flugrichtung nach außen
+    const t=Math.random();let x,y,dx,dy;const out=cs*(.55+Math.random()*.75);
+    if(i%2===0){x=t*ww;y=Math.random()<.5?0:hh;dx=(Math.random()-.5)*cs*.8;dy=y===0?-out:out}
+    else{y=t*hh;x=Math.random()<.5?0:ww;dy=(Math.random()-.5)*cs*.8;dx=x===0?-out:out}
+    s.style.cssText=`left:${x}px;top:${y}px;--dx:${dx}px;--dy:${dy}px;--r:${(Math.random()-.5)*240}deg;--t:${.7+Math.random()*.5}s;animation-delay:${Math.random()*.18}s;font-size:${Math.max(11,cs*(.3+Math.random()*.3))}px`;
+    fx.appendChild(s)}
+  box.appendChild(fx);setTimeout(()=>fx.remove(),1500);
+  w.cells.forEach((k,i)=>{const l=el(k).querySelector('.l');l.classList.remove('pop','shake');void l.offsetWidth;l.style.animationDelay=i*35+'ms';l.classList.add('pop')})}
+function shakeWord(wi){WORDS[wi].cells.forEach(k=>{if(locked(k))return;const l=el(k).querySelector('.l');l.classList.remove('shake','pop');l.style.animationDelay='';void l.offsetWidth;l.classList.add('shake')})}
+function back(){if(G.done)return;sfx('del');
+  if(jumpFrom&&!G.L[cur.k]){cur=jumpFrom;jumpFrom=null;if(!locked(cur.k))G.L[cur.k]=''}
+  else if(G.L[cur.k]&&!locked(cur.k))G.L[cur.k]='';
+  else{const w=WORDS[curWord()];let i=w.cells.indexOf(cur.k)-1;while(i>=0&&locked(w.cells[i]))i--;if(i>=0){cur.k=w.cells[i];G.L[cur.k]=''}}
+  bad.delete(cur.k);persist();render()}
+function move(dr,dc){const d=dc?'A':'D';if(cur.d!==d&&cells[cur.k][d]>=0){cur.d=d;render();return}
+  let r=Math.floor(cur.k/W)+dr,c=cur.k%W+dc;while(r>=0&&r<H&&c>=0&&c<W){const k=r*W+c;if(cells[k]){select(k,d);return}r+=dr;c+=dc}}
+$('grid').addEventListener('click',e=>{const n=e.target.closest('.cell[data-k]');if(!n)return;const k=+n.dataset.k;
+  if(k===cur.k&&choose!==k){select(k,cur.d==='A'?'D':'A');return}
+  const c=cells[k];let d=c[cur.d]>=0?cur.d:(cur.d==='A'?'D':'A');
+  if(c.A>=0&&c.D>=0){
+    // Kreuzungsfeld: ungelöstes Wort bevorzugen; sind beide offen, Auswahl anzeigen
+    const sA=G.sw.includes(c.A),sD=G.sw.includes(c.D);
+    if(sA!==sD)d=sA?'D':'A';
+    if(flashT){clearTimeout(flashT);flashT=0;document.querySelector('.cluebar').dataset.kind=''}
+    select(k,d);if(!sA&&!sD&&!G.done){choose=k;render()}
+  }else select(k,d)});
+// Richtung in der Auswahl antippen
+$('cur').addEventListener('click',e=>{const b=e.target.closest('.pick');if(!b)return;select(cur.k,b.dataset.d)});
+// Auswahl verschwindet bei jeder anderen Aktion (Tippen, Knöpfe, Pfeile …)
+addEventListener('pointerdown',e=>{if(choose<0||e.target.closest('.pick')||e.target.closest('#grid'))return;choose=-1;requestAnimationFrame(render)},true);
+addEventListener('keydown',()=>{if(choose>=0){choose=-1}},true);
+$('prev').onclick=()=>{jumpFrom=null;nextWord(-1);render()};$('next').onclick=()=>{jumpFrom=null;nextWord(1);render()};
+addEventListener('keydown',e=>{
+  if($('game').hidden||!P||!$('modal').hidden||e.ctrlKey||e.metaKey||e.altKey)return;
+  const k=e.key;
+  if(/^[a-zA-Z]$/.test(k)){type(k.toUpperCase());e.preventDefault()}
+  else if(k==='ä'||k==='Ä'){type('AE');e.preventDefault()}else if(k==='ö'||k==='Ö'){type('OE');e.preventDefault()}
+  else if(k==='ü'||k==='Ü'){type('UE');e.preventDefault()}else if(k==='ß'){type('SS');e.preventDefault()}
+  else if(k==='Backspace'){back();e.preventDefault()}
+  else if(k==='ArrowLeft'){move(0,-1);e.preventDefault()}else if(k==='ArrowRight'){move(0,1);e.preventDefault()}
+  else if(k==='ArrowUp'){move(-1,0);e.preventDefault()}else if(k==='ArrowDown'){move(1,0);e.preventDefault()}
+  else if(k==='Tab'||k==='Enter'){nextWord(e.shiftKey?-1:1);render();e.preventDefault()}
+  else if(k===' '){select(cur.k,cur.d==='A'?'D':'A');e.preventDefault()}
+  else if(k==='Escape'){$('exit').click()}
+});
+// Eigene Handy-Tastatur (QWERTZ)
+const rows=['QWERTZUIOPÜ','ASDFGHJKLÖÄ','YXCVBNM'];
+$('kbd').innerHTML=rows.map((r,i)=>`<div class="r" style="grid-template-columns:repeat(${i===2?r.length+2:r.length},minmax(0,1fr))">`+
+  r.split('').map(c=>`<button data-c="${UML[c]||c}"${UML[c]?' class="uml"':''}>${c}</button>`).join('')+
+  (i===2?'<button class="wide" data-c="BK" style="grid-column:span 2" aria-label="Löschen">⌫</button>':'')+'</div>').join('');
+$('kbd').addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();b.dataset.c==='BK'?back():type(b.dataset.c)});
+// Wort-Prüfung: Ist ein Wort komplett eingetippt, gibt es sofort Rückmeldung (richtig = Sterne, falsch = Fehlerton, kostenlos).
+// Der Prüfen-Knopf prüft die schon eingetragenen Buchstaben des aktuellen Worts: richtige werden grün und fest, falsche rot (−5).
+const isFull=()=>cells.every((c,k)=>!c||G.L[k]);
+const wrongWords=()=>WORDS.filter(w=>w.cells.some(k=>G.L[k]!==cells[k].ch)).length;
+function checkable(){const wi=curWord();if(!G||G.done||wi<0)return false;return WORDS[wi].cells.some(k=>G.L[k]&&!locked(k)&&!bad.has(k))}
+function afterInput(r={solved:[],wrong:[]}){if(G.done)return;
+  r.solved.forEach(sparkle);
+  if(cells.every((c,k)=>!c||G.L[k]===c.ch)){checkDone();return}
+  if(r.solved.length)sfx('word');
+  else if(r.wrong.length){setTimeout(()=>sfx('bad'),40);r.wrong.forEach(shakeWord)}
+  if(isFull()){const n=wrongWords();status(`Alles ausgefüllt – noch ${n} ${n===1?'Wort stimmt':'Wörter stimmen'} nicht`,'bad',2600)}
+  else if(r.wrong.length){const w=WORDS[r.wrong[0]];status(`✗ ${w.num} ${w.d==='A'?'◀▶':'▲▼'} stimmt noch nicht`,'bad',1600)}}
+$('bCheck').onclick=()=>{if(!G||G.done)return;const wi=curWord(),w=WORDS[wi];if(!w)return;
+  if(G.sw.includes(wi)){status('✓ Dieses Wort ist schon gelöst','ok',1600);return}
+  if(!checkable()){status(w.cells.some(k=>G.L[k]&&!locked(k))?'Diese Buchstaben wurden schon geprüft – ändere sie zuerst':w.cells.some(k=>locked(k))?'Trag neue Buchstaben ein, dann prüfen':'Trag erst Buchstaben in dieses Wort ein','',1800);return}
+  let ok=0,no=0;const okKeys=[];
+  w.cells.forEach(k=>{if(!G.L[k]||locked(k))return;if(G.L[k]===cells[k].ch){G.ok.push(k);okKeys.push(k);ok++}else{bad.add(k);no++}});
+  penalty(5);persist();render();sfx(no?'bad':'ok');
+  okKeys.forEach(k=>{const l=el(k).querySelector('.l');l.classList.remove('shake');l.style.animationDelay='0ms';void l.offsetWidth;l.classList.add('pop')});
+  if(no)setTimeout(()=>document.querySelectorAll('.cell.bad .l').forEach(e=>{e.classList.remove('pop');e.style.animationDelay='';e.classList.add('shake')}),70);
+  status(no?`✗ ${no} falsch${ok?`, ${ok} richtig`:''} (−5 Punkte)`:`✓ ${ok} ${ok===1?'Buchstabe':'Buchstaben'} richtig (−5 Punkte)`,no?'bad':'ok',2200)};
+$('bTip').onclick=()=>{const wi=curWord();if(wi<0||G.done)return;if(!G.tips.includes(wi)){G.tips.push(wi);penalty(3);persist();sfx('tip')}if(flashT){clearTimeout(flashT);flashT=0;document.querySelector('.cluebar').dataset.kind=''}render()};
+$('bLetter').onclick=()=>{if(G.done)return;freeCur();const k=cur.k,c=cells[k];if(locked(k))return;
+  if(G.L[k]!==c.ch)penalty(5);G.L[k]=c.ch;G.rev.push(k);bad.delete(k);sfx('reveal');step();
+  const r=evalWords([k]);persist();render();afterInput({solved:r.solved,wrong:[]})};
+$('bWord').onclick=()=>{if(G.done)return;const w=WORDS[curWord()];if(w.cells.every(k=>G.L[k]===cells[k].ch))return;sfx('reveal');
+  w.cells.forEach(k=>{if(G.L[k]!==cells[k].ch){G.L[k]=cells[k].ch;if(!G.rev.includes(k))G.rev.push(k)}bad.delete(k)});penalty(10);
+  const r=evalWords(w.cells);persist();render();afterInput({solved:r.solved.filter(x=>x!==WORDS.indexOf(w)),wrong:[]})};
+// Ergebnis
+const PRAISE=['Geschafft – nächstes Mal mit weniger Hilfe!','Geschafft!','Stark gerätselt!','Perfekt!'];
+function result(stars){
+  const isLv=!!G.lv,last=G.lv===LEVELS;
+  $('mcard').innerHTML=`<div class="bigstars">${starHtml(stars)}</div><h2>${PRAISE[stars]}</h2>
+    <div class="pts">${G.score} von ${MAXPTS} Punkten${isLv?` · Level ${G.lv}`:''}</div>
+    ${P.sol?`<div>Lösungswort: <span class="sw">${P.sol.word}</span></div>`:''}
+    <div class="mbtns">${isLv?(last?'':`<button class="btn p" data-a="next">Level ${G.lv+1}</button>`)+`<button class="btn" data-a="again">Nochmal spielen</button>`:`<button class="btn p" data-a="quick">Neues Rätsel</button>`}<button class="btn" data-a="menu">Menü</button></div>`;
+  $('modal').hidden=false;
+}
+$('mcard').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;$('modal').hidden=true;const a=b.dataset.a;
+  if(a==='next')startGame('L'+(G.lv+1));else if(a==='again'){delete save.games[G.id];startGame(G.id)}else if(a==='quick'){delete save.games.Q;startGame('Q')}else show(G.lv?'levels':'home')});
+
+/* ---------- Lo-Fi-Musik, live im Browser erzeugt (keine Dateien, kein Urheberrecht) ---------- */
+const PROG=[[[53,57,60,64],[52,55,59,62],[50,53,57,60],[48,52,55,59]],[[57,60,64,67],[50,53,57,62],[55,59,62,66],[48,52,55,59]],[[51,55,58,62],[50,53,57,60],[48,51,55,58],[46,50,53,57]],[[52,55,59,62],[57,60,64,67],[50,54,57,61],[55,59,62,66]]];
+const NAMES=['Regentag','Nachtcafé','Sonntagmorgen','Bibliothek','Kerzenschein','Wolkenzug','Teekanne','Spätschicht'];
+const music={ctx:null,on:false,timer:0,step:0,next:0,track:null};
+const mtof=m=>440*2**((m-69)/12);
+// iOS schaltet Web-Audio bei Lautlos stumm. Gegenmittel: Audio-Session auf „Wiedergabe“ setzen
+// (Safari 16.4+) und zusätzlich einen stummen <audio>-Clip in Dauerschleife abspielen (ältere iOS-Versionen).
+let silentEl=null;
+function silentWav(){const sr=8000,n=sr/2,b=new Uint8Array(44+n),v=new DataView(b.buffer),w=(o,s)=>{for(let i=0;i<s.length;i++)b[o+i]=s.charCodeAt(i)};
+  w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);b.fill(128,44);
+  let bin='';for(const x of b)bin+=String.fromCharCode(x);return'data:audio/wav;base64,'+btoa(bin)}
+function iosUnlock(){
+  try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+  try{if(!silentEl){silentEl=document.createElement('audio');silentEl.src=silentWav();silentEl.loop=true;silentEl.setAttribute('playsinline','');silentEl.setAttribute('x-webkit-airplay','deny')}const p=silentEl.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}
+}
+function mInit(){
+  if(music.ctx)return;const A=new(window.AudioContext||window.webkitAudioContext)();music.ctx=A;
+  const lp=A.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2300;lp.Q.value=.4;
+  const comp=A.createDynamicsCompressor();music.master=A.createGain();music.master.gain.value=0;
+  music.master.connect(lp);lp.connect(comp);comp.connect(A.destination);
+  music.fx=A.createGain();music.fx.gain.value=.9;music.fx.connect(comp);
+  const nb=A.createBuffer(1,A.sampleRate*2,A.sampleRate),d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;music.noise=nb;
+  // Vinyl-Knistern
+  const vs=A.createBufferSource();vs.buffer=nb;vs.loop=true;const vf=A.createBiquadFilter();vf.type='bandpass';vf.frequency.value=1200;const vg=A.createGain();vg.gain.value=.012;vs.connect(vf);vf.connect(vg);vg.connect(music.master);vs.start();
+}
+function newTrack(){music.track={prog:PROG[Math.floor(Math.random()*PROG.length)],bpm:68+Math.floor(Math.random()*12),name:NAMES[Math.floor(Math.random()*NAMES.length)]+' '+(1+Math.floor(Math.random()*9))};music.step=0}
+function env(g,t,peak,dec,len){g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(peak,t+.015);g.gain.exponentialRampToValueAtTime(Math.max(.0001,peak*.25),t+dec);g.gain.exponentialRampToValueAtTime(.0001,t+len)}
+function keys(m,t,len,vol){const A=music.ctx;for(const[type,det,v]of[['sine',0,1],['triangle',5,.45]]){const o=A.createOscillator(),g=A.createGain();o.type=type;o.frequency.value=mtof(m);o.detune.value=det;env(g,t,vol*v,.9,len);o.connect(g);g.connect(music.master);o.start(t);o.stop(t+len+.05)}}
+function drum(kind,t,vel){const A=music.ctx;
+  if(kind==='k'){const o=A.createOscillator(),g=A.createGain();o.frequency.setValueAtTime(115,t);o.frequency.exponentialRampToValueAtTime(42,t+.14);g.gain.setValueAtTime(.55*vel,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(g);g.connect(music.master);o.start(t);o.stop(t+.32);return}
+  const s=A.createBufferSource();s.buffer=music.noise;const f=A.createBiquadFilter(),g=A.createGain();
+  if(kind==='s'){f.type='bandpass';f.frequency.value=1700;g.gain.setValueAtTime(.16*vel,t);g.gain.exponentialRampToValueAtTime(.001,t+.2)}
+  else{f.type='highpass';f.frequency.value=7000;g.gain.setValueAtTime(.045*vel,t);g.gain.exponentialRampToValueAtTime(.001,t+.05)}
+  s.connect(f);f.connect(g);g.connect(music.master);s.start(t,Math.random());s.stop(t+.25)}
+function schedule(){
+  const A=music.ctx,tr=music.track,six=60/tr.bpm/4;
+  while(music.next<A.currentTime+.2){
+    const st=music.step%16,bar=Math.floor(music.step/16)%4,t=music.next+(st%2?six*.18:0),ch=tr.prog[bar];
+    if(st===0){ch.forEach((m,i)=>keys(m,t+i*.025,six*15,.05));keys(ch[0]-12,t,six*7,.09)}
+    if(st===8)keys(ch[0]-12,t,six*6,.07);
+    if(st===10&&Math.random()<.6)ch.slice(1).forEach((m,i)=>keys(m,t+i*.02,six*5,.03));
+    if(st%2===0&&Math.random()<.22){const pent=[0,3,5,7,10],m=ch[0]+12+pent[Math.floor(Math.random()*5)]+(Math.random()<.5?12:0);keys(m,t,six*3,.028)}
+    if(st===0||st===10||(st===7&&Math.random()<.3))drum('k',t,st===7?.6:1);
+    if(st===4||st===12)drum('s',t,1);
+    if(st%2===0)drum('h',t,.6+Math.random()*.4);
+    music.next+=six;music.step++;
+  }
+}
+function mPlay(){iosUnlock();try{mInit()}catch(e){music.err=true;renderMusic();return}const A=music.ctx;const r=A.resume&&A.resume();if(r&&r.then)r.then(()=>{if(A.state!=='running'){music.err=true;renderMusic()}}).catch(()=>{music.err=true;renderMusic()});if(!music.track)newTrack();music.next=A.currentTime+.08;
+  music.master.gain.cancelScheduledValues(A.currentTime);music.master.gain.setTargetAtTime(.32,A.currentTime,.6);clearInterval(music.timer);music.timer=setInterval(schedule,40);music.on=true;save.music=true;persist();renderMusic()}
+function mStop(){if(silentEl)silentEl.pause();if(!music.ctx)return;const A=music.ctx;music.master.gain.setTargetAtTime(0,A.currentTime,.15);setTimeout(()=>clearInterval(music.timer),500);music.on=false;save.music=false;persist();renderMusic()}
+function mNext(){newTrack();if(music.on){music.next=music.ctx.currentTime+.1}else mPlay();renderMusic()}
+const IC_PLAY='<svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>',IC_PAUSE='<svg viewBox="0 0 16 16"><path d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z" fill="currentColor"/></svg>',IC_NEXT='<svg viewBox="0 0 16 16"><path d="M2.5 2.5v11l7-5.5zM10.5 2.5h3v11h-3z" fill="currentColor"/></svg>',IC_NOTE='<svg viewBox="0 0 16 16"><path d="M6 2.5 14 1v9.5a2.2 2.2 0 1 1-1.5-2.1V4.3L7.5 5.2v7.3A2.2 2.2 0 1 1 6 10.4z" fill="currentColor"/></svg>';
+function renderMusic(){
+  $('musicHome').innerHTML=`<button class="ib${music.on?' on':''}" id="mToggle" aria-label="${music.on?'Musik pausieren':'Musik abspielen'}">${music.on?IC_PAUSE:IC_PLAY}</button>
+    <div class="mt"><b>${music.on?music.track.name:'Chill-Musik'}</b>${music.on?`Lo-Fi · ${music.track.bpm} BPM · kein Ton? iPhone lauter stellen`:(music.err?'Ton blockiert – bitte nochmal antippen':'Lo-Fi, live im Browser erzeugt – frei von Urheberrechten')}</div>
+    <button class="ib" id="mNext" aria-label="Nächster Track">${IC_NEXT}</button>`;
+  $('mToggle').onclick=()=>music.on?mStop():mPlay();$('mNext').onclick=mNext;
+  const g=$('gMusic');g.innerHTML=IC_NOTE;g.classList.toggle('on',music.on);
+}
+$('gMusic').onclick=()=>music.on?mStop():mPlay();
+// Soundeffekte: Tippen, Löschen, Prüfen, Gelöst
+// Soundeffekte wie haptisches Feedback: kurze, weiche „Tock“-Klänge im mittleren Tonbereich
+// (gut hörbar auf Handy-Lautsprechern, nicht schrill). Nur der Abschluss klingt musikalisch, mit etwas Hall.
+let lastKeyT=0;
+function fxBus(){
+  const A=music.ctx;if(music.fxDry)return;
+  const dry=A.createBiquadFilter();dry.type='lowpass';dry.frequency.value=2600;dry.Q.value=.3;dry.connect(music.fx);
+  const wetIn=A.createBiquadFilter();wetIn.type='lowpass';wetIn.frequency.value=2200;
+  const conv=A.createConvolver(),wet=A.createGain(),len=Math.floor(A.sampleRate*2.2),ir=A.createBuffer(2,len,A.sampleRate);
+  for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3.5)}
+  conv.buffer=ir;wet.gain.value=.45;wetIn.connect(dry);wetIn.connect(conv);conv.connect(wet);wet.connect(music.fx);
+  music.fxDry=dry;music.fxWet=wetIn;
+}
+const haptic=p=>{try{if(navigator.vibrate)navigator.vibrate(p)}catch(e){}};
+function sfx(kind){
+  if(save.sfx===false)return;
+  try{iosUnlock();mInit()}catch(e){return}
+  const A=music.ctx;if(A.state!=='running')A.resume();fxBus();
+  const t0=A.currentTime+.008;
+  // „Tock“: Sinus mit schnellem Tonhöhenfall + winziger Rauschanteil als Anschlag
+  const tock=(f,at,vol,dec=.05,drop=.72,bus=music.fxDry)=>{const t=t0+at,o=A.createOscillator(),g=A.createGain();
+    o.type='sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*drop,t+dec);
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.003);g.gain.exponentialRampToValueAtTime(.0001,t+dec*1.6);
+    o.connect(g);g.connect(bus);o.start(t);o.stop(t+dec*1.6+.03);
+    const n=A.createBufferSource(),nf=A.createBiquadFilter(),ng=A.createGain();n.buffer=music.noise;nf.type='bandpass';nf.frequency.value=1800;nf.Q.value=1.2;
+    ng.gain.setValueAtTime(vol*.35,t);ng.gain.exponentialRampToValueAtTime(.0001,t+.012);n.connect(nf);nf.connect(ng);ng.connect(bus);n.start(t,Math.random());n.stop(t+.02)};
+  // „Dum“: dumpfer, aber hörbarer Impuls (gefiltertes Rechteck) für Fehler
+  const dum=(f,at,vol,len=.11)=>{const t=t0+at,o=A.createOscillator(),lp=A.createBiquadFilter(),g=A.createGain();
+    o.type='square';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.88,t+len);lp.type='lowpass';lp.frequency.value=1100;lp.Q.value=.7;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.008);g.gain.setValueAtTime(vol,t+len*.6);g.gain.exponentialRampToValueAtTime(.0001,t+len);
+    o.connect(lp);lp.connect(g);g.connect(music.fxDry);o.start(t);o.stop(t+len+.03)};
+  // warmer Marimba-Ton mit Hall (nur für den Abschluss)
+  const mar=(m,at,vol,len=1.1)=>{const t=t0+at,f=mtof(m);for(const[mul,v,l]of[[1,1,1],[4,.12,.15],[.5,.25,.6]]){const o=A.createOscillator(),g=A.createGain();o.type='sine';o.frequency.value=f*mul;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol*v,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+len*l);o.connect(g);g.connect(music.fxWet);o.start(t);o.stop(t+len*l+.05)}};
+  if(kind==='key'){const now=performance.now(),fast=now-lastKeyT<130;lastKeyT=now;tock(380*(1+(Math.random()-.5)*.08),0,fast?.09:.12);haptic(6)}
+  else if(kind==='del'){tock(260,0,.1,.06,.8);haptic(6)}
+  else if(kind==='ok'){tock(420,0,.11);tock(560,.09,.1)}
+  else if(kind==='word'){[[67,.05],[71,.12],[74,.19],[79,.27]].forEach(([m,at],i)=>mar(m,at,i===3?.08:.1,i===3?1.4:.9));haptic([12,40,12])}
+  else if(kind==='bad'){dum(240,.07,.13);dum(200,.22,.12,.16);haptic([30,50,40])}
+  else if(kind==='tip'||kind==='reveal'){tock(500,0,.09,.07,.9);tock(660,.07,.07,.08,.9);haptic(10)}
+  else if(kind==='win'){[60,64,67,72,76].forEach((m,i)=>mar(m,i*.09,.11));mar(79,.55,.07,1.8);mar(84,.62,.05,1.8);haptic([20,40,20,40,60])}
+}
+const IC_SFX_ON='<svg viewBox="0 0 16 16"><path d="M2 6h3l4-3v10l-4-3H2zM11 5.5a3.5 3.5 0 0 1 0 5M12.6 3.6a6 6 0 0 1 0 8.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>',IC_SFX_OFF='<svg viewBox="0 0 16 16"><path d="M2 6h3l4-3v10l-4-3H2zM11 6l4 4M15 6l-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+function renderSfx(){const b=$('gSfx');b.innerHTML=save.sfx===false?IC_SFX_OFF:IC_SFX_ON;b.setAttribute('aria-label',save.sfx===false?'Töne einschalten':'Töne ausschalten')}
+$('gSfx').onclick=()=>{save.sfx=save.sfx===false;persist();renderSfx();if(save.sfx!==false)sfx('ok')};
+renderSfx();
+document.addEventListener('visibilitychange',()=>{if(!music.ctx)return;if(document.hidden)music.ctx.suspend();else if(music.on)music.ctx.resume()});
+
+renderLogo();show('home');
+}
+</script>
+<script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script></body></html>
