@@ -1,6 +1,6 @@
 // Offline-Speicher: App-Dateien sichern, damit die App auch ohne Internet startet.
 // Die Seite selbst wird online immer frisch geladen (so kommen Updates sofort an), offline aus dem Speicher.
-const C='raetsel-v19',FILES=['./','index.html','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
+const C='raetsel-v20',FILES=['./','index.html','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))));self.clients.claim()});
 const put=(req,res)=>{if(res&&res.ok){const copy=res.clone();caches.open(C).then(c=>c.put(req,copy))}return res};
