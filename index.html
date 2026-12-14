@@ -229,6 +229,9 @@ body.ingame.gdone .kbd .donebar{visibility:visible}
 .mcard{width:min(100%,400px);background:var(--paper);border:1.5px solid var(--line);outline:1.5px solid var(--line);outline-offset:4px;border-radius:2px;padding:22px;text-align:center;display:grid;gap:10px}
 .mcard .bigstars{font-size:46px;line-height:1;color:var(--gold);letter-spacing:4px;padding-bottom:10px;border-bottom:2px dotted var(--dot)}
 .mcard .bigstars i{font-style:normal;color:color-mix(in srgb,var(--mute) 35%,transparent)}
+.mcard .bigstars{display:flex;justify-content:center;gap:12px}
+.pxs{width:46px;height:auto;shape-rendering:crispEdges;fill:color-mix(in srgb,var(--mute) 35%,transparent)}.pxs.on{fill:var(--gold)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .mcard h2{font-size:40px}
 .mcard .pts{font:400 12px/1.4 var(--fp);text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
 .mcard .sw{font-weight:800;color:var(--acc);letter-spacing:.08em}
@@ -12330,6 +12333,11 @@ const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(save))}catch(e){}
 window.claude?.hot?.snapshot?.(()=>save);
 const starsFor=(p,base)=>{const q=p/(base||1);return q>=.9?3:q>=.7?2:q>=.4?1:0};
 const starHtml=n=>'★'.repeat(n)+'<i>'+'★'.repeat(3-n)+'</i>';
+// Pixel-Stern (13×12 Raster) für das Ergebnis – passt zur Retro-Optik
+const PXSTAR=(()=>{const rows=[[6,6],[6,6],[5,7],[5,7],[0,12],[1,11],[2,10],[3,9],[3,9],[2,5,7,10],[2,4,8,10],[1,2,10,11]];
+  return rows.map((r,y)=>{let d='';for(let i=0;i<r.length;i+=2)d+=`M${r[i]} ${y}h${r[i+1]-r[i]+1}v1h-${r[i+1]-r[i]+1}z`;return d}).join('')})();
+const pxStar=on=>`<svg class="pxs${on?' on':''}" viewBox="0 0 13 12" aria-hidden="true"><path d="${PXSTAR}"/></svg>`;
+const bigStarHtml=n=>`<span class="vh">${n} von 3 Sternen</span>`+[0,1,2].map(i=>pxStar(i<n)).join('');
 const lvStore=c=>isTheme(c)?(save.cats[c]||(save.cats[c]={})):save.levels;
 const unlocked=c=>{const st=lvStore(c);let n=1;while(n<LEVELS&&st[n])n++;return n}; // nur noch Vorschlag – alle Level sind spielbar
 const totalStars=c=>Object.values(lvStore(c)).reduce((s,l)=>s+(l.stars||0),0);
@@ -12602,7 +12610,7 @@ function nextWord(dir){
 }
 function step(){const w=WORDS[curWord()],i=w.cells.indexOf(cur.k)+1;if(i<w.cells.length){cur.k=w.cells[i];return}
   const from={...cur},hole=w.cells.find(k=>!G.L[k]);if(hole!==undefined){cur.k=hole;return}nextWord(1);jumpFrom=from}
-function checkDone(delay=650){
+function checkDone(delay=1500){
   if(G.done||!cells.every((c,k)=>!c||G.L[k]===c.ch))return;
   G.done=true;bad.clear();WORDS.forEach((w,wi)=>{if(!G.sw.includes(wi))G.sw.push(wi)});cells.forEach((c,k)=>{if(c&&!G.ok.includes(k))G.ok.push(k)});
   rescore();const stars=starsFor(G.score,baseMax());
@@ -12675,11 +12683,16 @@ function move(dr,dc){const d=dc?'A':'D';if(cur.d!==d&&cells[cur.k][d]>=0){cur.d=
   let r=Math.floor(cur.k/W)+dr,c=cur.k%W+dc;while(r>=0&&r<H&&c>=0&&c<W){const k=r*W+c;if(cells[k]){select(k,d);return}r+=dr;c+=dc}}
 $('grid').addEventListener('click',e=>{const n=e.target.closest('.cell[data-k]');if(!n)return;const k=+n.dataset.k;
   if(solMode>=0){select(k,cur.d);return}
-  if(k===cur.k&&choose!==k){select(k,cur.d==='A'?'D':'A');return}
-  const c=cells[k];let d=c[cur.d]>=0?cur.d:(cur.d==='A'?'D':'A');
+  const c=cells[k];
+  // ein Wort gilt als erledigt, wenn es gelöst ist oder alle Felder schon fest (grün/aufgedeckt) sind
+  const wDone=wi=>wi<0||G.sw.includes(wi)||WORDS[wi].cells.every(locked);
+  if(k===cur.k&&choose!==k){const od=cur.d==='A'?'D':'A';
+    // nicht auf ein erledigtes Wort umschalten, wenn das aktuelle noch offen ist
+    if(c[od]>=0&&!(wDone(c[od])&&!wDone(c[cur.d])))select(k,od);else select(k,cur.d);return}
+  let d=c[cur.d]>=0?cur.d:(cur.d==='A'?'D':'A');
   if(c.A>=0&&c.D>=0){
     // Kreuzungsfeld: ungelöstes Wort bevorzugen; sind beide offen, Auswahl anzeigen
-    const sA=G.sw.includes(c.A),sD=G.sw.includes(c.D);
+    const sA=wDone(c.A),sD=wDone(c.D);
     if(sA!==sD)d=sA?'D':'A';
     if(flashT){clearTimeout(flashT);flashT=0;document.querySelector('.cluebar').dataset.kind=''}
     select(k,d);if(!sA&&!sD&&!G.done){choose=k;render()}
@@ -12750,7 +12763,7 @@ function solBonus(){const ks=solKeys();const pre=ks.filter(k=>G.L[k]).length;G.h
   G.solB=true;rescore();
   const r=evalWords(ks);persist();render();r.solved.forEach(sparkle);sfx('word');
   [...$('solrow').children].forEach((b,i)=>{b.classList.remove('win');void b.offsetWidth;b.style.animationDelay=i*45+'ms';b.classList.add('win')});
-  if(cells.every((c,k)=>!c||G.L[k]===c.ch)){checkDone(1200);return}
+  if(cells.every((c,k)=>!c||G.L[k]===c.ch)){checkDone(2000);return}
   status(G.honor?`✦ Ehrung! Lösungswort früh erraten (+${SOLBONUS}) – jetzt die restlichen Wörter`:`★ Lösungswort richtig! +${SOLBONUS} Punkte – jetzt die restlichen Wörter lösen`,'ok',3600)}
 function afterInput(r={solved:[],wrong:[]}){if(G.done)return;
   r.solved.forEach(sparkle);
@@ -12780,7 +12793,7 @@ const PRAISE=['Geschafft – nächstes Mal mit weniger Hilfe!','Geschafft!','Sta
 $('bShowRes').onclick=()=>{if(G&&G.done)result(starsFor(G.score,baseMax()))};$('bDoneMenu').onclick=()=>$('exit').click();
 function result(stars){
   const isLv=!!G.lv,last=G.lv===LEVELS;
-  $('mcard').innerHTML=`<div class="bigstars">${starHtml(stars)}</div><h2>${PRAISE[stars]}</h2>${G.honor?`<div class="honorbadge"><b>✦</b>Ehrung · Lösungswort früh erraten</div>`:''}
+  $('mcard').innerHTML=`<div class="bigstars">${bigStarHtml(stars)}</div><h2>${PRAISE[stars]}</h2>${G.honor?`<div class="honorbadge"><b>✦</b>Ehrung · Lösungswort früh erraten</div>`:''}
     <div class="pts">${G.score} von ${baseMax()+(P.sol?SOLBONUS:0)} Punkten${isLv?` · ${isTheme(G.cat)?catOf(G.cat)[2]+' · ':''}Level ${G.lv}`:''}${P.sol?`<br>Lösungswort-Bonus: ${G.solB?'+'+SOLBONUS:'verpasst'}`:''}</div>
     ${P.sol?`<div>Lösungswort: <span class="sw">${P.sol.word}</span></div>`:''}
     ${G.id==='D'?`<div class="pts">Tagesrätsel ${dayLabel(G.day)}${streakNow()?` · Serie: ${streakNow()} ${streakNow()===1?'Tag':'Tage'}`:''}</div>`:''}
@@ -12937,7 +12950,7 @@ applyTheme();renderLogo();show('home');
 }
 </script>
 
-<script>(function(){const BUILD='f3e5af29a5';
+<script>(function(){const BUILD='78d26d1f47';
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})}).catch(()=>{}));
 function check(){if(location.protocol!=='https:'&&location.hostname!=='localhost')return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();let seen='';try{seen=sessionStorage.getItem('kwr-upd')||''}catch(e){}if(v&&v!==BUILD&&seen!==v){try{sessionStorage.setItem('kwr-upd',v)}catch(e){}window.__updPending=true;const g=document.getElementById('game');if(!g||g.hidden)location.reload()}}).catch(()=>{})}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setTimeout(check,1500)})();</script>
