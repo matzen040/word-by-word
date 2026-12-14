@@ -47,7 +47,7 @@ html,body{margin:0}
 html{background:var(--bg)}
 body{background-color:var(--bg);background-image:linear-gradient(var(--gridl) 1px,transparent 1px),linear-gradient(90deg,var(--gridl) 1px,transparent 1px);background-size:22px 22px;color:var(--ink);font:15px/1.5 var(--fb);overflow-x:clip;-webkit-tap-highlight-color:transparent;transition:background-color .25s,color .25s}
 button{font:inherit;color:inherit}
-.wrap{max-width:640px;margin:0 auto;padding-block:max(12px,env(safe-area-inset-top,0px)) 32px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:640px;margin:0 auto;padding-block:calc(env(safe-area-inset-top,0px) + 14px) 32px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 h1{margin:0;font:400 clamp(44px,12vw,68px)/.85 var(--fv);letter-spacing:.01em}
 h2{margin:0;font:400 34px/1 var(--fv);letter-spacing:.02em}
 .meta{color:var(--mute);margin-top:6px;font-size:12.5px;line-height:1.4}
@@ -215,7 +215,7 @@ body.ingame.gdone .kbd,body.gdone #game .tools,body.gdone #gClear{display:none}
  .tools{margin-bottom:6px}.tools .btn{height:32px}
  .cluebar{height:70px;padding:4px;margin-bottom:6px}
  #game .gtop{margin-bottom:6px;padding-bottom:6px}#game .gtop .ib,#game .gtop .exit{height:36px}#game .gtop .ib{width:36px}
- #game.wrap{padding-top:max(8px,env(safe-area-inset-top,0px))}.cluebar .nav{width:36px}.cluebar .txt{font-size:14px}
+ #game.wrap{padding-top:calc(env(safe-area-inset-top,0px) + 12px)}.cluebar .nav{width:36px}.cluebar .txt{font-size:14px}
  body.ingame .kbd{display:grid;gap:5px}
  .kbd .r{display:grid;grid-template-columns:repeat(22,minmax(0,1fr));column-gap:5px}
  .kbd .r button{grid-column:span 2}
@@ -10590,7 +10590,7 @@ function render(){
   cells.forEach((c,k)=>{if(!c)return;const e=el(k);e.querySelector('.l').textContent=G.L[k];
     e.classList.toggle('word',wc.has(k));e.classList.toggle('cur',k===cur.k);e.classList.toggle('bad',bad.has(k));e.classList.toggle('good',G.ok.includes(k));e.classList.toggle('rev',G.rev.includes(k))});
   if(P.sol)P.sol.cells.forEach(([r,c],i)=>{const k=r*W+c,b=$('solrow').children[i],lk=locked(k);
-    b.querySelector('span').textContent=solMode>=0?solBuf[i]:G.L[k];b.classList.toggle('cur',i===solMode);b.classList.toggle('ok',lk);b.classList.toggle('tent',solMode<0&&!!G.L[k]&&!lk)});
+    b.querySelector('span').textContent=solMode>=0?solBuf[i]:lk?G.L[k]:'';b.classList.toggle('cur',i===solMode);b.classList.toggle('ok',lk)});
   $('solution').classList.toggle('active',solMode>=0);
   const w=WORDS[wi];
   const opt=d=>{const v=WORDS[cells[cur.k][d]];return`<button class="pick${cur.d===d?' on':''}" data-d="${d}"><b>${v.num} <span class="dir">${d==='A'?ARROW_A:ARROW_D}</span></b><span class="c">${esc(v.clue)}</span></button>`};
