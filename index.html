@@ -31,17 +31,17 @@
  --bad:#c42f1f;--good:#2c7a33;--gold:#bf8700;
  --kb:#d1d3d9;--key:#fff;--fkey:#abb0ba;--kshadow:#898a8d;--kink:#000;--fi:-apple-system,'SF Pro Text',system-ui,'Helvetica Neue',sans-serif;
  --fb:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;--fp:'Silkscreen','JetBrains Mono',ui-monospace,monospace;--fv:'VT323','JetBrains Mono',ui-monospace,monospace}
-/* Dunkel: Farbkarte von iOS (Hintergründe, Grautöne, Systemfarben Pink/Grün/Rot/Gelb) */
+/* Dunkel: warmes, helleres Schwarz mit Braunton (Espresso), cremefarbene Schrift */
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;
- --bg:#000;--paper:#1c1c1e;--ink:#fff;--mute:#8e8e93;--line:#48484a;--cline:#7c7c80;--soft:#2c2c2e;--gridl:rgba(255,255,255,.045);--dot:rgba(235,235,245,.28);
- --hl:#3a3a3c;--hi:#ff375f;--hiink:#fff;--sol:#371f25;--solring:#ff375f;--acc:#ff375f;
- --bad:#ff453a;--good:#30d158;--gold:#ffd60a;
- --kb:#2c2c2e;--key:#636366;--fkey:#3a3a3c;--kshadow:#000;--kink:#fff}}
+ --bg:#1e1915;--paper:#2a231e;--ink:#f1e8dc;--mute:#a8998a;--line:#6a5b4e;--cline:#86766a;--soft:#342b25;--gridl:rgba(241,232,220,.05);--dot:rgba(241,232,220,.32);
+ --hl:#43382f;--hi:#f1e8dc;--hiink:#1e1915;--sol:#3d262b;--solring:#ec6f93;--acc:#ec6f93;
+ --bad:#ff6f5e;--good:#86d68f;--gold:#f3c24f;
+ --kb:#2d2520;--key:#5f534a;--fkey:#40362f;--kshadow:#120e0b;--kink:#f7efe4}}
 :root[data-theme=dark]{color-scheme:dark;
- --bg:#000;--paper:#1c1c1e;--ink:#fff;--mute:#8e8e93;--line:#48484a;--cline:#7c7c80;--soft:#2c2c2e;--gridl:rgba(255,255,255,.045);--dot:rgba(235,235,245,.28);
- --hl:#3a3a3c;--hi:#ff375f;--hiink:#fff;--sol:#371f25;--solring:#ff375f;--acc:#ff375f;
- --bad:#ff453a;--good:#30d158;--gold:#ffd60a;
- --kb:#2c2c2e;--key:#636366;--fkey:#3a3a3c;--kshadow:#000;--kink:#fff}
+ --bg:#1e1915;--paper:#2a231e;--ink:#f1e8dc;--mute:#a8998a;--line:#6a5b4e;--cline:#86766a;--soft:#342b25;--gridl:rgba(241,232,220,.05);--dot:rgba(241,232,220,.32);
+ --hl:#43382f;--hi:#f1e8dc;--hiink:#1e1915;--sol:#3d262b;--solring:#ec6f93;--acc:#ec6f93;
+ --bad:#ff6f5e;--good:#86d68f;--gold:#f3c24f;
+ --kb:#2d2520;--key:#5f534a;--fkey:#40362f;--kshadow:#120e0b;--kink:#f7efe4}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{margin:0;overscroll-behavior:none}
@@ -10949,14 +10949,14 @@ const curTheme=()=>save.theme||(darkMQ.matches?'dark':'light');
 function applyTheme(){const t=curTheme();
   if(save.theme)document.documentElement.dataset.theme=save.theme;else delete document.documentElement.dataset.theme;
   document.querySelectorAll('.themeb').forEach(b=>{b.innerHTML=t==='dark'?IC_MOON:IC_SUN;b.setAttribute('aria-label',t==='dark'?'Dunkler Modus – tippen für hell':'Heller Modus – tippen für dunkel')});
-  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='dark'?'#000000':'#e6e1d5'}
+  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='dark'?'#1e1915':'#e6e1d5'}
 document.addEventListener('click',e=>{if(!e.target.closest('.themeb'))return;save.theme=curTheme()==='dark'?'light':'dark';persist();applyTheme();sfx('key')});
 darkMQ.addEventListener?.('change',applyTheme);
 applyTheme();renderLogo();show('home');
 }
 </script>
 
-<script>(function(){const BUILD='22f52fa663';
+<script>(function(){const BUILD='1587da585e';
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})}).catch(()=>{}));
 function check(){if(location.protocol!=='https:'&&location.hostname!=='localhost')return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();let seen='';try{seen=sessionStorage.getItem('kwr-upd')||''}catch(e){}if(v&&v!==BUILD&&seen!==v){try{sessionStorage.setItem('kwr-upd',v)}catch(e){}window.__updPending=true;const g=document.getElementById('game');if(!g||g.hidden)location.reload()}}).catch(()=>{})}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setTimeout(check,1500)})();</script>
