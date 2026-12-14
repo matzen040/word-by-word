@@ -13017,7 +13017,7 @@ function applyTheme(){const t=curTheme();
 document.addEventListener('click',e=>{if(!e.target.closest('.themeb'))return;save.theme=curTheme()==='dark'?'light':'dark';persist();applyTheme();sfx('key')});
 darkMQ.addEventListener?.('change',applyTheme);
 /* ---------- Online: Profil, Freunde (Code), Rangliste, Mitspielen (Gemeinsam/Duell) mit Chat – über Firebase ---------- */
-const FB_CFG=null,FB_URL='fb-13.5.0.js';
+const FB_CFG={"apiKey":"AIzaSyD6y7cUydMRhM_SIWhRD0rffIvWFyTYNjU","authDomain":"word-by-word-24e4b.firebaseapp.com","projectId":"word-by-word-24e4b","storageBucket":"word-by-word-24e4b.firebasestorage.app","messagingSenderId":"502047311580","appId":"1:502047311580:web:6ded28d4d48e79b0ab9619"},FB_URL='fb-13.5.0.js';
 const EMU=(()=>{try{return localStorage.getItem('kwr-emu')}catch(e){return null}})();
 const online=()=>!!(FB_CFG||EMU);
 const NET={ready:null,uid:null,db:null,F:null,room:null,rd:null,last:null,lastP:'',pT:0,msgs:[],read:0,unsub:[],invSeen:new Set(),curSent:-1,curT:0,leftSeen:false,nxSeen:''};
@@ -13333,7 +13333,7 @@ applyTheme();renderLogo();show('home');
 }
 </script>
 
-<script>(function(){const BUILD='b28fc5aaa5';
+<script>(function(){const BUILD='84bb8bce89';
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})}).catch(()=>{}));
 function check(){if(location.protocol!=='https:'&&location.hostname!=='localhost')return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();let seen='';try{seen=sessionStorage.getItem('kwr-upd')||''}catch(e){}if(v&&v!==BUILD&&seen!==v){try{sessionStorage.setItem('kwr-upd',v)}catch(e){}window.__updPending=true;const g=document.getElementById('game');if((!g||g.hidden)&&!(window.__mpBusy&&window.__mpBusy()))location.reload()}}).catch(()=>{})}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setTimeout(check,1500)})();</script>
