@@ -29,19 +29,19 @@
  --bg:#e6e1d5;--paper:#efebe1;--ink:#151412;--mute:#6b665c;--line:#151412;--cline:#151412;--soft:#d9d3c5;--gridl:rgba(21,20,18,.07);--dot:rgba(21,20,18,.55);
  --hl:#d5cdb9;--hi:#151412;--hiink:#efebe1;--sol:#ece0dc;--solring:#b0285f;--acc:#b0285f;
  --bad:#c42f1f;--good:#2c7a33;--gold:#bf8700;
- --kb:#d1d3d9;--key:#fff;--fkey:#abb0ba;--kshadow:#898a8d;--kink:#000;--fi:-apple-system,'SF Pro Text',system-ui,'Helvetica Neue',sans-serif;
+ --kb:#d3d5db;--key:#fff;--fkey:#fff;--kshadow:rgba(0,0,0,.18);--kink:#000;--kbline:rgba(0,0,0,.14);--fi:-apple-system,'SF Pro Text',system-ui,'Helvetica Neue',sans-serif;
  --fb:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;--fp:'Silkscreen','JetBrains Mono',ui-monospace,monospace;--fv:'VT323','JetBrains Mono',ui-monospace,monospace}
 /* Dunkel: warmes, helleres Schwarz mit Braunton (Espresso), cremefarbene Schrift */
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;
  --bg:#1e1915;--paper:#2a231e;--ink:#f1e8dc;--mute:#a8998a;--line:#6a5b4e;--cline:#86766a;--soft:#342b25;--gridl:rgba(241,232,220,.05);--dot:rgba(241,232,220,.32);
  --hl:#43382f;--hi:#f1e8dc;--hiink:#1e1915;--sol:#3d262b;--solring:#ec6f93;--acc:#ec6f93;
  --bad:#ff6f5e;--good:#86d68f;--gold:#f3c24f;
- --kb:#2d2520;--key:#5f534a;--fkey:#40362f;--kshadow:#120e0b;--kink:#f7efe4}}
+ --kb:#232323;--key:#474747;--fkey:#474747;--kshadow:transparent;--kink:#fff;--kbline:rgba(255,255,255,.32)}}
 :root[data-theme=dark]{color-scheme:dark;
  --bg:#1e1915;--paper:#2a231e;--ink:#f1e8dc;--mute:#a8998a;--line:#6a5b4e;--cline:#86766a;--soft:#342b25;--gridl:rgba(241,232,220,.05);--dot:rgba(241,232,220,.32);
  --hl:#43382f;--hi:#f1e8dc;--hiink:#1e1915;--sol:#3d262b;--solring:#ec6f93;--acc:#ec6f93;
  --bad:#ff6f5e;--good:#86d68f;--gold:#f3c24f;
- --kb:#2d2520;--key:#5f534a;--fkey:#40362f;--kshadow:#120e0b;--kink:#f7efe4}
+ --kb:#232323;--key:#474747;--fkey:#474747;--kshadow:transparent;--kink:#fff;--kbline:rgba(255,255,255,.32)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{margin:0;overscroll-behavior:none;touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -200,7 +200,7 @@ h2{margin:0;font:400 34px/1 var(--fv);letter-spacing:.02em}
 .hint{color:var(--mute);font-size:11.5px;line-height:1.45;margin-top:12px}
 .loading{padding:60px 0;text-align:center;color:var(--mute);font:400 13px/1 var(--fp);text-transform:uppercase}
 .kbd{display:none}
-.kpop{position:fixed;z-index:30;pointer-events:none;background:var(--key);color:var(--kink);border-radius:9px;font:400 34px/1 var(--fi);display:flex;align-items:flex-start;justify-content:center;padding-top:9px;box-shadow:0 0 0 .5px rgba(0,0,0,.15),0 3px 8px rgba(0,0,0,.28)}
+.kpop{text-transform:lowercase;position:fixed;z-index:30;pointer-events:none;background:var(--key);color:var(--kink);border-radius:9px;font:400 34px/1 var(--fi);display:flex;align-items:flex-start;justify-content:center;padding-top:9px;box-shadow:0 0 0 .5px rgba(0,0,0,.15),0 3px 8px rgba(0,0,0,.28)}
 .kpop::after{content:'';position:absolute;top:calc(100% - 2px);left:var(--sx);transform:translateX(-50%);width:var(--kw);height:var(--sh);background:inherit;border-radius:0 0 5px 5px}
 .kpop[hidden]{display:none}
 .donebar{display:none;gap:8px;grid-template-columns:1fr 1fr}
@@ -242,15 +242,22 @@ body.ingame.gdone .kbd .donebar{visibility:visible}
  body.ingame .kbd{display:grid;gap:5px;position:relative}
  .kbd .r{display:grid;grid-template-columns:repeat(22,minmax(0,1fr));column-gap:5px}
  .kbd .r button{grid-column:span 2}
- body.ingame .kbd{row-gap:10px}
- .kbd button{font:400 22.5px/1 var(--fi);height:42px;padding:0;border:0;border-radius:5px;background:var(--key);color:var(--kink);box-shadow:0 1px 0 var(--kshadow);touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;display:flex;align-items:center;justify-content:center}
+ body.ingame .kbd{row-gap:9px}
+ .kbd button{font:400 25px/1 var(--fi);height:41px;padding:0;border:0;border-radius:8.5px;background:var(--key);color:var(--kink);box-shadow:0 1px 0 var(--kshadow);touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;display:flex;align-items:center;justify-content:center}
+ .kbd button[data-c]:not(.fk){text-transform:lowercase;padding-bottom:3px}
  .kbd .fk{background:var(--fkey)}
- .kbd .fk:active{background:var(--key)}
+ .kbd button:active{filter:brightness(1.35)}
+ .kbd .r4 .ck{grid-column:1/span 6;font:500 16px/1 var(--fi)}
+ .kbd .r4 .sp{grid-column:7/span 10;font:400 14px/1 var(--fi);color:color-mix(in srgb,var(--kink) 55%,transparent)}
+ .kbd .r4 .rt{grid-column:17/span 6}
+ .kbd .r4 .ck.dim{color:color-mix(in srgb,var(--kink) 40%,transparent)}
  .kbd .fk svg{width:24px;height:20px}
  .kbd .r3 .fk{display:flex}
  .kbd .fk.l{grid-column:1/span 3}.kbd .fk.r{grid-column:20/span 3}
  .kbd .r3 .first{grid-column:5/span 2}
- body.ingame .dock{background:var(--kb)}
+ body.ingame .dock{background:var(--kb);border-radius:22px 22px 0 0;border-top:1px solid var(--kbline);box-shadow:inset 1px 0 0 var(--kbline),inset -1px 0 0 var(--kbline)}
+ #bCheck{display:none}
+ .tools{grid-template-columns:repeat(3,1fr)}
  .hint .desk{display:none}
 }
 @media(min-width:720px){.lvgrid{grid-template-columns:repeat(10,minmax(0,1fr))}.homebtns{grid-template-columns:1fr 1fr}#bDaily{grid-column:1/-1}}
@@ -282,17 +289,18 @@ body.ingame.gdone .kbd .donebar{visibility:visible}
  #game .dock .sbox{height:24px;font-size:14px}
  #game .gtop{padding-bottom:5px}
  #game .ginfo{font-size:10px;gap:2px}#game .ginfo .st{font-size:10.5px}
- #game .kbd button{height:30px;font-size:15px}
+ #game .kbd button{height:27px;font-size:16px;border-radius:7px}
  #game .sbox i{font-size:9px;left:2px;top:0}
  #game .pick{padding:2px 7px;font-size:12px;border-width:1.25px}
  #game .choose{gap:3px}
  #game .kbd .r{gap:3px}
- body.ingame #game .kbd{gap:5px;background:var(--kb);padding:5px;border-radius:8px}
+ body.ingame #game .kbd{gap:4px;background:var(--kb);padding:5px;border-radius:14px;border:1px solid var(--kbline)}
+ #game .kbd .r4 .ck{font-size:12px}#game .kbd .r4 .sp{font-size:11px}
  body.ingame #game .dock{background:transparent}
 }
 @media(pointer:coarse) and (orientation:landscape) and (max-height:330px){
  #game.wrap{row-gap:4px}
- #game .kbd button{height:27px;font-size:14px}
+ #game .kbd button{height:24px;font-size:15px}
  #game .dock .sbox{height:21px;font-size:13px}
  #game .cluebar{height:54px}
 }
@@ -10636,7 +10644,7 @@ function render(){
   else if(!flashT&&choose===cur.k&&cells[cur.k]&&cells[cur.k].A>=0&&cells[cur.k].D>=0)$('cur').innerHTML=`<div class="choose" role="group" aria-label="Richtung wählen">${opt('A')}${opt('D')}</div>`;
   else if(!flashT)$('cur').innerHTML=w?`<b>${w.num} <span class="dir" aria-label="${w.d==='A'?'waagerecht':'senkrecht'}">${w.d==='A'?ARROW_A:ARROW_D}</span></b>${esc(w.clue)} <span style="color:var(--mute)">(${w.a.length})</span>${w.um&&w.um.length?w.um.map(u=>` <span class="um">${u}</span>`).join(''):''}${G.tips.includes(wi)?`<span class="tip"><b>Tipp:</b> ${esc(w.tip)}</span>`:''}`:'';
   document.body.classList.toggle('gdone',!!G.done);
-  $('bCheck').classList.toggle('dim',!checkable());
+  $('bCheck').classList.toggle('dim',!checkable());const ck=document.querySelector('#kbd [data-c=CK]');if(ck)ck.classList.toggle('dim',!checkable());
   rescore();$('gscore').textContent=`${G.score} Punkte`;$('gstars').innerHTML=starHtml(starsFor(G.score,baseMax()));
 }
 const baseMax=()=>WORDS.length*WPTS;
@@ -10766,13 +10774,20 @@ addEventListener('keydown',e=>{
 // Eigene Handy-Tastatur im iPhone-Layout (deutsch, QWERTZ mit Ü, Ö, Ä)
 const rows=['QWERTZUIOPÜ','ASDFGHJKLÖÄ','YXCVBNM'];
 const IC_BACK='<svg viewBox="0 0 26 20" aria-hidden="true"><path d="M8.5 2H23a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8.5L1.5 10z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12.5 6.5l7 7m0-7l-7 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+const IC_PREV='<svg viewBox="0 0 24 20" aria-hidden="true"><path d="M21.5 10h-14m5-5.5L7 10l5.5 5.5M3 3.5v13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const IC_RET='<svg viewBox="0 0 26 20" aria-hidden="true"><path d="M22 3v7.5a2 2 0 0 1-2 2H5m4.5-5L4.5 12.5l5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const IC_TAB='<svg viewBox="0 0 24 20" aria-hidden="true"><path d="M2.5 10h14m-5-5.5 5.5 5.5-5.5 5.5M21 3.5v13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const key=(c,cls)=>`<button data-c="${UML[c]||c}" class="${[UML[c]?'uml':'',cls||''].join(' ').trim()}">${c}</button>`;
 $('kbd').innerHTML=rows.map((r,i)=>i<2?`<div class="r">${r.split('').map(c=>key(c)).join('')}</div>`:
-  `<div class="r r3"><button class="fk l" data-c="NX" aria-label="Nächste Frage">${IC_TAB}</button>${r.split('').map((c,j)=>key(c,j?'':'first')).join('')}<button class="fk r" data-c="BK" aria-label="Buchstaben löschen">${IC_BACK}</button></div>`).join('');
+  `<div class="r r3"><button class="fk l" data-c="PV" aria-label="Vorherige Frage">${IC_PREV}</button>${r.split('').map((c,j)=>key(c,j?'':'first')).join('')}<button class="fk r" data-c="BK" aria-label="Buchstaben löschen">${IC_BACK}</button></div>`).join('')+
+  // 4. Reihe wie bei iOS: statt „123“ Prüfen, Leertaste = Richtung wechseln, Return = nächste Frage
+  `<div class="r r4"><button class="fk ck" data-c="CK" aria-label="Prüfen (−3)">Prüfen</button><button class="fk sp" data-c="DIR" aria-label="Richtung wechseln">Richtung ↔ ↕</button><button class="fk rt" data-c="NX" aria-label="Nächste Frage">${IC_RET}</button></div>`;
 // Am Handy liegt die „Gelöst“-Leiste direkt über der Tastatur (gleiche Höhe -> kein Springen)
 if(matchMedia('(pointer:coarse)').matches)$('kbd').appendChild(document.querySelector('.donebar'));
-$('kbd').addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b||b.closest('.donebar'))return;e.preventDefault();const c=b.dataset.c;if(!b.classList.contains('fk'))keyPop(b);c==='BK'?back():c==='NX'?$('next').click():type(c)});
+$('kbd').addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b||b.closest('.donebar'))return;e.preventDefault();const c=b.dataset.c;if(!b.classList.contains('fk'))keyPop(b);
+  if(c==='BK')back();else if(c==='NX')$('next').click();else if(c==='PV')$('prev').click();else if(c==='CK')$('bCheck').click();
+  else if(c==='DIR'){if(!G||G.done||!cells[cur.k])return;sfx('key');const o=cur.d==='A'?'D':'A';if(cells[cur.k][o]>=0)select(cur.k,o)}
+  else type(c)});
 // iOS-Blase über der gedrückten Taste
 const kpop=document.createElement('div');kpop.className='kpop';kpop.hidden=true;kpop.setAttribute('aria-hidden','true');document.body.appendChild(kpop);let kpopT=0;
 function keyPop(b){const r=b.getBoundingClientRect();if(r.width<12)return;
@@ -10977,7 +10992,7 @@ applyTheme();renderLogo();show('home');
 }
 </script>
 
-<script>(function(){const BUILD='53660383dc';
+<script>(function(){const BUILD='236e4aea1f';
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})}).catch(()=>{}));
 function check(){if(location.protocol!=='https:'&&location.hostname!=='localhost')return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();let seen='';try{seen=sessionStorage.getItem('kwr-upd')||''}catch(e){}if(v&&v!==BUILD&&seen!==v){try{sessionStorage.setItem('kwr-upd',v)}catch(e){}window.__updPending=true;const g=document.getElementById('game');if(!g||g.hidden)location.reload()}}).catch(()=>{})}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setTimeout(check,1500)})();</script>
