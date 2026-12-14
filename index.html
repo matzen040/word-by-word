@@ -147,15 +147,15 @@ h2{margin:0;font:400 34px/1 var(--fv);letter-spacing:.02em}
 .cluebar[data-kind=bad]{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 11%,var(--paper))}
 .cluebar[data-kind] .txt{font-weight:700}
 .gridbox{--ar:1;position:relative;container-type:inline-size;width:100%;max-width:max(320px,calc((100svh - 420px) * var(--ar)));margin-inline:auto}
-.grid{display:grid;width:100%;aspect-ratio:var(--w)/var(--h);grid-template-columns:repeat(var(--w),minmax(0,1fr));user-select:none;-webkit-user-select:none;touch-action:manipulation}
-.cell{position:relative;outline:1.25px solid var(--cline);outline-offset:-.6px;background:var(--paper);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .1s}
+.grid{display:grid;width:100%;aspect-ratio:var(--w)/var(--h);grid-template-columns:repeat(var(--w),minmax(0,1fr));grid-template-rows:repeat(var(--h),minmax(0,1fr));user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.cell{position:relative;min-height:0;overflow:hidden;outline:1.25px solid var(--cline);outline-offset:-.6px;background:var(--paper);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .1s}
 .cell.x{outline:0;background:transparent;cursor:default}
 .cell.sol{background:var(--sol)}
 .cell.word{background:var(--hl)}
 .cell.cur{background:var(--hi)}
 .cell.cur .l,.cell.cur .n{color:var(--hiink)!important}
 .cell .n{position:absolute;left:.8cqw;top:.5cqw;font:400 max(9px,calc(100cqw/var(--w)*.34))/1 var(--fv);color:var(--mute)}
-.cell .l{font-size:calc(100cqw/var(--w)*.56);padding-top:8%;font-weight:800;line-height:1}
+.cell .l{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:calc(100cqw/var(--w)*.56);padding-top:8%;font-weight:800;line-height:1}
 .cell .s{position:absolute;right:.6cqw;bottom:.3cqw;font:400 max(9px,calc(100cqw/var(--w)*.3))/1 var(--fv);color:var(--acc)}
 .cell.sol::after{content:'';position:absolute;inset:2px;border:1.5px solid var(--acc);opacity:.75;pointer-events:none}
 .cell.bad .l{color:var(--bad)}
@@ -10961,7 +10961,7 @@ applyTheme();renderLogo();show('home');
 }
 </script>
 
-<script>(function(){const BUILD='579e04f379';
+<script>(function(){const BUILD='58f654b3a9';
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})}).catch(()=>{}));
 function check(){if(location.protocol!=='https:'&&location.hostname!=='localhost')return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();let seen='';try{seen=sessionStorage.getItem('kwr-upd')||''}catch(e){}if(v&&v!==BUILD&&seen!==v){try{sessionStorage.setItem('kwr-upd',v)}catch(e){}window.__updPending=true;const g=document.getElementById('game');if(!g||g.hidden)location.reload()}}).catch(()=>{})}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setTimeout(check,1500)})();</script>
