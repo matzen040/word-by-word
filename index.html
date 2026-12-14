@@ -292,7 +292,6 @@ body.ingame.gdone .kbd,body.gdone #game .tools,body.gdone #gClear{display:none}
     <button class="big primary" id="bDaily"><b>Tagesrätsel</b><i class="dst" id="dailySub"></i></button>
     <button class="big" id="bQuick"><b>Quick Play</b></button>
     <button class="big" id="bLevels"><b>Level</b></button>
-    <button class="big" id="bResume" hidden><b id="resumeT"></b></button>
   </div>
 </div>
 
@@ -10520,9 +10519,6 @@ function renderHome(){
   // nur die Sterne von heute (gold), keine graue Zusatzschrift
   $('dailySub').textContent=dr?'★'.repeat(dr.stars)+'☆'.repeat(3-dr.stars):'';
   $('bDaily').onclick=()=>startGame('D');
-  const g=save.games.Q;const b=$('bResume');
-  if(g&&!g.done){b.hidden=false;$('resumeT').textContent='Weiterspielen';b.onclick=()=>startGame('Q')}
-  else b.hidden=true;
   renderMusic();
 }
 const BANDS=[[1,10,'Leicht','Kurze Rätsel, bekannte Begriffe'],[11,25,'Mittel','Mehr Wörter, kniffligere Fragen'],[26,40,'Schwer','Große Rätsel, harte Brocken'],[41,50,'Experte','Nur für Rätselprofis']];
@@ -10535,7 +10531,11 @@ function renderLevels(){
 }
 $('lvList').addEventListener('click',e=>{const b=e.target.closest('.lv');if(!b||b.disabled)return;startGame('L'+b.dataset.lv)});
 $('bLevels').onclick=()=>show('levels');$('lvBack').onclick=()=>show('home');
-$('bQuick').onclick=()=>{delete save.games.Q;startGame('Q')};
+$('bQuick').onclick=()=>{const g=save.games.Q;
+  if(!g||g.done){delete save.games.Q;startGame('Q');return}
+  $('mcard').innerHTML=`<h2>Quick Play</h2><div class="mbtns"><button class="btn p" data-a="qcont">▶ Weiterspielen</button><button class="btn" data-a="quick">Neues Spiel</button><button class="btn" data-a="close">Zurück</button></div>`;
+  $('modal').dataset.kind='qmenu';$('modal').hidden=false;sfx('key')};
+$('modal').addEventListener('click',e=>{if(e.target===$('modal')&&$('modal').dataset.kind==='qmenu')$('modal').hidden=true});
 $('exit').onclick=()=>{persist();$('gPop').hidden=true;show(G&&G.lv?'levels':'home')};
 
 /* ---------- Spiel ---------- */
@@ -10809,7 +10809,8 @@ function result(stars){
     <div class="mbtns">${G.id==='D'?`<button class="btn p" data-a="share">Ergebnis teilen</button>`:isLv?(last?'':`<button class="btn p" data-a="next">Level ${G.lv+1}</button>`)+`<button class="btn" data-a="again">Nochmal spielen</button>`:`<button class="btn p" data-a="quick">Neues Rätsel</button>`}<button class="btn" data-a="view">Rätsel ansehen</button><button class="btn" data-a="menu">Menü</button></div>`;
   $('modal').hidden=false;
 }
-$('mcard').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;if(b.dataset.a==='share'){shareDaily(G.day);return}$('modal').hidden=true;const a=b.dataset.a;if(a==='view'){render();return}
+$('mcard').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;if(b.dataset.a==='share'){shareDaily(G.day);return}$('modal').hidden=true;$('modal').dataset.kind='';const a=b.dataset.a;if(a==='view'){render();return}
+  if(a==='close')return;if(a==='qcont'){startGame('Q');return}
   if(a==='next')startGame('L'+(G.lv+1));else if(a==='again'){delete save.games[G.id];startGame(G.id)}else if(a==='quick'){delete save.games.Q;startGame('Q')}else show(G.lv?'levels':'home')});
 
 // Alles löschen: zweimal tippen; grüne (richtige) und aufgedeckte Felder bleiben stehen
@@ -10952,7 +10953,7 @@ applyTheme();renderLogo();show('home');
 }
 </script>
 
-<script>(function(){const BUILD='82c1eb0231';
+<script>(function(){const BUILD='6c49031c7b';
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})}).catch(()=>{}));
 function check(){if(location.protocol!=='https:'&&location.hostname!=='localhost')return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();let seen='';try{seen=sessionStorage.getItem('kwr-upd')||''}catch(e){}if(v&&v!==BUILD&&seen!==v){try{sessionStorage.setItem('kwr-upd',v)}catch(e){}window.__updPending=true;const g=document.getElementById('game');if(!g||g.hidden)location.reload()}}).catch(()=>{})}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setTimeout(check,1500)})();</script>
