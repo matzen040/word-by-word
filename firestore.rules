@@ -1,0 +1,75 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function signed() { return request.auth != null; }
+    function me(u) { return signed() && request.auth.uid == u; }
+    function d() { return request.resource.data; }
+    function num(v, hi) { return v is int && v >= 0 && v <= hi; }
+
+    // Spielerprofil: lesen dürfen alle Angemeldeten (Rangliste), schreiben nur man selbst
+    match /users/{u} {
+      allow read: if signed();
+      allow create, update: if me(u)
+        && d().keys().hasOnly(['n','c','st','lv','h','ds','db','ls'])
+        && d().n is string && d().n.size() >= 1 && d().n.size() <= 16
+        && d().c is string && d().c.size() == 6
+        && num(d().st, 1500) && num(d().lv, 500) && num(d().h, 500)
+        && num(d().ds, 100000) && num(d().db, 1000);
+      allow delete: if me(u);
+
+      // Freunde: beide Seiten dürfen die Freundschaft anlegen oder lösen
+      match /fr/{f} {
+        allow read: if me(u);
+        allow create: if (me(u) || me(f)) && u != f && d().keys().hasOnly(['t']);
+        allow delete: if me(u) || me(f);
+      }
+      // Einladungen zum Mitspielen: nur von Freunden
+      match /inv/{r} {
+        allow read, delete: if me(u);
+        allow create: if signed() && d().f == request.auth.uid
+          && exists(/databases/$(db)/documents/users/$(u)/fr/$(request.auth.uid))
+          && d().keys().hasOnly(['f','n','m','t']) && d().n is string && d().n.size() <= 16;
+      }
+    }
+
+    // Freundescodes -> Spieler
+    match /codes/{c} {
+      allow read: if signed();
+      allow create: if signed() && d().u == request.auth.uid && c.size() == 6 && d().keys().hasOnly(['u']);
+    }
+
+    // Tagesrätsel-Rangliste
+    match /daily/{day}/s/{u} {
+      allow read: if signed();
+      allow create, update: if me(u) && d().keys().hasOnly(['n','s','st'])
+        && d().n is string && d().n.size() <= 16 && num(d().s, 1000) && num(d().st, 3);
+    }
+
+    // Spielräume (Gemeinsam lösen / Duell) mit Chat
+    match /rooms/{r} {
+      function mem() { return resource.data.mem; }
+      allow read: if signed();
+      allow create: if signed() && d().h == request.auth.uid && d().mem == [request.auth.uid]
+        && d().m in ['c','d'] && d().P is string && d().P.size() < 20000;
+      // Mitspieler ändern den Spielstand; Host, Modus und Rätsel bleiben fest
+      allow update: if signed() && (
+          (request.auth.uid in mem()
+            && d().h == resource.data.h && d().m == resource.data.m && d().P == resource.data.P
+            && d().mem == mem())
+          || (!(request.auth.uid in mem()) && mem().size() == 1
+            && d().mem == mem().concat([request.auth.uid])
+            && d().diff(resource.data).affectedKeys().hasOnly(['mem','pl','st']))
+        );
+      allow delete: if signed() && resource.data.h == request.auth.uid;
+
+      match /msgs/{m} {
+        function inRoom() { return request.auth.uid in get(/databases/$(db)/documents/rooms/$(r)).data.mem; }
+        allow read: if signed() && inRoom();
+        allow create: if signed() && inRoom() && d().u == request.auth.uid
+          && d().keys().hasOnly(['u','n','x','t'])
+          && d().x is string && d().x.size() >= 1 && d().x.size() <= 200
+          && d().n is string && d().n.size() <= 16;
+      }
+    }
+  }
+}

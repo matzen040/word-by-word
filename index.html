@@ -150,6 +150,7 @@ h2{margin:0;font:400 34px/1 var(--fv);letter-spacing:.02em}
 .ginfo b{font-weight:400;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .ginfo>span{display:flex;align-items:baseline;gap:6px}
 .ginfo .st{font:12px/1 var(--fb);letter-spacing:0}
+@media(max-width:340px){.ginfo{font-size:10px;letter-spacing:.02em}.ginfo>span{gap:3px;letter-spacing:0}.ginfo .st{font-size:10.5px}.gtop{gap:4px}}
 .score{font-variant-numeric:tabular-nums}
 .score.hit{animation:hit .5s}
 @keyframes hit{30%{color:var(--bad)}}
@@ -333,6 +334,57 @@ body.ingame.gdone .kbd .donebar{visibility:visible}
 #kbd .donebar .btn:active,.donebar .btn:active{background:var(--ink);color:var(--bg);filter:none}
 #kbd .donebar .btn.p:active{background:var(--soft);color:var(--ink)}
 body.ingame.gdone #dock{background:transparent;border-top-color:transparent;box-shadow:none}
+
+/* Online: Freunde, Rangliste, Mitspielen, Chat */
+.mpin{font:400 16px/1.2 var(--fb);height:42px;padding:0 12px;border:1.5px solid var(--line);border-radius:3px;background:var(--bg);color:var(--ink);width:100%;min-width:0;text-align:center;outline:none}
+.mpin:focus{border-color:var(--acc)}
+.mpme,.mpcode{display:flex;align-items:center;gap:8px;padding:6px 10px;border:1.5px dashed color-mix(in srgb,var(--ink) 40%,transparent);border-radius:3px;text-align:left}
+.mpme>div,.mpcode>div{flex:1;min-width:0;display:grid;gap:3px}
+.mpme span,.mpcode span{font:400 10px/1.2 var(--fp);text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+.mpme b,.mpcode b{font:400 26px/1 var(--fv);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mpcode b{letter-spacing:.14em;color:var(--acc)}
+.mpadd{display:flex;gap:6px}.mpadd .mpin{flex:1;width:auto;text-transform:uppercase;letter-spacing:.14em;text-align:left}.mpadd .btn{height:42px;flex:none}
+.btn.sm{height:32px;padding:0 9px;font-size:11px}.ib.sm{width:32px;height:32px;font-size:13px}
+.mplist{display:grid;align-content:start;max-height:min(38svh,300px);overflow-y:auto;overscroll-behavior:contain;text-align:left;border-top:2px dotted var(--dot)}
+.fr,.rk{display:flex;align-items:center;gap:8px;padding:7px 2px;border-bottom:1px dashed color-mix(in srgb,var(--ink) 18%,transparent)}
+.fr b,.rk b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:400 22px/1 var(--fv)}
+.fr .dot{width:8px;height:8px;flex:none;background:color-mix(in srgb,var(--mute) 45%,transparent)}.fr .dot.on{background:var(--good)}
+.fr .frst,.rk span{font:400 19px/1 var(--fv);color:var(--gold);flex:none}
+.rk i{font-style:normal;width:30px;flex:none;font:400 20px/1 var(--fv);color:var(--mute);text-align:right}
+.rk.me{background:var(--soft)}.rk.me b{color:var(--acc)}
+.rkgap{text-align:center;color:var(--mute);padding:2px}
+.mpempty{padding:12px 4px}
+.tabs{display:flex;border:1.5px solid var(--line);border-radius:3px;overflow:hidden}
+.tabs button{flex:1;height:34px;border:0;border-left:1.5px solid var(--line);background:var(--paper);font:700 11px/1 var(--fb);text-transform:uppercase;letter-spacing:.03em;cursor:pointer;color:var(--ink)}
+.tabs button:first-child{border-left:0}.tabs button.on{background:var(--ink);color:var(--bg)}
+.mpmode{display:grid;gap:8px}.mpmode .big{display:grid;gap:4px;text-align:left;padding:10px 12px;height:auto}
+.mpmode .big i{font:400 12px/1.35 var(--fb);font-style:normal;color:var(--mute);text-transform:none;letter-spacing:0}
+.btn.mpres{width:100%}
+.mpdots::after{content:'';display:inline-block;width:1.2em;text-align:left;animation:mpdots 1.2s steps(4) infinite}
+@keyframes mpdots{0%{content:''}25%{content:'.'}50%{content:'..'}75%{content:'...'}}
+#gChat{position:relative}#gChat svg{width:18px;height:18px;shape-rendering:crispEdges;fill:currentColor}
+#gChat .badge{position:absolute;top:-7px;right:-7px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:var(--acc);color:#fff;font:700 10.5px/18px var(--fb)}
+body.mp #game .gtop .themeb{display:none}
+.cell.pc::after{content:'';position:absolute;inset:1px;border:2.5px dashed var(--acc);pointer-events:none;z-index:2}
+.chat{position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100svh);z-index:25;background:var(--bg);display:flex;flex-direction:column;padding:max(8px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) 8px max(12px,env(safe-area-inset-left,0px));max-width:640px;margin:0 auto}
+.chead{display:flex;align-items:center;gap:8px;padding-bottom:8px;border-bottom:2px dotted var(--dot)}
+.chead b{flex:1;font:400 28px/1 var(--fv);text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cmsgs{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:6px;padding:10px 0}
+.cm{max-width:80%;padding:7px 10px;border:1.5px solid var(--line);border-radius:3px;background:var(--paper);font:400 15px/1.35 var(--fb);align-self:flex-start;overflow-wrap:anywhere;white-space:pre-wrap}
+.cm.me{align-self:flex-end;background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cm small{display:block;font:400 10px/1.3 var(--fp);text-transform:uppercase;letter-spacing:.05em;color:var(--acc)}
+.cempty{margin:auto;text-align:center}
+.cquick{display:flex;gap:6px;overflow-x:auto;padding:6px 0 8px;scrollbar-width:none;flex:none}.cquick::-webkit-scrollbar{display:none}
+.cquick button{flex:none;height:32px;padding:0 10px;border:1.5px solid var(--line);border-radius:3px;background:var(--paper);color:var(--ink);font:400 13px/1 var(--fb);cursor:pointer}
+.cquick button:active{background:var(--ink);color:var(--bg)}
+.cform{display:flex;gap:6px;flex:none;padding-bottom:env(safe-area-inset-bottom,0px)}
+.cform input{flex:1;min-width:0;font:400 16px/1.2 var(--fb);height:42px;padding:0 12px;border:1.5px solid var(--line);border-radius:3px;background:var(--paper);color:var(--ink);outline:none}
+.cform .btn{height:42px}
+.cbub{position:fixed;top:calc(env(safe-area-inset-top,0px) + 54px);left:50%;translate:-50% 0;z-index:22;max-width:min(90vw,420px);padding:8px 12px;background:var(--ink);color:var(--bg);font:400 14px/1.35 var(--fb);border-radius:3px;cursor:pointer;box-shadow:3px 3px 0 color-mix(in srgb,var(--ink) 30%,transparent);overflow-wrap:anywhere;animation:cbub .25s ease-out}
+.cbub b{color:color-mix(in srgb,var(--acc) 55%,var(--bg))}
+@keyframes cbub{from{opacity:0;translate:-50% -8px}}
+.mpban{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);left:50%;translate:-50% 0;z-index:30;width:min(94vw,440px);display:flex;align-items:center;gap:8px;padding:8px 8px 8px 12px;background:var(--paper);border:1.5px solid var(--line);outline:1.5px solid var(--line);outline-offset:3px;border-radius:2px;font:400 13px/1.35 var(--fb);animation:cbub .25s ease-out}
+.mpban span{flex:1;min-width:0}
 </style>
 </head>
 <body>
@@ -359,6 +411,7 @@ body.ingame.gdone #dock{background:transparent;border-top-color:transparent;box-
     <button class="exit" id="exit">‹ Menü</button>
     <div class="ginfo"><b id="glabel"></b><span><span class="score" id="gscore"></span> <span class="st" id="gstars"></span></span></div>
     <button class="ib" id="gClear" aria-label="Alle Eingaben löschen"><svg viewBox="0 0 16 16"><path d="M2.5 4h11M6 4V2.5h4V4M3.8 4l.8 9.5h6.8l.8-9.5M6.6 6.5v4.8M9.4 6.5v4.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg></button>
+    <button class="ib" id="gChat" aria-label="Chat" hidden></button>
     <button class="ib themeb" aria-label="Hell oder dunkel"></button>
     <button class="ib" id="gMore" aria-label="Ton und Musik" aria-expanded="false"><svg viewBox="0 0 16 16" aria-hidden="true"><g fill="currentColor"><rect x="1.5" y="6.5" width="3" height="3"/><rect x="6.5" y="6.5" width="3" height="3"/><rect x="11.5" y="6.5" width="3" height="3"/></g></svg></button>
     <div class="gpop" id="gPop" hidden>
@@ -381,7 +434,7 @@ body.ingame.gdone #dock{background:transparent;border-top-color:transparent;box-
   </div>
 </div>
 
-<div id="vhprobe" aria-hidden="true" style="position:fixed;left:0;top:0;width:1px;height:100svh;visibility:hidden;pointer-events:none"></div><div class="modal" id="modal" hidden><div class="mcard" id="mcard"></div></div>
+<div id="vhprobe" aria-hidden="true" style="position:fixed;left:0;top:0;width:1px;height:100svh;visibility:hidden;pointer-events:none"></div><div class="chat" id="chat" hidden><div class="chead"><b id="ctitle">Chat</b><button class="ib" id="cclose" aria-label="Chat schließen">✕</button></div><div class="cmsgs" id="cmsgs"></div><div class="cquick" id="cquick"><button>👋</button><button>👍</button><button>😂</button><button>🔥</button><button>Gut gemacht!</button><button>Welches Wort?</button><button>Ich hab’s!</button><button>GG</button></div><form class="cform" id="cform" autocomplete="off"><input id="cin" maxlength="200" enterkeyhint="send" placeholder="Nachricht …"><button class="btn p" type="submit">Senden</button></form></div><div class="cbub" id="cbub" hidden></div><div class="mpban" id="mpban" hidden></div><div class="modal" id="modal" hidden><div class="mcard" id="mcard"></div></div>
 
 <script>
 {
@@ -12336,7 +12389,7 @@ let save={levels:{},cats:{},games:{},music:false,seen:[]};
 try{const s=window.claude?.hot?.data||JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.levels)save=Object.assign(save,s)}catch(e){}
 if(!Array.isArray(save.seen))save.seen=[];
 if(!save.cats||typeof save.cats!=='object')save.cats={};
-const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(save))}catch(e){}};
+const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(save))}catch(e){};try{if(G&&G.mp)mpSync()}catch(e){}};
 window.claude?.hot?.snapshot?.(()=>save);
 const starsFor=(p,base)=>{const q=p/(base||1);return q>=.9?3:q>=.7?2:q>=.4?1:0};
 const starHtml=n=>'★'.repeat(n)+'<i>'+'★'.repeat(3-n)+'</i>';
@@ -12518,17 +12571,7 @@ $('bQuick').onclick=()=>{const g=save.games.Q;
 $('modal').addEventListener('click',e=>{if(e.target===$('modal')&&['qmenu','info'].includes($('modal').dataset.kind))$('modal').hidden=true});
 // Rangliste & Freunde: vorerst die eigenen Bestwerte; online vergleichen braucht einen Server
 function infoModal(html){$('mcard').innerHTML=html;$('modal').dataset.kind='info';$('modal').hidden=false;sfx('key')}
-$('bRank').onclick=()=>{const solved=CATS.reduce((s,[c])=>s+solvedCount(c),0),hon=CATS.reduce((s,[c])=>s+Object.values(lvStore(c)).filter(l=>l.honor).length,0);
-  const days=Object.keys(save.daily||{}).length,best=Math.max(0,...Object.values(save.daily||{}).map(d=>d.score||0));
-  const row=(t,v)=>`<div><span>${t}</span><b>${v}</b></div>`;
-  infoModal(`<h2>Rangliste</h2><div class="infotab">${row('Sterne',`${allStars()} / ${CATS.length*LEVELS*3}`)}${row('Level gelöst',`${solved} / ${CATS.length*LEVELS}`)}${row('Ehrungen ✦',hon)}${row('Tagesrätsel gespielt',days)}${row('Beste Tagesrätsel-Punkte',best)}${row('Serie',`${streakNow()} ${streakNow()===1?'Tag':'Tage'}`)}</div>
-    <div class="note">Deine Bestwerte. Die Online-Rangliste mit anderen Spielern kommt bald.</div><div class="mbtns"><button class="btn" data-a="close">Schließen</button></div>`)};
-$('bFriends').onclick=()=>{infoModal(`<h2>Freunde</h2><div class="note">Bald kannst du hier Freunde hinzufügen und eure Ergebnisse vergleichen. Bis dahin: lade sie einfach zum Mitspielen ein.</div>
-    <div class="mbtns"><button class="btn p" data-x="invite">Freunde einladen</button><button class="btn" data-a="close">Schließen</button></div>`)};
-$('mcard').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;
-  if(b.dataset.x==='invite'){const text=`Lust auf Kreuzworträtsel? Spiel mit mir Word by Word: ${PAGES_URL}`;
-    if(navigator.share)navigator.share({text}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(text).then(()=>toast('Link kopiert – jetzt einfügen und schicken'),()=>toast(text));else toast(text)}});
-$('exit').onclick=()=>{persist();$('gPop').hidden=true;show(G&&G.lv?'levels':'home')};
+$('exit').onclick=()=>{if(G&&G.mp){$('gPop').hidden=true;mpExit();return}persist();$('gPop').hidden=true;show(G&&G.lv?'levels':'home')};
 
 /* ---------- Spiel ---------- */
 let solBuf=null,solMode=-1,choose=-1,G=null,P=null,cells=[],W=0,H=0,WORDS=[],order=[],cur={k:0,d:'A'},bad=new Set(),jumpFrom=null,flashT=0;
@@ -12554,7 +12597,8 @@ function startGame(id){solMode=-1;P=null;if(flashT){clearTimeout(flashT);flashT=
   // angefangene Level aus einer älteren Version passen nicht mehr zum neuen Levelplan
   // ein gelöstes Tagesrätsel bleibt zum Ansehen stehen
   const lm=/^L([A-Z]?)(\d+)$/.exec(id),cat=lm?(lm[1]||'A'):'';
-  if(!g||(g.done&&id!=='D')||(g.lv&&g.pv!==(isTheme(cat)?CAT_V:PLAN_V))){
+  if(id==='M'&&!g)return;
+  if(!g||(g.done&&id!=='D'&&id!=='M')||(g.lv&&g.pv!==(isTheme(cat)?CAT_V:PLAN_V))){
     const lv=lm?+lm[2]:0;
     const day=id==='D'?dayKey():undefined;
     g={id,day,seed:lv?lv*7919+13:day?hashStr('kwr-tag-'+day):Math.floor(Math.random()*1e9),lv,cat,pv:isTheme(cat)?CAT_V:PLAN_V,L:null,rev:[],tips:[],pen:{},solPen:0,score:0,done:false};
@@ -12591,7 +12635,7 @@ function setupBoard(){requestAnimationFrame(()=>requestAnimationFrame(fitGrid));
   if(P.sol){$('solrow').style.setProperty('--n',P.sol.word.length);$('solrow').classList.toggle('long',P.sol.word.length>=12);$('solrow').innerHTML=P.sol.word.split('').map((_,i)=>`<div class="sbox"><i>${i+1}</i><span></span></div>`).join('')}
   $('glabel').textContent=G.lv?(isTheme(G.cat)?`${catOf(G.cat)[2]} · ${G.lv}`:`Level ${G.lv}`):G.id==='D'?`Tagesrätsel ${dayLabel(G.day).slice(0,6)}`:'Quick Play';
   const w0=WORDS[order[0]];cur={k:w0.cells.find(k=>!G.L[k])??w0.cells[0],d:w0.d};
-  render();persist();
+  render();persist();if(G.mp)mpAttach();
 }
 const el=k=>$('grid').children[k];
 const wordAt=(k,d)=>cells[k]?cells[k][d]:-1;
@@ -12612,6 +12656,7 @@ function render(){
   document.body.classList.toggle('gdone',!!G.done);
   $('bCheck').classList.toggle('dim',!checkable());const ck=document.querySelector('#kbd [data-c=CK]');if(ck)ck.classList.toggle('dim',!checkable());
   rescore();$('gscore').textContent=`${G.score} Punkte`;$('gstars').innerHTML=starHtml(starsFor(G.score,baseMax()));
+  if(G.mp)mpDecor();
 }
 const baseMax=()=>WORDS.length*WPTS;
 // angezeigte Punktzahl = was man noch erreichen kann (sinkt mit Hilfen, steigt mit Lösungswort-Bonus)
@@ -12636,7 +12681,7 @@ function checkDone(delay=1500){
   if(G.id==='D'){save.daily=save.daily||{};if(!save.daily[G.day])save.daily[G.day]={score:G.score,stars,max:baseMax()+(P.sol?SOLBONUS:0),honor:!!G.honor};
     const st=save.streak||{last:null,n:0};if(st.last!==G.day)save.streak={last:G.day,n:st.last===prevDay(G.day)?st.n+1:1}}
   if(G.lv){const st=lvStore(G.cat),old=st[G.lv]||{best:0,stars:0};st[G.lv]={best:Math.max(old.best,G.score),stars:Math.max(stars,old.stars),honor:!!(old.honor||G.honor)}}
-  persist();render();sfx('win');setTimeout(()=>result(stars),delay);
+  persist();mpDone(stars);render();sfx('win');setTimeout(()=>result(stars),delay);
 }
 // Feste Buchstaben: per Prüfen bestätigt, Teil eines gelösten Worts oder aufgedeckt
 const locked=k=>G.ok.includes(k)||G.rev.includes(k);
@@ -12730,7 +12775,7 @@ $('solrow').addEventListener('click',e=>{const b=e.target.closest('.sbox');if(!b
   choose=-1;jumpFrom=null;if(flashT){clearTimeout(flashT);flashT=0;document.querySelector('.cluebar').dataset.kind=''}sfx('key');render()});
 $('prev').onclick=()=>{jumpFrom=null;solMode=-1;nextWord(-1);render()};$('next').onclick=()=>{jumpFrom=null;solMode=-1;nextWord(1);render()};
 addEventListener('keydown',e=>{
-  if($('game').hidden||!P||!$('modal').hidden||e.ctrlKey||e.metaKey||e.altKey)return;
+  if($('game').hidden||!P||!$('modal').hidden||!$('chat').hidden||e.ctrlKey||e.metaKey||e.altKey||(e.target.closest&&e.target.closest('input,textarea')))return;
   const k=e.key;
   if(/^[a-zA-Z]$/.test(k)){type(k.toUpperCase());e.preventDefault()}
   else if(k==='ä'||k==='Ä'){type('AE');e.preventDefault()}else if(k==='ö'||k==='Ö'){type('OE');e.preventDefault()}
@@ -12810,7 +12855,7 @@ $('bWord').onclick=()=>{if(G.done)return;solMode=-1;const w=WORDS[curWord()];if(
 // Ergebnis
 const PRAISE=['Geschafft – nächstes Mal mit weniger Hilfe!','Geschafft!','Stark gerätselt!','Perfekt!'];
 $('bShowRes').onclick=()=>{if(G&&G.done)result(starsFor(G.score,baseMax()))};$('bDoneMenu').onclick=()=>$('exit').click();
-function result(stars){
+function result(stars){if(G.mp){mpResult(stars);return}
   const isLv=!!G.lv,last=G.lv===LEVELS;
   $('mcard').innerHTML=`<div class="bigstars">${bigStarHtml(stars)}</div><h2>${PRAISE[stars]}</h2>${G.honor?`<div class="honorbadge"><b>✦</b>Ehrung · Lösungswort früh erraten</div>`:''}
     <div class="pts">${G.score} von ${baseMax()+(P.sol?SOLBONUS:0)} Punkten${isLv?` · ${isTheme(G.cat)?catOf(G.cat)[2]+' · ':''}Level ${G.lv}`:''}${P.sol?`<br>Lösungswort-Bonus: ${G.solB?'+'+SOLBONUS:'verpasst'}`:''}</div>
@@ -12965,11 +13010,297 @@ function applyTheme(){const t=curTheme();
   const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='dark'?'#1e1915':'#e6e1d5'}
 document.addEventListener('click',e=>{if(!e.target.closest('.themeb'))return;save.theme=curTheme()==='dark'?'light':'dark';persist();applyTheme();sfx('key')});
 darkMQ.addEventListener?.('change',applyTheme);
+/* ---------- Online: Profil, Freunde (Code), Rangliste, Mitspielen (Gemeinsam/Duell) mit Chat – über Firebase ---------- */
+const FB_CFG=null,FB_URL='fb-13.5.0.js';
+const EMU=(()=>{try{return localStorage.getItem('kwr-emu')}catch(e){return null}})();
+const online=()=>!!(FB_CFG||EMU);
+const NET={ready:null,uid:null,db:null,F:null,room:null,rd:null,last:null,lastP:'',pT:0,msgs:[],read:0,unsub:[],invSeen:new Set(),curSent:-1,curT:0,leftSeen:false,nxSeen:''};
+const CODE_AB='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const IC_CHAT='<svg viewBox="0 0 12 12" aria-hidden="true"><path fill-rule="evenodd" d="M1 1h10v1h1v6h-1v1H6v1H5v1H4v1H3V9H1V8H0V2h1zm2 3v2h2V4zm4 0v2h2V4z"/></svg>';
+function fbScript(){return window.FB?Promise.resolve():new Promise((res,rej)=>{const s=document.createElement('script');s.src=FB_URL;s.onload=()=>res();s.onerror=()=>{s.remove();rej(new Error('load'))};document.head.appendChild(s)})}
+function net(){if(!online())return Promise.reject(new Error('cfg'));if(NET.ready)return NET.ready;
+  NET.ready=(async()=>{await fbScript();const F=window.FB;NET.F=F;
+    const app=F.initializeApp(EMU?{apiKey:'demo-key',projectId:'demo-wbw',authDomain:'demo-wbw.firebaseapp.com'}:FB_CFG);
+    const auth=F.initializeAuth(app,{persistence:[F.indexedDBLocalPersistence,F.browserLocalPersistence]});
+    const db=F.initializeFirestore(app,{});
+    if(EMU){F.connectAuthEmulator(auth,`http://${EMU}:9099`,{disableWarnings:true});F.connectFirestoreEmulator(db,EMU,8080)}
+    let u=await new Promise(r=>{const un=F.onAuthStateChanged(auth,x=>{un();r(x)})});
+    if(!u)u=(await F.signInAnonymously(auth)).user;
+    NET.uid=u.uid;NET.db=db;return NET})();
+  NET.ready.catch(()=>{NET.ready=null});return NET.ready}
+const fD=(...p)=>NET.F.doc(NET.db,...p),fC=(...p)=>NET.F.collection(NET.db,...p);
+const myName=()=>save.prof?save.prof.n:'';
+function netErr(e){console.warn(e);toast(e&&e.message==='cfg'?'Online-Funktionen werden gerade eingerichtet – bald geht’s los.':'Keine Verbindung – bitte prüfe dein Internet.')}
+function myStats(){const solved=CATS.reduce((s,[c])=>s+solvedCount(c),0),hon=CATS.reduce((s,[c])=>s+Object.values(lvStore(c)).filter(l=>l.honor).length,0);
+  const best=Math.max(0,...Object.values(save.daily||{}).map(d=>d.score||0));const cl=(v,h)=>Math.max(0,Math.min(h,Math.round(v)||0));
+  return{st:cl(allStars(),1500),lv:cl(solved,500),h:cl(hon,500),ds:cl(streakNow(),100000),db:cl(best,1000)}}
+function pushStats(){if(!save.prof||!online())return;net().then(()=>{const p=save.prof;if(p.u!==NET.uid)return;
+  return NET.F.setDoc(fD('users',NET.uid),{n:p.n,c:p.c,...myStats(),ls:NET.F.serverTimestamp()})}).catch(e=>console.warn(e))}
+function modalHtml(html,kind){$('mcard').innerHTML=html;$('modal').dataset.kind=kind||'info';$('modal').hidden=false}
+const loadingModal=t=>modalHtml(`<h2>${t||'Verbinde …'}</h2><div class="note mpdots">Einen Moment</div>`,'busy');
+const cleanName=s=>String(s||'').replace(/\s+/g,' ').trim().slice(0,16);
+
+// Spielername abfragen (einmalig), dann Profil + Freundescode anlegen
+function askName(title){return new Promise(res=>{NET.nameRes=res;
+  modalHtml(`<h2>${title||'Dein Spielername'}</h2><div class="note">So sehen dich deine Freunde und die Rangliste.</div>
+    <input class="mpin" id="mpNameIn" maxlength="16" autocomplete="nickname" enterkeyhint="done" placeholder="Name" value="${esc(myName())}">
+    <div class="mbtns"><button class="btn p" data-x="nameok">Weiter</button><button class="btn" data-x="namecancel">Abbrechen</button></div>`,'mpname');
+  setTimeout(()=>{const i=$('mpNameIn');if(i){i.focus();i.addEventListener('keydown',e=>{if(e.key==='Enter')MPX.nameok()})}},60)})}
+async function ensureProfile(){await net();
+  if(save.prof&&save.prof.u===NET.uid){afterLogin();return save.prof}
+  const s=await NET.F.getDoc(fD('users',NET.uid));
+  if(s.exists()){const d=s.data();save.prof={u:NET.uid,n:d.n,c:d.c};persist();afterLogin();return save.prof}
+  const n=await askName();if(!n)throw new Error('abort');
+  loadingModal('Profil wird angelegt …');
+  let c='';for(let i=0;i<8&&!c;i++){const t=Array.from({length:6},()=>CODE_AB[Math.floor(Math.random()*CODE_AB.length)]).join('');
+    try{await NET.F.setDoc(fD('codes',t),{u:NET.uid});c=t}catch(e){if(i===7)throw e}}
+  save.prof={u:NET.uid,n,c};persist();
+  await NET.F.setDoc(fD('users',NET.uid),{n,c,...myStats(),ls:NET.F.serverTimestamp()});
+  afterLogin();return save.prof}
+
+// ---------- Freunde ----------
+async function loadFriends(){const s=await NET.F.getDocs(fC('users',NET.uid,'fr'));const ids=s.docs.map(d=>d.id);const out=[];
+  for(let i=0;i<ids.length;i+=30){const q=await NET.F.getDocs(NET.F.query(fC('users'),NET.F.where(NET.F.documentId(),'in',ids.slice(i,i+30))));
+    q.forEach(d=>out.push({u:d.id,...d.data()}))}
+  NET.friends=out;return out}
+const isOn=f=>f.ls&&f.ls.toMillis&&Date.now()-f.ls.toMillis()<4*60e3;
+async function openFriends(){if(!online()){infoModal(`<h2>Freunde</h2><div class="note">Bald kannst du hier Freunde hinzufügen und eure Ergebnisse vergleichen.</div><div class="mbtns"><button class="btn p" data-x="invite">Freunde einladen</button><button class="btn" data-a="close">Schließen</button></div>`);return}
+  sfx('key');loadingModal();
+  try{await ensureProfile();const fr=await loadFriends();renderFriends(fr)}catch(e){if(e.message==='abort'){$('modal').hidden=true;return}$('modal').hidden=true;netErr(e)}}
+function renderFriends(fr){const p=save.prof,g=save.games.M;
+  fr=[...fr].sort((a,b)=>(isOn(b)-isOn(a))||a.n.localeCompare(b.n));
+  modalHtml(`<h2>Freunde</h2>
+    <div class="mpme"><div><span>Du spielst als</span><b>${esc(p.n)}</b></div><button class="btn sm" data-x="rename">Ändern</button></div>
+    <div class="mpcode"><div><span>Dein Freundescode</span><b>${p.c}</b></div><button class="btn sm" data-x="sharecode">Teilen</button></div>
+    <div class="mpadd"><input class="mpin" id="mpCodeIn" maxlength="6" autocapitalize="characters" autocomplete="off" spellcheck="false" enterkeyhint="go" placeholder="Code eingeben"><button class="btn p" data-x="addfr">Hinzufügen</button></div>
+    ${g&&!g.done&&g.mp?`<button class="btn p mpres" data-x="resume">▶ Spiel mit ${esc(g.mp.on)} fortsetzen</button>`:''}
+    <div class="mplist">${fr.length?fr.map(f=>`<div class="fr"><i class="dot${isOn(f)?' on':''}" title="${isOn(f)?'online':'offline'}"></i><b>${esc(f.n)}</b><span class="frst">★ ${f.st||0}</span><button class="btn p sm" data-x="play" data-u="${f.u}">Spielen</button><button class="ib sm" data-x="unfr" data-u="${f.u}" aria-label="${esc(f.n)} entfernen">✕</button></div>`).join(''):'<div class="note mpempty">Noch keine Freunde. Schick deinen Code oder gib den Code eines Freundes ein.</div>'}</div>
+    <div class="mbtns"><button class="btn" data-x="linkgame">Spiel per Link</button><button class="btn" data-a="close">Schließen</button></div>`,'info');
+  const i=$('mpCodeIn');i.addEventListener('input',()=>{i.value=i.value.toUpperCase().replace(/[^A-Z0-9]/g,'')});i.addEventListener('keydown',e=>{if(e.key==='Enter')MPX.addfr()})}
+async function addFriend(code){code=(code||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+  if(code.length!==6){toast('Ein Code hat 6 Zeichen');return}
+  if(code===save.prof.c){toast('Das ist dein eigener Code 🙂');return}
+  try{const s=await NET.F.getDoc(fD('codes',code));if(!s.exists()){toast('Diesen Code gibt es nicht');return}
+    const f=s.data().u;if((NET.friends||[]).some(x=>x.u===f)){toast('Ihr seid schon befreundet');return}
+    const b=NET.F.writeBatch(NET.db),t=NET.F.serverTimestamp();b.set(fD('users',NET.uid,'fr',f),{t});b.set(fD('users',f,'fr',NET.uid),{t});await b.commit();
+    sfx('word');const fr=await loadFriends();renderFriends(fr);const nf=fr.find(x=>x.u===f);toast(`${nf?nf.n:'Freund'} ist jetzt dein Freund!`)}
+  catch(e){netErr(e)}}
+
+// ---------- Rangliste ----------
+function localStatsHtml(){const s=myStats(),days=Object.keys(save.daily||{}).length;const row=(t,v)=>`<div><span>${t}</span><b>${v}</b></div>`;
+  return`<div class="infotab">${row('Sterne',`${allStars()} / ${CATS.length*LEVELS*3}`)}${row('Level gelöst',`${s.lv} / ${CATS.length*LEVELS}`)}${row('Ehrungen ✦',s.h)}${row('Tagesrätsel gespielt',days)}${row('Beste Tagesrätsel-Punkte',s.db)}${row('Serie',`${streakNow()} ${streakNow()===1?'Tag':'Tage'}`)}</div>`}
+async function openRank(tab){if(!online()){infoModal(`<h2>Rangliste</h2>${localStatsHtml()}<div class="note">Deine Bestwerte. Die Online-Rangliste kommt bald.</div><div class="mbtns"><button class="btn" data-a="close">Schließen</button></div>`);return}
+  sfx('key');loadingModal();
+  try{await ensureProfile();pushStats();await renderRank(tab||(NET.friends&&NET.friends.length?'f':'a'))}catch(e){$('modal').hidden=true;if(e.message!=='abort')netErr(e)}}
+async function renderRank(t){NET.rkTab=t;const T=[['f','Freunde'],['a','Alle'],['d','Heute'],['m','Ich']];
+  const shell=body=>modalHtml(`<h2>Rangliste</h2><div class="tabs">${T.map(([k,n])=>`<button data-x="rk" data-t="${k}" class="${k===t?'on':''}">${n}</button>`).join('')}</div>${body}<div class="mbtns"><button class="btn" data-a="close">Schließen</button></div>`,'info');
+  if(t==='m'){shell(localStatsHtml());return}
+  shell('<div class="mplist rklist"><div class="note mpdots">Lädt</div></div>');
+  const row=(i,n,v,me)=>`<div class="rk${me?' me':''}"><i>${i}</i><b>${esc(n)}</b><span>${v}</span></div>`;let html='',note='';
+  try{const mine=myStats();
+    if(t==='f'){const fr=NET.friends||await loadFriends();const all=[...fr.map(f=>({u:f.u,n:f.n,st:f.st||0})),{u:NET.uid,n:myName(),st:mine.st}].sort((a,b)=>b.st-a.st);
+      html=all.map((x,i)=>row(i+1,x.n,'★ '+x.st,x.u===NET.uid)).join('');if(!fr.length)note='Füge Freunde mit ihrem Code hinzu (Freunde-Knopf auf dem Startbildschirm), dann siehst du sie hier.'}
+    else if(t==='a'){const q=await NET.F.getDocs(NET.F.query(fC('users'),NET.F.orderBy('st','desc'),NET.F.limit(50)));const L=q.docs.map(d=>({u:d.id,...d.data()}));
+      html=L.map((x,i)=>row(i+1,x.n,'★ '+(x.st||0),x.u===NET.uid)).join('');
+      if(!L.some(x=>x.u===NET.uid)){const c=await NET.F.getCountFromServer(NET.F.query(fC('users'),NET.F.where('st','>',mine.st)));html+=`<div class="rkgap">…</div>`+row(c.data().count+1,myName(),'★ '+mine.st,true)}}
+    else{const q=await NET.F.getDocs(NET.F.query(fC('daily',dayKey(),'s'),NET.F.orderBy('s','desc'),NET.F.limit(50)));const L=q.docs.map(d=>({u:d.id,...d.data()}));
+      html=L.map((x,i)=>row(i+1,x.n,x.s+' P',x.u===NET.uid)).join('');if(!L.some(x=>x.u===NET.uid))note='Spiel das Tagesrätsel von heute, um hier aufzutauchen.'}
+  }catch(e){console.warn(e);html='';note='Keine Verbindung – bitte später nochmal versuchen.'}
+  if(NET.rkTab!==t||$('modal').hidden)return;
+  const box=document.querySelector('.rklist');if(box)box.outerHTML=`<div class="mplist rklist">${html||'<div class="note mpempty">Noch keine Einträge.</div>'}</div>${note?`<div class="note">${note}</div>`:''}`}
+
+// ---------- Mitspielen: Räume ----------
+function modeChooser(to,toName){modalHtml(`<h2>${to?'Mit '+esc(toName)+' spielen':'Spiel per Link'}</h2>
+  <div class="mpmode"><button class="big" data-x="mk" data-m="c" data-u="${to||''}"><b>Gemeinsam lösen</b><i>Ein Rätsel, ihr füllt es zusammen aus – Buchstaben erscheinen live beim anderen.</i></button>
+  <button class="big" data-x="mk" data-m="d" data-u="${to||''}"><b>Duell</b><i>Dasselbe Rätsel für beide. Mehr Punkte gewinnt, bei Gleichstand der Schnellere.</i></button></div>
+  <div class="mbtns"><button class="btn" data-a="close">Abbrechen</button></div>`,'info')}
+const roomLink=rid=>`${PAGES_URL}?r=${rid}`;
+function shareRoom(rid,m){const text=`${myName()} fordert dich bei Word by Word heraus: ${m==='d'?'Duell':'gemeinsam rätseln'}! ${roomLink(rid)}`;
+  if(navigator.share)navigator.share({text}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(text).then(()=>toast('Link kopiert – jetzt einfügen und schicken'),()=>toast(text));else toast(text)}
+async function createRoom(m,to){try{await ensureProfile()}catch(e){if(e.message!=='abort')netErr(e);return}
+  loadingModal('Rätsel wird gebaut …');await new Promise(r=>setTimeout(r,30));
+  try{const cfg={count:12+Math.floor(Math.random()*5),mix:[.35,.5,.15],size:13};
+    const Pz=buildPuzzle(Math.floor(Math.random()*1e9),cfg,{bank:quickBank(cfg)});
+    const ref=NET.F.doc(fC('rooms')),F=NET.F;
+    await F.setDoc(ref,{h:NET.uid,m,mem:[NET.uid],pl:{[NET.uid]:myName()},P:JSON.stringify(toCompact(Pz)),st:'w',t:F.serverTimestamp(),L:{},ok:[],rev:[],sw:[],tips:[],pen:{},sp:0,sb:false,hon:false,cur:{},p:{},left:{}});
+    const toName=to?((NET.friends||[]).find(f=>f.u===to)||{}).n:'';
+    if(to)await F.setDoc(fD('users',to,'inv',ref.id),{f:NET.uid,n:myName(),m,t:F.serverTimestamp()});
+    waitRoom(ref.id,m,toName)}catch(e){$('modal').hidden=true;netErr(e)}}
+function waitRoom(rid,m,toName){
+  modalHtml(`<h2>${m==='d'?'Duell':'Gemeinsam lösen'}</h2><div class="note mpdots">${toName?`Warte auf ${esc(toName)}`:'Warte auf Mitspieler'}</div>
+    <div class="note">${toName?`${esc(toName)} bekommt deine Einladung, sobald die App offen ist. Du kannst auch einen Link schicken.`:'Schick den Link an jemanden – sobald er ihn öffnet, geht’s los.'}</div>
+    <div class="mbtns"><button class="btn p" data-x="sharelink" data-r="${rid}" data-m="${m}">Link schicken</button><button class="btn" data-x="cancelwait" data-r="${rid}">Abbrechen</button></div>`,'mpwait');
+  if(!toName)shareRoom(rid,m);
+  NET.waitUn&&NET.waitUn();
+  NET.waitUn=NET.F.onSnapshot(fD('rooms',rid),s=>{if(!s.exists()){NET.waitUn();NET.waitUn=null;return}const d=s.data();
+    if(d.mem.length>=2){NET.waitUn();NET.waitUn=null;$('modal').hidden=true;startMP(rid,d)}},e=>console.warn(e))}
+async function joinRoom(rid){try{await ensureProfile()}catch(e){if(e.message!=='abort')netErr(e);return}
+  loadingModal('Spiel wird geöffnet …');
+  try{const F=NET.F,ref=fD('rooms',rid),s=await F.getDoc(ref);
+    F.deleteDoc(fD('users',NET.uid,'inv',rid)).catch(()=>{});
+    if(!s.exists()){$('modal').hidden=true;toast('Dieses Spiel gibt es nicht mehr');return}
+    let d=s.data();
+    if(!d.mem.includes(NET.uid)){if(d.mem.length>=2){$('modal').hidden=true;toast('Das Spiel ist schon voll');return}
+      const mem=[...d.mem,NET.uid];await F.updateDoc(ref,{mem,['pl.'+NET.uid]:myName(),st:'p'});d={...d,mem,pl:{...d.pl,[NET.uid]:myName()},st:'p'}}
+    $('modal').hidden=true;startMP(rid,d)}catch(e){$('modal').hidden=true;netErr(e)}}
+function startMP(rid,d){const Pc=JSON.parse(d.P);if(!fromCompact(Pc)){toast('Bitte die App neu öffnen (Update nötig), dann nochmal versuchen');return}
+  const o=d.mem.find(x=>x!==NET.uid)||'';
+  const old=save.games.M;
+  if(!(old&&old.mp&&old.mp.rid===rid))save.games.M={id:'M',mp:{rid,m:d.m,o,on:(d.pl||{})[o]||'Mitspieler',t0:Date.now()},P:Pc,L:null,rev:[],tips:[],pen:{},solPen:0,score:0,done:false,seed:0};
+  persist();sfx('ok');startGame('M')}
+// Nach dem Aufbau des Gitters: Raum und Chat live mithören
+function mpAttach(){const mp=G.mp;document.body.classList.add('mp');$('gChat').hidden=false;mpLabel();
+  if(NET.room===mp.rid)return;mpDetach();NET.room=mp.rid;NET.last=null;NET.lastP='';NET.msgs=[];NET.msgInit=false;NET.read=+(mp.read||0);NET.leftSeen=false;NET.nxSeen='';renderChat();
+  net().then(()=>{if(NET.room!==mp.rid)return;const F=NET.F;
+    NET.unsub.push(F.onSnapshot(fD('rooms',mp.rid),{includeMetadataChanges:true},s=>{if(NET.room!==mp.rid||!G||G.mp!==mp)return;
+      if(!s.exists()){toast('Das Spiel wurde beendet');return}const d=s.data();NET.rd=d;
+      if(d.pl&&mp.o&&d.pl[mp.o])mp.on=d.pl[mp.o];
+      if(mp.m==='c'&&!s.metadata.hasPendingWrites)mpApply(d);
+      if(d.left&&d.left[mp.o]&&!NET.leftSeen){NET.leftSeen=true;if(!G.done)toast(mp.m==='d'?`${mp.on} hat aufgegeben – du gewinnst!`:`${mp.on} hat das Spiel verlassen`)}
+      if(d.nx&&d.nx!==NET.nxSeen&&d.nxb!==NET.uid){NET.nxSeen=d.nx;mpBanner(`<b>${esc(mp.on)}</b> will nochmal spielen`,'Los!',()=>{mpCleanup();joinRoom(d.nx)})}
+      mpLabel();mpDecor();if(mp.m==='d'&&$('modal').dataset.kind==='mpres'&&!$('modal').hidden&&G.done)mpResult(starsFor(G.score,baseMax()))},e=>console.warn(e)));
+    NET.unsub.push(F.onSnapshot(F.query(fC('rooms',mp.rid,'msgs'),F.orderBy('t'),F.limitToLast(80)),s=>{if(NET.room!==mp.rid)return;
+      const first=!NET.msgInit,fresh=s.docChanges().filter(c=>c.type==='added').map(c=>c.doc.data({serverTimestamps:'estimate'}));NET.msgInit=true;
+      NET.msgs=s.docs.map(x=>x.data({serverTimestamps:'estimate'}));
+      if(!first)fresh.filter(m=>m.u!==NET.uid).forEach(m=>{if($('chat').hidden){chatBubble(m);sfx('ok')}});
+      if(!$('chat').hidden)NET.read=NET.msgs.length;renderChat()},e=>console.warn(e)));
+    mpSync(true)}).catch(netErr)}
+function mpDetach(){NET.unsub.forEach(u=>{try{u()}catch(e){}});NET.unsub=[];NET.room=null;NET.rd=null}
+function mpCleanup(){mpDetach();document.body.classList.remove('mp');$('gChat').hidden=true;$('chat').hidden=true;$('cbub').hidden=true}
+const mpState=()=>({L:G.L.slice(),ok:G.ok.slice(),rev:G.rev.slice(),sw:G.sw.slice(),tips:G.tips.slice(),pen:{...G.pen},sp:G.solPen||0,sb:!!G.solB,hon:!!G.honor});
+// Gemeinsam lösen: Stand vom Server übernehmen (gelöste Wörter des anderen funkeln)
+function mpApply(d){if(!P||!G||G.done&&NET.last)return;const prev=new Set(G.sw);
+  const L=Array(W*H).fill('');for(const[kk,v]of Object.entries(d.L||{})){const k=+kk.slice(1);if(cells[k])L[k]=v||''}
+  L.forEach((x,k)=>{if(x!==G.L[k])bad.delete(k)});
+  G.L=L;G.ok=[...new Set(d.ok||[])];G.rev=[...new Set(d.rev||[])];G.sw=[...new Set(d.sw||[])];G.tips=[...new Set(d.tips||[])];
+  G.pen={};for(const[w,n]of Object.entries(d.pen||{}))G.pen[+w.slice(1)]=n;G.solPen=d.sp||0;G.solB=!!d.sb;G.honor=!!d.hon;
+  const first=!NET.last;NET.last=mpState();
+  try{localStorage.setItem(KEY,JSON.stringify(save))}catch(e){}
+  render();if(!first){const nw=G.sw.filter(w=>!prev.has(w));if(nw.length){nw.forEach(sparkle);sfx('word')}}
+  if(cells.every((c,k)=>!c||G.L[k]===c.ch))checkDone()}
+// Eigene Änderungen an den Raum schicken (wird von persist() aufgerufen)
+function mpSync(force){const mp=G&&G.mp;if(!mp||!P||!NET.F||NET.room!==mp.rid)return;const F=NET.F,ref=fD('rooms',mp.rid);
+  if(mp.m==='c'){const l=NET.last;if(!l)return;const u={};
+    G.L.forEach((x,k)=>{if(cells[k]&&(x||'')!==(l.L[k]||''))u['L.k'+k]=x||''});
+    for(const f of['ok','rev','sw','tips']){const add=[...new Set(G[f])].filter(x=>!l[f].includes(x));if(add.length)u[f]=F.arrayUnion(...add)}
+    for(const[wi,n]of Object.entries(G.pen)){const dl=n-(l.pen[wi]||0);if(dl)u['pen.w'+wi]=F.increment(dl)}
+    const ds=(G.solPen||0)-l.sp;if(ds)u.sp=F.increment(ds);if(G.solB&&!l.sb)u.sb=true;if(G.honor&&!l.hon)u.hon=true;
+    if(!Object.keys(u).length)return;u['cur.'+NET.uid]=cur.k;NET.curSent=cur.k;NET.last=mpState();
+    F.updateDoc(ref,u).catch(e=>{console.warn(e);toast('Verbindung wackelt – Eingabe wird nachgeschickt')});return}
+  // Duell: nur den eigenen Fortschritt melden (höchstens alle 1,2 s, Abschluss sofort)
+  const p={w:G.sw.length,n:WORDS.length,s:G.score,d:!!G.done,t:G.done?(mp.tt||(mp.tt=Date.now()-mp.t0)):0},j=JSON.stringify(p);
+  if(j===NET.lastP&&!force)return;clearTimeout(NET.pT);
+  const send=()=>{NET.lastP=j;F.updateDoc(ref,{['p.'+NET.uid]:p}).catch(e=>console.warn(e))};
+  if(p.d||force)send();else NET.pT=setTimeout(send,1200)}
+function mpLabel(){const mp=G&&G.mp;if(!mp)return;const d=NET.rd,op=d&&d.p&&d.p[mp.o];
+  $('glabel').textContent=mp.m==='c'?`mit ${mp.on}`:`vs ${mp.on}${op?` ${op.d?'✓':op.w+'/'+op.n}`:''}`}
+// Cursor des Mitspielers anzeigen, eigenen Cursor (gebremst) melden
+function mpDecor(){const mp=G&&G.mp;if(!mp||mp.m!=='c'||!P)return;const d=NET.rd,ok=d&&d.cur?d.cur[mp.o]:-1;
+  document.querySelectorAll('#grid .cell.pc').forEach(e=>e.classList.remove('pc'));if(ok>=0&&cells[ok]&&!G.done)el(ok).classList.add('pc');
+  if(cur.k!==NET.curSent&&NET.F&&NET.room===mp.rid&&!G.done){clearTimeout(NET.curT);const rid=mp.rid;NET.curT=setTimeout(()=>{if(NET.room!==rid||cur.k===NET.curSent)return;NET.curSent=cur.k;NET.F.updateDoc(fD('rooms',rid),{['cur.'+NET.uid]:cur.k}).catch(()=>{})},700)}}
+function mpResult(stars){const mp=G.mp,d=NET.rd||{},op=(d.p||{})[mp.o],left=d.left&&d.left[mp.o];let head,info;
+  if(mp.m==='c'){head='Gemeinsam geschafft!';info=`${G.score} von ${baseMax()+(P.sol?SOLBONUS:0)} Punkten · mit ${esc(mp.on)}`}
+  else if(left&&!(op&&op.d)){head='Du gewinnst!';info=`${esc(mp.on)} hat aufgegeben · du: ${G.score} Punkte`}
+  else if(!op||!op.d){head='Fertig!';info=`Du: ${G.score} Punkte<br><span class="mpdots">${esc(mp.on)} rätselt noch (${op?op.w:0}/${op?op.n:WORDS.length} Wörter)</span>`}
+  else{const me={s:G.score,t:mp.tt||0},win=me.s!==op.s?me.s>op.s:me.t<=op.t,tie=me.s===op.s&&me.t===op.t;
+    head=tie?'Unentschieden!':win?'Du gewinnst!':`${esc(mp.on)} gewinnt!`;
+    const ft=ms=>{const s=Math.round(ms/1000);return`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`};
+    info=`Du: ${me.s} P (${ft(me.t)}) · ${esc(mp.on)}: ${op.s} P (${ft(op.t)})`}
+  $('mcard').innerHTML=`<div class="bigstars">${bigStarHtml(stars)}</div><h2>${head}</h2>${G.honor?`<div class="honorbadge"><b>✦</b>Ehrung · Lösungswort früh erraten</div>`:''}
+    <div class="pts">${info}</div>${P.sol?`<div>Lösungswort: <span class="sw">${P.sol.word}</span></div>`:''}
+    <div class="mbtns"><button class="btn p" data-x="again">Nochmal</button><button class="btn" data-x="openchat">Chat</button><button class="btn" data-a="view">Rätsel ansehen</button><button class="btn" data-x="mpend">Menü</button></div>`;
+  $('modal').dataset.kind='mpres';$('modal').hidden=false}
+function mpDone(stars){if(G.mp){mpSync(true);return}
+  if(!save.prof||!online())return;
+  if(G.id==='D'&&save.daily&&save.daily[G.day]){const r=save.daily[G.day];net().then(()=>NET.F.setDoc(fD('daily',G.day,'s',NET.uid),{n:myName(),s:Math.min(1000,r.score|0),st:r.stars|0})).catch(e=>console.warn(e))}
+  pushStats()}
+async function mpRematch(){const mp=G.mp;try{await net();const F=NET.F,o=mp.o;
+    const cfg={count:12+Math.floor(Math.random()*5),mix:[.35,.5,.15],size:13},Pz=buildPuzzle(Math.floor(Math.random()*1e9),cfg,{bank:quickBank(cfg)});
+    const ref=F.doc(fC('rooms'));await F.setDoc(ref,{h:NET.uid,m:mp.m,mem:[NET.uid],pl:{[NET.uid]:myName()},P:JSON.stringify(toCompact(Pz)),st:'w',t:F.serverTimestamp(),L:{},ok:[],rev:[],sw:[],tips:[],pen:{},sp:0,sb:false,hon:false,cur:{},p:{},left:{}});
+    await F.updateDoc(fD('rooms',mp.rid),{nx:ref.id,nxb:NET.uid});mpCleanup();delete save.games.M;persist();show('home');waitRoom(ref.id,mp.m,mp.on)}catch(e){netErr(e)}}
+function mpExit(){const mp=G.mp;
+  if(G.done){mpCleanup();persist();show('home');return}
+  modalHtml(`<h2>Spiel verlassen?</h2><div class="note">${mp.m==='d'?`Im Duell zählt das als Aufgeben – ${esc(mp.on)} gewinnt.`:`${esc(mp.on)} kann allein weiterrätseln.`}</div>
+    <div class="mbtns"><button class="btn p" data-a="close">Weiterspielen</button><button class="btn" data-x="leave">Verlassen</button></div>`,'info')}
+function mpLeave(){const mp=G.mp;if(NET.F&&NET.room===mp.rid)NET.F.updateDoc(fD('rooms',mp.rid),{['left.'+NET.uid]:true}).catch(()=>{});
+  mpCleanup();delete save.games.M;persist();$('modal').hidden=true;show('home')}
+
+// ---------- Chat ----------
+function renderChat(){const n=NET.msgs.filter((m,i)=>i>=NET.read&&m.u!==NET.uid).length,b=$('gChat').querySelector('.badge');
+  b.hidden=!n;b.textContent=n>9?'9+':n;if($('chat').hidden)return;
+  const box=$('cmsgs'),atEnd=box.scrollHeight-box.scrollTop-box.clientHeight<40;
+  box.innerHTML=NET.msgs.length?NET.msgs.map(m=>`<div class="cm${m.u===NET.uid?' me':''}">${m.u===NET.uid?'':`<small>${esc(m.n)}</small>`}${esc(m.x)}</div>`).join(''):`<div class="note cempty">Noch keine Nachrichten. Sag hallo! 👋</div>`;
+  if(atEnd||NET.chatJump){box.scrollTop=box.scrollHeight;NET.chatJump=false}}
+function chatBubble(m){const b=$('cbub');b.innerHTML=`<b>${esc(m.n)}:</b> ${esc(m.x)}`;b.hidden=false;clearTimeout(NET.bubT);NET.bubT=setTimeout(()=>b.hidden=true,4200)}
+function openChat(){if(!G||!G.mp)return;$('modal').hidden=true;$('cbub').hidden=true;$('chat').hidden=false;$('ctitle').textContent=`Chat · ${G.mp.on}`;
+  NET.read=NET.msgs.length;G.mp.read=NET.read;NET.chatJump=true;vvFit();renderChat();sfx('key')}
+function closeChat(){$('chat').hidden=true;$('cin').blur();if(G&&G.mp)G.mp.read=NET.read;persist();renderChat()}
+function sendChat(x){x=String(x||'').trim().slice(0,200);const mp=G&&G.mp;if(!x||!mp||!NET.F)return;
+  NET.F.addDoc(fC('rooms',mp.rid,'msgs'),{u:NET.uid,n:myName(),x,t:NET.F.serverTimestamp()}).catch(e=>netErr(e));NET.chatJump=true;sfx('key')}
+// Chat-Fenster an den sichtbaren Bereich anpassen (iPhone-Tastatur schiebt sonst alles weg)
+function vvFit(){const v=window.visualViewport,s=$('chat').style;if(!v){s.removeProperty('--vvh');return}s.setProperty('--vvh',v.height+'px');s.setProperty('--vvt',v.offsetTop+'px');
+  if(!$('chat').hidden){const box=$('cmsgs');if(NET.chatJump!==false)box.scrollTop=box.scrollHeight}}
+if(window.visualViewport){visualViewport.addEventListener('resize',vvFit);visualViewport.addEventListener('scroll',vvFit)}
+$('gChat').innerHTML=IC_CHAT+'<b class="badge" hidden></b>';
+$('gChat').onclick=openChat;$('cclose').onclick=closeChat;
+$('cform').addEventListener('submit',e=>{e.preventDefault();const i=$('cin');sendChat(i.value);i.value='';i.focus()});
+$('cquick').addEventListener('click',e=>{const b=e.target.closest('button');if(b)sendChat(b.textContent)});
+$('cbub').onclick=openChat;
+
+// ---------- Einladungen (Banner oben) ----------
+function mpBanner(html,ok,onOk,onNo){const b=$('mpban');b.innerHTML=`<span>${html}</span><button class="btn p sm" data-b="ok">${ok}</button><button class="ib sm" data-b="no" aria-label="Ablehnen">✕</button>`;b.hidden=false;sfx('tip');
+  b.onclick=e=>{const x=e.target.closest('[data-b]');if(!x)return;b.hidden=true;if(x.dataset.b==='ok')onOk();else if(onNo)onNo()}}
+let presT=0;
+function afterLogin(){if(NET.loggedIn||!save.prof)return;NET.loggedIn=true;const F=NET.F;
+  pushStats();
+  F.onSnapshot(fC('users',NET.uid,'inv'),s=>{s.docChanges().forEach(c=>{if(c.type!=='added')return;const d=c.doc.data(),id=c.doc.id;if(NET.invSeen.has(id))return;NET.invSeen.add(id);
+    const age=d.t&&d.t.toMillis?Date.now()-d.t.toMillis():0;if(age>15*60e3){F.deleteDoc(c.doc.ref).catch(()=>{});return}
+    if(G&&G.mp&&G.mp.rid===id)return;
+    mpBanner(`<b>${esc(d.n)}</b> lädt dich ein: ${d.m==='d'?'Duell':'Gemeinsam lösen'}`,'Annehmen',()=>{if(G&&G.mp)mpCleanup();joinRoom(id)},()=>F.deleteDoc(c.doc.ref).catch(()=>{}))})},e=>console.warn(e));
+  const ping=()=>{if(!document.hidden&&save.prof)F.updateDoc(fD('users',NET.uid),{ls:F.serverTimestamp()}).catch(()=>{})};
+  clearInterval(presT);presT=setInterval(ping,120e3);document.addEventListener('visibilitychange',ping)}
+
+// ---------- Knöpfe ----------
+const MPX={
+  invite(){const text=`Lust auf Kreuzworträtsel? Spiel mit mir Word by Word: ${PAGES_URL}`;
+    if(navigator.share)navigator.share({text}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(text).then(()=>toast('Link kopiert – jetzt einfügen und schicken'),()=>toast(text));else toast(text)},
+  nameok(){const i=$('mpNameIn'),n=cleanName(i&&i.value);if(n.length<2){toast('Bitte mindestens 2 Zeichen');return}const r=NET.nameRes;NET.nameRes=null;r&&r(n)},
+  namecancel(){$('modal').hidden=true;const r=NET.nameRes;NET.nameRes=null;r&&r(null)},
+  async rename(){const n=await askName('Name ändern');if(!n){openFriends();return}save.prof.n=n;persist();loadingModal();
+    try{await NET.F.setDoc(fD('users',NET.uid),{n,c:save.prof.c,...myStats(),ls:NET.F.serverTimestamp()})}catch(e){netErr(e)}openFriends()},
+  sharecode(){const text=`Füg mich bei Word by Word als Freund hinzu! Mein Code: ${save.prof.c}\n${PAGES_URL}`;
+    if(navigator.share)navigator.share({text}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(text).then(()=>toast('Code kopiert'),()=>toast(text));else toast(text)},
+  addfr(){const i=$('mpCodeIn');if(i)addFriend(i.value)},
+  play(b){const f=(NET.friends||[]).find(x=>x.u===b.dataset.u);modeChooser(b.dataset.u,f?f.n:'Freund')},
+  async unfr(b){if(!b.classList.contains('arm')){b.classList.add('arm');b.textContent='?';toast('Nochmal tippen zum Entfernen');setTimeout(()=>{b.classList.remove('arm');b.textContent='✕'},2600);return}
+    const f=b.dataset.u;try{const bt=NET.F.writeBatch(NET.db);bt.delete(fD('users',NET.uid,'fr',f));bt.delete(fD('users',f,'fr',NET.uid));await bt.commit();renderFriends(await loadFriends())}catch(e){netErr(e)}},
+  linkgame(){modeChooser('','')},
+  mk(b){createRoom(b.dataset.m,b.dataset.u||'')},
+  sharelink(b){shareRoom(b.dataset.r,b.dataset.m)},
+  cancelwait(b){NET.waitUn&&NET.waitUn();NET.waitUn=null;$('modal').hidden=true;if(NET.F)NET.F.deleteDoc(fD('rooms',b.dataset.r)).catch(()=>{})},
+  resume(){$('modal').hidden=true;startGame('M')},
+  rk(b){renderRank(b.dataset.t)},
+  again(){$('modal').hidden=true;mpRematch()},
+  openchat(){openChat()},
+  mpend(){$('modal').hidden=true;mpCleanup();persist();show('home')},
+  leave(){mpLeave()}};
+$('mcard').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(b&&MPX[b.dataset.x])MPX[b.dataset.x](b)});
+$('bRank').onclick=()=>openRank();
+$('bFriends').onclick=()=>openFriends();
+// Start: angemeldete Spieler verbinden sich leise; Einladungslink (?r=…) öffnet das Spiel
+(()=>{const rid=new URLSearchParams(location.search).get('r');
+  if(rid){try{history.replaceState(null,'',location.pathname)}catch(e){}}
+  if(!online())return;
+  if(rid)setTimeout(()=>joinRoom(rid),400);
+  else if(save.prof)setTimeout(()=>net().then(()=>{if(save.prof.u!==NET.uid){delete save.prof;persist();return}afterLogin()}).catch(e=>console.warn(e)),1200);
+  // ein laufendes Mitspiel-Spiel bleibt im Menü „Freunde“ erreichbar
+})();
+
 applyTheme();renderLogo();show('home');
 }
 </script>
 
-<script>(function(){const BUILD='9fd353158c';
+<script>(function(){const BUILD='eb1589ab51';
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})}).catch(()=>{}));
 function check(){if(location.protocol!=='https:'&&location.hostname!=='localhost')return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();let seen='';try{seen=sessionStorage.getItem('kwr-upd')||''}catch(e){}if(v&&v!==BUILD&&seen!==v){try{sessionStorage.setItem('kwr-upd',v)}catch(e){}window.__updPending=true;const g=document.getElementById('game');if(!g||g.hidden)location.reload()}}).catch(()=>{})}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setTimeout(check,1500)})();</script>
