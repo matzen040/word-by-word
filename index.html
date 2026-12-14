@@ -29,18 +29,18 @@
  --bg:#e6e1d5;--paper:#efebe1;--ink:#151412;--mute:#6b665c;--line:#151412;--cline:#151412;--soft:#d9d3c5;--gridl:rgba(21,20,18,.07);--dot:rgba(21,20,18,.55);
  --hl:#d5cdb9;--hi:#151412;--hiink:#efebe1;--sol:#ece0dc;--solring:#b0285f;--acc:#b0285f;
  --bad:#c42f1f;--good:#2c7a33;--gold:#bf8700;
- --kb:#d6d0c1;--key:#f4f0e7;--fkey:#bbb4a3;--kshadow:#8c8677;
+ --kb:#d1d3d9;--key:#fff;--fkey:#abb0ba;--kshadow:#898a8d;--kink:#000;--fi:-apple-system,'SF Pro Text',system-ui,'Helvetica Neue',sans-serif;
  --fb:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;--fp:'Silkscreen','JetBrains Mono',ui-monospace,monospace;--fv:'VT323','JetBrains Mono',ui-monospace,monospace}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;
  --bg:#0a0a0a;--paper:#111111;--ink:#e9e9e4;--mute:#8d8d87;--line:#d0d0ca;--cline:#8f8f8a;--soft:#1e1e1e;--gridl:rgba(255,255,255,.055);--dot:rgba(233,233,228,.5);
  --hl:#262626;--hi:#e9e9e4;--hiink:#0a0a0a;--sol:#1f1219;--solring:#ff5c9d;--acc:#ff5c9d;
  --bad:#ff5b4b;--good:#5ddc86;--gold:#ffcb3d;
- --kb:#141414;--key:#2c2c2c;--fkey:#1c1c1c;--kshadow:#000}}
+ --kb:#2b2b2d;--key:#6b6b6e;--fkey:#47474a;--kshadow:#151515;--kink:#fff}}
 :root[data-theme=dark]{color-scheme:dark;
  --bg:#0a0a0a;--paper:#111111;--ink:#e9e9e4;--mute:#8d8d87;--line:#d0d0ca;--cline:#8f8f8a;--soft:#1e1e1e;--gridl:rgba(255,255,255,.055);--dot:rgba(233,233,228,.5);
  --hl:#262626;--hi:#e9e9e4;--hiink:#0a0a0a;--sol:#1f1219;--solring:#ff5c9d;--acc:#ff5c9d;
  --bad:#ff5b4b;--good:#5ddc86;--gold:#ffcb3d;
- --kb:#141414;--key:#2c2c2c;--fkey:#1c1c1c;--kshadow:#000}
+ --kb:#2b2b2d;--key:#6b6b6e;--fkey:#47474a;--kshadow:#151515;--kink:#fff}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{margin:0}
@@ -155,6 +155,7 @@ h2{margin:0;font:400 34px/1 var(--fv);letter-spacing:.02em}
 .um{display:inline-block;white-space:nowrap;font-size:.82em;font-weight:800;line-height:1.3;padding:0 5px;border-radius:2px;border:1px solid color-mix(in srgb,var(--ink) 40%,transparent);color:var(--ink);vertical-align:1px}
 .cell .l.pop{animation:pop .5s ease-out}
 @keyframes pop{35%{transform:scale(1.35)}}
+.sbox.win{animation:pop .45s both}
 .fx{position:absolute;pointer-events:none;z-index:4}
 .fx i{position:absolute;font-style:normal;line-height:1;color:var(--gold);text-shadow:0 0 8px color-mix(in srgb,var(--gold) 75%,transparent),0 0 2px #fff8;animation:spark var(--t,.9s) cubic-bezier(.15,.7,.3,1) forwards;opacity:0}
 .fx i.bstar{z-index:1;text-shadow:0 0 14px var(--gold),0 0 3px #fff}
@@ -179,6 +180,13 @@ h2{margin:0;font:400 34px/1 var(--fv);letter-spacing:.02em}
 .hint{color:var(--mute);font-size:11.5px;line-height:1.45;margin-top:12px}
 .loading{padding:60px 0;text-align:center;color:var(--mute);font:400 13px/1 var(--fp);text-transform:uppercase}
 .kbd{display:none}
+.kpop{position:fixed;z-index:30;pointer-events:none;background:var(--key);color:var(--kink);border-radius:9px;font:400 34px/1 var(--fi);display:flex;align-items:flex-start;justify-content:center;padding-top:9px;box-shadow:0 0 0 .5px rgba(0,0,0,.15),0 3px 8px rgba(0,0,0,.28)}
+.kpop::after{content:'';position:absolute;top:calc(100% - 2px);left:var(--sx);transform:translateX(-50%);width:var(--kw);height:var(--sh);background:inherit;border-radius:0 0 5px 5px}
+.kpop[hidden]{display:none}
+.donebar{display:none;gap:8px;grid-template-columns:1fr 1fr}
+body.ingame.gdone .donebar{display:grid}
+body.ingame.gdone .kbd,body.gdone #game .tools,body.gdone #gClear{display:none}
+.donebar .btn{height:46px}.donebar .btn.p{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .dock{display:block}
 /* Ergebnis */
 .modal{position:fixed;inset:0;z-index:20;background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:20px}
@@ -210,12 +218,15 @@ h2{margin:0;font:400 34px/1 var(--fv);letter-spacing:.02em}
  body.ingame .kbd{display:grid;gap:5px}
  .kbd .r{display:grid;grid-template-columns:repeat(22,minmax(0,1fr));column-gap:5px}
  .kbd .r button{grid-column:span 2}
- .kbd button{font:500 21px/1 var(--fb);height:42px;padding:0;border:0;border-radius:5px;background:var(--key);color:var(--ink);box-shadow:0 1px 0 var(--kshadow);touch-action:manipulation;-webkit-user-select:none;user-select:none}
- .kbd button:active{background:var(--ink);color:var(--bg)}
- .kbd .fk{background:var(--fkey);font:400 22px/1 -apple-system,system-ui,sans-serif}
+ body.ingame .kbd{row-gap:10px}
+ .kbd button{font:400 22.5px/1 var(--fi);height:42px;padding:0;border:0;border-radius:5px;background:var(--key);color:var(--kink);box-shadow:0 1px 0 var(--kshadow);touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;display:flex;align-items:center;justify-content:center}
+ .kbd .fk{background:var(--fkey)}
+ .kbd .fk:active{background:var(--key)}
+ .kbd .fk svg{width:24px;height:20px}
+ .kbd .r3 .fk{display:flex}
  .kbd .fk.l{grid-column:1/span 3}.kbd .fk.r{grid-column:20/span 3}
  .kbd .r3 .first{grid-column:5/span 2}
- .kbd .uml{background:color-mix(in srgb,var(--acc) 14%,var(--key))}
+ body.ingame .dock{background:var(--kb)}
  .hint .desk{display:none}
 }
 @media(min-width:720px){.lvgrid{grid-template-columns:repeat(10,minmax(0,1fr))}.homebtns{grid-template-columns:1fr 1fr}#bDaily{grid-column:1/-1}}
@@ -242,7 +253,8 @@ h2{margin:0;font:400 34px/1 var(--fv);letter-spacing:.02em}
  #game .pick{padding:2px 7px;font-size:12px;border-width:1.25px}
  #game .choose{gap:3px}
  #game .kbd .r{gap:3px}
- body.ingame #game .kbd{gap:4px}
+ body.ingame #game .kbd{gap:5px;background:var(--kb);padding:5px;border-radius:8px}
+ body.ingame #game .dock{background:transparent}
 }
 @media(pointer:coarse) and (orientation:landscape) and (max-height:330px){
  #game.wrap{row-gap:4px}
@@ -294,8 +306,9 @@ h2{margin:0;font:400 34px/1 var(--fv);letter-spacing:.02em}
   <div class="cluebar"><button class="nav" id="prev" aria-label="Vorherige Frage">‹</button><div class="txt" id="cur"></div><button class="nav" id="next" aria-label="Nächste Frage">›</button></div>
   <div class="gridbox"><div class="grid" id="grid"></div></div>
   <div class="dock" id="dock">
-    <div class="solution" id="solution"><h3>Lösungswort <small>· antippen und direkt lösen</small></h3><div class="solrow" id="solrow"></div></div>
+    <div class="solution" id="solution"><h3>Lösungswort <small>· antippen und direkt eingeben (+10)</small></h3><div class="solrow" id="solrow"></div></div>
     <div class="kbd" id="kbd"></div>
+    <div class="donebar"><button class="btn p" id="bShowRes">★ Ergebnis</button><button class="btn" id="bDoneMenu">Menü</button></div>
   </div>
 </div>
 
@@ -10483,10 +10496,10 @@ function renderHome(){
   const ts=totalStars(),un=unlocked();
   $('lvSub').textContent=`${Object.keys(save.levels).length} von ${LEVELS} geschafft · weiter mit Level ${un}`;
   const today=dayKey(),dr=(save.daily||{})[today],dg=save.games.D,sn=streakNow();
-  $('dailySub').innerHTML=dr?`Heute gelöst · ${dr.score} Punkte ${'★'.repeat(dr.stars)}${sn?` · <span class="fire">Serie ${sn}</span>`:''} · tippen zum Teilen`
+  $('dailySub').innerHTML=dr?`Heute gelöst · ${dr.score} Punkte ${'★'.repeat(dr.stars)}${sn?` · <span class="fire">Serie ${sn}</span>`:''} · ansehen & teilen`
     :dg&&dg.day===today&&!dg.done?`Angefangen · ${dg.score} Punkte · weiterspielen`
     :`${dayLabel(today)} · gleiches Rätsel für alle${sn?` · <span class="fire">Serie ${sn}</span>`:''}`;
-  $('bDaily').onclick=()=>dr?shareDaily(today):startGame('D');
+  $('bDaily').onclick=()=>startGame('D');
   const g=save.games.Q;const b=$('bResume');
   if(g&&!g.done){b.hidden=false;$('resumeT').textContent='Quick Play fortsetzen';$('resumeS').textContent=`${g.score} Punkte · angefangenes Rätsel`;b.onclick=()=>startGame('Q')}
   else b.hidden=true;
@@ -10527,7 +10540,8 @@ function startGame(id){solMode=-1;
   let g=save.games[id];
   if(id==='D'&&g&&g.day!==dayKey())g=null;
   // angefangene Level aus einer älteren Version passen nicht mehr zum neuen Levelplan
-  if(!g||g.done||(g.lv&&g.pv!==PLAN_V)){
+  // ein gelöstes Tagesrätsel bleibt zum Ansehen stehen
+  if(!g||(g.done&&id!=='D')||(g.lv&&g.pv!==PLAN_V)){
     const lv=id[0]==='L'?+id.slice(1):0;
     const day=id==='D'?dayKey():undefined;
     g={id,day,seed:lv?lv*7919+13:day?hashStr('kwr-tag-'+day):Math.floor(Math.random()*1e9),lv,pv:PLAN_V,L:null,rev:[],tips:[],score:MAXPTS,done:false};
@@ -10542,7 +10556,7 @@ function startGame(id){solMode=-1;
     else{P=fromCompact(G.P);
       if(!P){P=buildPuzzle(G.seed,G.cfg,{bank:G.id==='D'?BANK.filter(b=>!PLANWORDS.has(b.a)):quickBank(G.cfg)});G.P=toCompact(P);G.L=null;
         save.seen=[...new Set([...save.seen,...P.words.map(w=>w.a)])];persist()}}
-    setupBoard();
+    setupBoard();if(G.done)setTimeout(()=>{if(G&&G.done&&!$('game').hidden)result(starsFor(G.score))},250);
   },20));
 }
 function setupBoard(){requestAnimationFrame(()=>requestAnimationFrame(fitGrid));
@@ -10579,9 +10593,10 @@ function render(){
   $('solution').classList.toggle('active',solMode>=0);
   const w=WORDS[wi];
   const opt=d=>{const v=WORDS[cells[cur.k][d]];return`<button class="pick${cur.d===d?' on':''}" data-d="${d}"><b>${v.num} <span class="dir">${d==='A'?ARROW_A:ARROW_D}</span></b><span class="c">${esc(v.clue)}</span></button>`};
-  if(!flashT&&solMode>=0)$('cur').innerHTML=`<b>Lösungswort</b> Buchstabe ${solMode+1} von ${P.sol.word.length} · stimmt es, ist das ganze Rätsel gelöst`;
+  if(!flashT&&solMode>=0)$('cur').innerHTML=`<b>Lösungswort</b> Buchstabe ${solMode+1} von ${P.sol.word.length} · richtig = +10 Punkte`;
   else if(!flashT&&choose===cur.k&&cells[cur.k]&&cells[cur.k].A>=0&&cells[cur.k].D>=0)$('cur').innerHTML=`<div class="choose" role="group" aria-label="Richtung wählen">${opt('A')}${opt('D')}</div>`;
   else if(!flashT)$('cur').innerHTML=w?`<b>${w.num} <span class="dir" aria-label="${w.d==='A'?'waagerecht':'senkrecht'}">${w.d==='A'?ARROW_A:ARROW_D}</span></b>${esc(w.clue)} <span style="color:var(--mute)">(${w.a.length})</span>${w.um&&w.um.length?w.um.map(u=>` <span class="um">${u}</span>`).join(''):''}${G.tips.includes(wi)?`<span class="tip"><b>Tipp:</b> ${esc(w.tip)}</span>`:''}`:'';
+  document.body.classList.toggle('gdone',!!G.done);
   $('bCheck').classList.toggle('dim',!checkable());
   $('gscore').textContent=`${G.score} Punkte`;$('gstars').innerHTML=starHtml(starsFor(G.score));
 }
@@ -10616,7 +10631,7 @@ function type(ch){if(G.done)return;
       if(locked(sk(solMode))){if(solBuf[solMode]===x){solMode++;continue}while(solMode<n&&locked(sk(solMode)))solMode++;if(solMode>=n)break}
       solBuf[solMode]=x;solMode++}
     if(solBuf.every(Boolean)){
-      if(solBuf.join('')===P.sol.word){solveAll();return}
+      if(solBuf.join('')===P.sol.word){solBonus();return}
       penalty(5);setTimeout(()=>sfx('bad'),40);
       solBuf=P.sol.cells.map((_,i)=>locked(sk(i))?G.L[sk(i)]:'');solMode=solBuf.findIndex(x=>!x);if(solMode<0)solMode=0;
       persist();solCur();render();
@@ -10683,6 +10698,7 @@ $('cur').addEventListener('click',e=>{const b=e.target.closest('.pick');if(!b)re
 addEventListener('pointerdown',e=>{if(choose<0||e.target.closest('.pick')||e.target.closest('#grid'))return;choose=-1;requestAnimationFrame(render)},true);
 addEventListener('keydown',()=>{if(choose>=0){choose=-1}},true);
 $('solrow').addEventListener('click',e=>{const b=e.target.closest('.sbox');if(!b||!G||G.done)return;
+  if(solKeys().every(locked)){status('✓ Das Lösungswort ist schon gelöst','ok',1600);return}
   if(solMode<0)solBuf=P.sol.cells.map(([r,c])=>locked(r*W+c)?G.L[r*W+c]:'');
   solMode=[...$('solrow').children].indexOf(b);solCur();
   choose=-1;jumpFrom=null;if(flashT){clearTimeout(flashT);flashT=0;document.querySelector('.cluebar').dataset.kind=''}sfx('key');render()});
@@ -10702,22 +10718,37 @@ addEventListener('keydown',e=>{
 });
 // Eigene Handy-Tastatur im iPhone-Layout (deutsch, QWERTZ mit Ü, Ö, Ä)
 const rows=['QWERTZUIOPÜ','ASDFGHJKLÖÄ','YXCVBNM'];
+const IC_BACK='<svg viewBox="0 0 26 20" aria-hidden="true"><path d="M8.5 2H23a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8.5L1.5 10z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12.5 6.5l7 7m0-7l-7 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+const IC_TAB='<svg viewBox="0 0 24 20" aria-hidden="true"><path d="M2.5 10h14m-5-5.5 5.5 5.5-5.5 5.5M21 3.5v13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const key=(c,cls)=>`<button data-c="${UML[c]||c}" class="${[UML[c]?'uml':'',cls||''].join(' ').trim()}">${c}</button>`;
 $('kbd').innerHTML=rows.map((r,i)=>i<2?`<div class="r">${r.split('').map(c=>key(c)).join('')}</div>`:
-  `<div class="r r3"><button class="fk l" data-c="NX" aria-label="Nächste Frage">⇥</button>${r.split('').map((c,j)=>key(c,j?'':'first')).join('')}<button class="fk r" data-c="BK" aria-label="Buchstaben löschen">⌫</button></div>`).join('');
-$('kbd').addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();const c=b.dataset.c;c==='BK'?back():c==='NX'?$('next').click():type(c)});
+  `<div class="r r3"><button class="fk l" data-c="NX" aria-label="Nächste Frage">${IC_TAB}</button>${r.split('').map((c,j)=>key(c,j?'':'first')).join('')}<button class="fk r" data-c="BK" aria-label="Buchstaben löschen">${IC_BACK}</button></div>`).join('');
+$('kbd').addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();const c=b.dataset.c;if(!b.classList.contains('fk'))keyPop(b);c==='BK'?back():c==='NX'?$('next').click():type(c)});
+// iOS-Blase über der gedrückten Taste
+const kpop=document.createElement('div');kpop.className='kpop';kpop.hidden=true;kpop.setAttribute('aria-hidden','true');document.body.appendChild(kpop);let kpopT=0;
+function keyPop(b){const r=b.getBoundingClientRect();if(r.width<12)return;
+  const w=Math.round(r.width*1.55),h=Math.round(r.height*1.12),left=Math.max(2,Math.min(innerWidth-w-2,r.left+r.width/2-w/2));
+  kpop.textContent=b.textContent;Object.assign(kpop.style,{left:left+'px',top:Math.round(r.top-h+2)+'px',width:w+'px',height:h+'px'});
+  kpop.style.setProperty('--kw',r.width+'px');kpop.style.setProperty('--sh',r.height+'px');kpop.style.setProperty('--sx',(r.left+r.width/2-left)+'px');
+  kpop.hidden=false;clearTimeout(kpopT);kpopT=setTimeout(()=>kpop.hidden=true,600)}
+addEventListener('pointerup',()=>{if(!kpop.hidden){clearTimeout(kpopT);kpopT=setTimeout(()=>kpop.hidden=true,60)}});
+addEventListener('pointercancel',()=>kpop.hidden=true);
 // Wort-Prüfung: Ist ein Wort komplett eingetippt, gibt es sofort Rückmeldung (richtig = Sterne, falsch = Fehlerton, kostenlos).
 // Der Prüfen-Knopf prüft die schon eingetragenen Buchstaben des aktuellen Worts: richtige werden grün und fest, falsche rot (−5).
 const isFull=()=>cells.every((c,k)=>!c||G.L[k]);
 const wrongWords=()=>WORDS.filter(w=>w.cells.some(k=>G.L[k]!==cells[k].ch)).length;
 function checkable(){const wi=curWord();if(!G||G.done||wi<0)return false;return WORDS[wi].cells.some(k=>G.L[k]&&!locked(k)&&!bad.has(k))}
 function solCur(){const [r,c]=P.sol.cells[solMode];cur.k=r*W+c;if(cells[cur.k][cur.d]<0)cur.d=cur.d==='A'?'D':'A'}
-function solveAll(){const un=WORDS.map((w,i)=>i).filter(i=>!G.sw.includes(i));
-  cells.forEach((c,k)=>{if(c)G.L[k]=c.ch});bad.clear();solMode=-1;
-  un.forEach((wi,j)=>setTimeout(()=>sparkle(wi),j*90));
-  checkDone(Math.max(1400,un.length*90+900));if(G.done)status('★ Lösungswort richtig – das ganze Rätsel ist gelöst!','ok',4000)}
+// Richtiges Lösungswort: Lösungsfelder werden grün und fest, +10 Bonus (max. 150) – die übrigen Wörter löst man selbst
+const solKeys=()=>P.sol?P.sol.cells.map(([r,c])=>r*W+c):[];
+function solBonus(){const ks=solKeys();
+  ks.forEach(k=>{G.L[k]=cells[k].ch;bad.delete(k);if(!locked(k))G.ok.push(k)});solMode=-1;
+  const plus=Math.min(10,MAXPTS-G.score);G.score+=plus;G.solB=true;
+  const r=evalWords(ks);persist();render();r.solved.forEach(sparkle);sfx('word');
+  [...$('solrow').children].forEach((b,i)=>{b.classList.remove('win');void b.offsetWidth;b.style.animationDelay=i*45+'ms';b.classList.add('win')});
+  if(cells.every((c,k)=>!c||G.L[k]===c.ch)){checkDone(1200);return}
+  status(`★ Lösungswort richtig!${plus?` +${plus} Punkte`:''} Jetzt die restlichen Wörter lösen`,'ok',3200)}
 function afterInput(r={solved:[],wrong:[]}){if(G.done)return;
-  if(P.sol&&P.sol.cells.every(([y,x])=>G.L[y*W+x]===cells[y*W+x].ch)&&!cells.every((c,k)=>!c||G.L[k]===c.ch)){r.solved.forEach(sparkle);solveAll();return}
   r.solved.forEach(sparkle);
   if(cells.every((c,k)=>!c||G.L[k]===c.ch)){checkDone();return}
   if(r.solved.length)sfx('word');
@@ -10742,16 +10773,17 @@ $('bWord').onclick=()=>{if(G.done)return;solMode=-1;const w=WORDS[curWord()];if(
   const r=evalWords(w.cells);persist();render();afterInput({solved:r.solved.filter(x=>x!==WORDS.indexOf(w)),wrong:[]})};
 // Ergebnis
 const PRAISE=['Geschafft – nächstes Mal mit weniger Hilfe!','Geschafft!','Stark gerätselt!','Perfekt!'];
+$('bShowRes').onclick=()=>{if(G&&G.done)result(starsFor(G.score))};$('bDoneMenu').onclick=()=>$('exit').click();
 function result(stars){
   const isLv=!!G.lv,last=G.lv===LEVELS;
   $('mcard').innerHTML=`<div class="bigstars">${starHtml(stars)}</div><h2>${PRAISE[stars]}</h2>
     <div class="pts">${G.score} von ${MAXPTS} Punkten${isLv?` · Level ${G.lv}`:''}</div>
     ${P.sol?`<div>Lösungswort: <span class="sw">${P.sol.word}</span></div>`:''}
     ${G.id==='D'?`<div class="pts">Tagesrätsel ${dayLabel(G.day)}${streakNow()?` · Serie: ${streakNow()} ${streakNow()===1?'Tag':'Tage'}`:''}</div>`:''}
-    <div class="mbtns">${G.id==='D'?`<button class="btn p" data-a="share">Ergebnis teilen</button>`:isLv?(last?'':`<button class="btn p" data-a="next">Level ${G.lv+1}</button>`)+`<button class="btn" data-a="again">Nochmal spielen</button>`:`<button class="btn p" data-a="quick">Neues Rätsel</button>`}<button class="btn" data-a="menu">Menü</button></div>`;
+    <div class="mbtns">${G.id==='D'?`<button class="btn p" data-a="share">Ergebnis teilen</button>`:isLv?(last?'':`<button class="btn p" data-a="next">Level ${G.lv+1}</button>`)+`<button class="btn" data-a="again">Nochmal spielen</button>`:`<button class="btn p" data-a="quick">Neues Rätsel</button>`}<button class="btn" data-a="view">Rätsel ansehen</button><button class="btn" data-a="menu">Menü</button></div>`;
   $('modal').hidden=false;
 }
-$('mcard').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;if(b.dataset.a==='share'){shareDaily(G.day);return}$('modal').hidden=true;const a=b.dataset.a;
+$('mcard').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;if(b.dataset.a==='share'){shareDaily(G.day);return}$('modal').hidden=true;const a=b.dataset.a;if(a==='view'){render();return}
   if(a==='next')startGame('L'+(G.lv+1));else if(a==='again'){delete save.games[G.id];startGame(G.id)}else if(a==='quick'){delete save.games.Q;startGame('Q')}else show(G.lv?'levels':'home')});
 
 // Alles löschen: zweimal tippen; grüne (richtige) und aufgedeckte Felder bleiben stehen
