@@ -60,13 +60,14 @@ h2{margin:0;font:400 34px/1 var(--fv);letter-spacing:.02em}
 .btn small{font-weight:700;font-size:1em;color:var(--bad);margin-left:4px}
 .btn:active small{color:inherit}
 .btn.dim{opacity:.38}
-.big{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;width:100%;min-height:78px;padding:10px 16px;border-radius:3px;border:1.5px solid var(--line);background:var(--paper);cursor:pointer;text-align:left;position:relative}
+.big{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:100%;min-height:78px;padding:10px 16px;border-radius:3px;border:1.5px solid var(--line);background:var(--paper);cursor:pointer;text-align:left;position:relative}
 .big::after{content:'›';position:absolute;right:16px;top:50%;translate:0 -52%;font:400 40px/1 var(--fv)}
+.big .dst{font-style:normal;font-size:14px;letter-spacing:3px;color:var(--gold);line-height:1}.big .dst:empty{display:none}
 .big b{font:400 32px/.9 var(--fv);letter-spacing:.02em;text-transform:uppercase}
 .big span{color:var(--mute);font-size:12px;line-height:1.35;padding-right:26px}
 .big.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}.big.primary span{color:color-mix(in srgb,var(--bg) 70%,transparent)}
 .big:active{transform:translateY(1px)}
-.starline{display:flex;align-items:center;gap:8px;font:400 12px/1.2 var(--fp);text-transform:uppercase;letter-spacing:.05em;padding-bottom:4px}
+.starline{display:flex;align-items:center;justify-content:center;gap:8px;font:400 12px/1.2 var(--fp);text-transform:uppercase;letter-spacing:.05em;padding-bottom:4px}
 .st{color:var(--gold);letter-spacing:1px}.st i{font-style:normal;color:color-mix(in srgb,var(--mute) 45%,transparent)}
 /* Start */
 .home{display:grid;gap:16px}
@@ -93,11 +94,10 @@ h2{margin:0;font:400 34px/1 var(--fv);letter-spacing:.02em}
 .prow span{flex:1}
 #gMore[aria-expanded=true]{background:var(--ink);color:var(--bg)}
 /* Level */
-.lvhead{display:flex;align-items:center;gap:12px;margin:12px 0 10px}
-.lvhead h2{flex:1}
-.band{margin:18px 0 8px;display:flex;align-items:baseline;gap:10px;font:400 12px/1.2 var(--fp);text-transform:uppercase;letter-spacing:.05em}
-.band::after{content:'';flex:1;border-top:2px dotted var(--dot);translate:0 -3px;order:1}
-.band span{order:2;color:var(--mute);font:400 11px/1.2 var(--fb);text-transform:none;letter-spacing:0}
+.lvhead{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;margin:12px 0 10px}
+.lvhead h2{text-align:center}.lvhead .exit{justify-self:start}.lvhead .themeb{justify-self:end}
+.band{margin:18px 0 8px;display:flex;align-items:baseline;justify-content:center;gap:10px;font:400 12px/1.2 var(--fp);text-transform:uppercase;letter-spacing:.05em}
+.band::before,.band::after{content:'';flex:1;border-top:2px dotted var(--dot);translate:0 -3px}
 .lvgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
 .lv{aspect-ratio:1;border-radius:3px;border:1.5px solid var(--line);background:var(--paper);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0}
 .lv b{font:400 30px/.8 var(--fv)}.lv .st{font-size:10.5px;letter-spacing:0}
@@ -271,11 +271,11 @@ body.ingame.gdone .kbd,body.gdone #game .tools,body.gdone #gClear{display:none}
   <div class="hometop"><button class="ib themeb" aria-label="Hell oder dunkel"></button></div>
   <div class="brand"><div class="logo" role="img" aria-label="Word by Word" id="logo"></div></div>
   <div class="homebtns">
-    <button class="big primary" id="bDaily"><b>Tagesrätsel</b><span id="dailySub"></span></button>
-    <button class="big" id="bQuick"><b>Quick Play</b><span>Zufälliges Rätsel, mittlere Schwierigkeit</span></button>
-    <button class="big" id="bLevels"><b>Level</b><span id="lvSub"></span></button>
+    <button class="big primary" id="bDaily"><b>Tagesrätsel</b><i class="dst" id="dailySub"></i></button>
+    <button class="big" id="bQuick"><b>Quick Play</b></button>
+    <button class="big" id="bLevels"><b>Level</b></button>
   </div>
-  <button class="big" id="bResume" hidden><b id="resumeT"></b><span id="resumeS"></span></button>
+  <button class="big" id="bResume" hidden><b id="resumeT"></b></button>
   <div class="music" id="musicHome"></div>
 </div>
 
@@ -298,15 +298,15 @@ body.ingame.gdone .kbd,body.gdone #game .tools,body.gdone #gClear{display:none}
     </div>
   </div>
   <div class="tools">
-    <button class="btn" id="bCheck">Prüfen</button>
-    <button class="btn" id="bTip">Tipp<small>−3</small></button>
+    <button class="btn" id="bCheck">Prüfen<small>−3</small></button>
+    <button class="btn" id="bTip">Tipp<small>−2</small></button>
     <button class="btn" id="bLetter">Buchstabe<small>−5</small></button>
     <button class="btn" id="bWord">Wort<small>−10</small></button>
   </div>
   <div class="cluebar"><button class="nav" id="prev" aria-label="Vorherige Frage">‹</button><div class="txt" id="cur"></div><button class="nav" id="next" aria-label="Nächste Frage">›</button></div>
   <div class="gridbox"><div class="grid" id="grid"></div></div>
   <div class="dock" id="dock">
-    <div class="solution" id="solution"><h3>Lösungswort <small>· antippen und direkt eingeben (+10)</small></h3><div class="solrow" id="solrow"></div></div>
+    <div class="solution" id="solution"><h3>Lösungswort <small>· antippen und direkt eingeben (+20)</small></h3><div class="solrow" id="solrow"></div></div>
     <div class="kbd" id="kbd"></div>
     <div class="donebar"><button class="btn p" id="bShowRes">★ Ergebnis</button><button class="btn" id="bDoneMenu">Menü</button></div>
   </div>
@@ -10349,7 +10349,10 @@ const planPuzzle=lv=>fromCompact(PLAN[lv-1]);
 const toCompact=P=>({W:P.W,H:P.H,w:P.words.map(w=>[w.a,w.r,w.c,w.d]),s:P.sol?[P.sol.word,P.sol.cells]:null});
 // Quick Play nutzt nur Wörter, die in keinem Level vorkommen, und merkt sich, was schon dran war
 const PLANWORDS=new Set(PLAN.flatMap(p=>p.w.map(w=>w[0])));
-const LEVELS=50,MAXPTS=150;
+const LEVELS=50,WPTS=10,SOLBONUS=20;
+// Punkte pro Wort: jedes Wort ist 10 wert, Hilfen ziehen nur bei diesem Wort ab (nie unter 0).
+// Richtiges Lösungswort (eingegeben, bevor es durchs Gitter feststeht) +20, falsches −5.
+// Sterne nach Anteil der Wortpunkte – ohne Hilfe gibt es also auch ohne Lösungswort-Bonus 3 Sterne.
 const KEY='kwr-app-v1';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -10359,9 +10362,9 @@ try{const s=window.claude?.hot?.data||JSON.parse(localStorage.getItem(KEY)||'nul
 if(!Array.isArray(save.seen))save.seen=[];
 const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(save))}catch(e){}};
 window.claude?.hot?.snapshot?.(()=>save);
-const starsFor=p=>p>=140?3:p>=100?2:p>=50?1:0;
+const starsFor=(p,base)=>{const q=p/(base||1);return q>=.9?3:q>=.7?2:q>=.4?1:0};
 const starHtml=n=>'★'.repeat(n)+'<i>'+'★'.repeat(3-n)+'</i>';
-const unlocked=()=>{let n=1;while(n<LEVELS&&save.levels[n])n++;return n};
+const unlocked=()=>{let n=1;while(n<LEVELS&&save.levels[n])n++;return n}; // nur noch Vorschlag – alle Level sind spielbar
 const totalStars=()=>Object.values(save.levels).reduce((s,l)=>s+(l.stars||0),0);
 
 /* ---------- Rätsel-Generator (feste Level über Seed, Quick Play zufällig) ---------- */
@@ -10493,15 +10496,12 @@ function logoMarkup(ink,bg,cell){
 }
 function renderLogo(){$('logo').innerHTML=`<svg viewBox="0 0 132 100" xmlns="http://www.w3.org/2000/svg">${logoMarkup('currentColor','var(--bg)','var(--paper)')}</svg>`}
 function renderHome(){
-  const ts=totalStars(),un=unlocked();
-  $('lvSub').textContent=`${Object.keys(save.levels).length} von ${LEVELS} geschafft · weiter mit Level ${un}`;
-  const today=dayKey(),dr=(save.daily||{})[today],dg=save.games.D,sn=streakNow();
-  $('dailySub').innerHTML=dr?`Heute gelöst · ${dr.score} Punkte ${'★'.repeat(dr.stars)}${sn?` · <span class="fire">Serie ${sn}</span>`:''} · ansehen & teilen`
-    :dg&&dg.day===today&&!dg.done?`Angefangen · ${dg.score} Punkte · weiterspielen`
-    :`${dayLabel(today)} · gleiches Rätsel für alle${sn?` · <span class="fire">Serie ${sn}</span>`:''}`;
+  const today=dayKey(),dr=(save.daily||{})[today];
+  // nur die Sterne von heute (gold), keine graue Zusatzschrift
+  $('dailySub').textContent=dr?'★'.repeat(dr.stars)+'☆'.repeat(3-dr.stars):'';
   $('bDaily').onclick=()=>startGame('D');
   const g=save.games.Q;const b=$('bResume');
-  if(g&&!g.done){b.hidden=false;$('resumeT').textContent='Quick Play fortsetzen';$('resumeS').textContent=`${g.score} Punkte · angefangenes Rätsel`;b.onclick=()=>startGame('Q')}
+  if(g&&!g.done){b.hidden=false;$('resumeT').textContent='Quick Play fortsetzen';b.onclick=()=>startGame('Q')}
   else b.hidden=true;
   renderMusic();
 }
@@ -10509,8 +10509,8 @@ const BANDS=[[1,10,'Leicht','Kurze Rätsel, bekannte Begriffe'],[11,25,'Mittel',
 function renderLevels(){
   const un=unlocked();
   $('lvStars').innerHTML='★';$('lvTxt').textContent=`${totalStars()} von ${LEVELS*3} Sternen`;
-  $('lvList').innerHTML=BANDS.map(([a,b,n,d])=>`<div class="band">${n}<span>${d}</span></div><div class="lvgrid">`+
-    Array.from({length:b-a+1},(_,i)=>{const lv=a+i,s=save.levels[lv];const lock=lv>un;
+  $('lvList').innerHTML=BANDS.map(([a,b,n,d])=>`<div class="band">${n}</div><div class="lvgrid">`+
+    Array.from({length:b-a+1},(_,i)=>{const lv=a+i,s=save.levels[lv];const lock=false;
       return`<button class="lv${lock?' lock':''}${lv===un&&!s?' next':''}" data-lv="${lv}" ${lock?'disabled aria-label="gesperrt"':''}><b>${lock?'<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2h1v7h-9V7zm1.5 0h4V5a2 2 0 0 0-4 0z" fill="currentColor"/></svg>':lv}</b><span class="st">${s?starHtml(s.stars):lock?'':'<i>★★★</i>'}</span></button>`}).join('')+'</div>').join('');
 }
 $('lvList').addEventListener('click',e=>{const b=e.target.closest('.lv');if(!b||b.disabled)return;startGame('L'+b.dataset.lv)});
@@ -10530,7 +10530,7 @@ const prevDay=k=>{const [y,m,d]=k.split('-').map(Number);return dayKey(new Date(
 const hashStr=t=>{let h=2166136261;for(const c of t){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
 const streakNow=()=>{const st=save.streak;if(!st)return 0;const t=dayKey();return st.last===t||st.last===prevDay(t)?st.n:0};
 function shareDaily(day){const r=(save.daily||{})[day];if(!r)return;const n=streakNow();
-  const text=`Kreuzworträtsel · Tagesrätsel ${dayLabel(day)}\n${'★'.repeat(r.stars)}${'☆'.repeat(3-r.stars)} ${r.score}/${MAXPTS} Punkte${n>1?` · 🔥 ${n} Tage in Folge`:''}\nSchaffst du mehr? ${PAGES_URL}`;
+  const text=`Kreuzworträtsel · Tagesrätsel ${dayLabel(day)}\n${'★'.repeat(r.stars)}${'☆'.repeat(3-r.stars)} ${r.score}${r.max?'/'+r.max:''} Punkte${n>1?` · 🔥 ${n} Tage in Folge`:''}\nSchaffst du mehr? ${PAGES_URL}`;
   if(navigator.share)navigator.share({text}).catch(()=>{});
   else if(navigator.clipboard)navigator.clipboard.writeText(text).then(()=>toast('Ergebnis kopiert – jetzt einfügen und schicken'),()=>toast(text));
   else toast(text)}
@@ -10544,7 +10544,7 @@ function startGame(id){solMode=-1;
   if(!g||(g.done&&id!=='D')||(g.lv&&g.pv!==PLAN_V)){
     const lv=id[0]==='L'?+id.slice(1):0;
     const day=id==='D'?dayKey():undefined;
-    g={id,day,seed:lv?lv*7919+13:day?hashStr('kwr-tag-'+day):Math.floor(Math.random()*1e9),lv,pv:PLAN_V,L:null,rev:[],tips:[],score:MAXPTS,done:false};
+    g={id,day,seed:lv?lv*7919+13:day?hashStr('kwr-tag-'+day):Math.floor(Math.random()*1e9),lv,pv:PLAN_V,L:null,rev:[],tips:[],pen:{},solPen:0,score:0,done:false};
     save.games[id]=g;
   }
   G=g;show('game');
@@ -10556,7 +10556,7 @@ function startGame(id){solMode=-1;
     else{P=fromCompact(G.P);
       if(!P){P=buildPuzzle(G.seed,G.cfg,{bank:G.id==='D'?BANK.filter(b=>!PLANWORDS.has(b.a)):quickBank(G.cfg)});G.P=toCompact(P);G.L=null;
         save.seen=[...new Set([...save.seen,...P.words.map(w=>w.a)])];persist()}}
-    setupBoard();if(G.done)setTimeout(()=>{if(G&&G.done&&!$('game').hidden)result(starsFor(G.score))},250);
+    setupBoard();if(G.done)setTimeout(()=>{if(G&&G.done&&!$('game').hidden)result(starsFor(G.score,baseMax()))},250);
   },20));
 }
 function setupBoard(){requestAnimationFrame(()=>requestAnimationFrame(fitGrid));
@@ -10569,10 +10569,10 @@ function setupBoard(){requestAnimationFrame(()=>requestAnimationFrame(fitGrid));
   let num=0;for(let k=0;k<W*H;k++){const s=WORDS.filter(w=>w.cells[0]===k);if(s.length){num++;cells[k].num=num;s.forEach(w=>w.num=num)}}
   order=[...WORDS.keys()].sort((a,b)=>(WORDS[a].d===WORDS[b].d?0:WORDS[a].d==='A'?-1:1)||WORDS[a].num-WORDS[b].num);
   // altes Spielstand-Gitter passt nicht mehr (z. B. nach einem Update) -> Rätsel frisch beginnen
-  if(!G.L||G.L.length!==W*H||G.L.some((x,k)=>x&&!cells[k])){G.L=Array(W*H).fill('');G.rev=[];G.tips=[];G.ok=[];G.sw=[];G.score=MAXPTS}
-  if(!G.ok)G.ok=[];if(!G.sw)G.sw=[];
+  if(!G.L||G.L.length!==W*H||G.L.some((x,k)=>x&&!cells[k])){G.L=Array(W*H).fill('');G.rev=[];G.tips=[];G.ok=[];G.sw=[];G.pen={};G.solPen=0;G.solB=false}
+  if(!G.ok)G.ok=[];if(!G.sw)G.sw=[];if(!G.pen)G.pen={},G.solPen=0,G.legacy=true;
   WORDS.forEach((w,wi)=>{if(!G.sw.includes(wi)&&w.cells.every(k=>G.L[k]===cells[k].ch)){G.sw.push(wi);w.cells.forEach(k=>{if(!G.ok.includes(k))G.ok.push(k)})}});
-  bad.clear();jumpFrom=null;
+  bad.clear();jumpFrom=null;rescore();
   grid.innerHTML=cells.map((c,k)=>c?`<div class="cell${c.sol>=0?' sol':''}" data-k="${k}">${c.num?`<span class="n">${c.num}</span>`:''}<span class="l"></span>${c.sol>=0?`<span class="s">${c.sol+1}</span>`:''}</div>`:'<div class="cell x"></div>').join('');
   $('solution').hidden=!P.sol;
   if(P.sol){$('solrow').style.setProperty('--n',P.sol.word.length);$('solrow').classList.toggle('long',P.sol.word.length>=12);$('solrow').innerHTML=P.sol.word.split('').map((_,i)=>`<div class="sbox"><i>${i+1}</i><span></span></div>`).join('')}
@@ -10593,14 +10593,20 @@ function render(){
   $('solution').classList.toggle('active',solMode>=0);
   const w=WORDS[wi];
   const opt=d=>{const v=WORDS[cells[cur.k][d]];return`<button class="pick${cur.d===d?' on':''}" data-d="${d}"><b>${v.num} <span class="dir">${d==='A'?ARROW_A:ARROW_D}</span></b><span class="c">${esc(v.clue)}</span></button>`};
-  if(!flashT&&solMode>=0)$('cur').innerHTML=`<b>Lösungswort</b> Buchstabe ${solMode+1} von ${P.sol.word.length} · richtig = +10 Punkte`;
+  if(!flashT&&solMode>=0)$('cur').innerHTML=`<b>Lösungswort</b> Buchstabe ${solMode+1} von ${P.sol.word.length} · richtig = +${SOLBONUS}, falsch = −5`;
   else if(!flashT&&choose===cur.k&&cells[cur.k]&&cells[cur.k].A>=0&&cells[cur.k].D>=0)$('cur').innerHTML=`<div class="choose" role="group" aria-label="Richtung wählen">${opt('A')}${opt('D')}</div>`;
   else if(!flashT)$('cur').innerHTML=w?`<b>${w.num} <span class="dir" aria-label="${w.d==='A'?'waagerecht':'senkrecht'}">${w.d==='A'?ARROW_A:ARROW_D}</span></b>${esc(w.clue)} <span style="color:var(--mute)">(${w.a.length})</span>${w.um&&w.um.length?w.um.map(u=>` <span class="um">${u}</span>`).join(''):''}${G.tips.includes(wi)?`<span class="tip"><b>Tipp:</b> ${esc(w.tip)}</span>`:''}`:'';
   document.body.classList.toggle('gdone',!!G.done);
   $('bCheck').classList.toggle('dim',!checkable());
-  $('gscore').textContent=`${G.score} Punkte`;$('gstars').innerHTML=starHtml(starsFor(G.score));
+  rescore();$('gscore').textContent=`${G.score} Punkte`;$('gstars').innerHTML=starHtml(starsFor(G.score,baseMax()));
 }
-function penalty(n){if(n<=0)return;G.score=Math.max(0,G.score-n);const s=$('gscore');s.classList.remove('hit');void s.offsetWidth;s.classList.add('hit')}
+const baseMax=()=>WORDS.length*WPTS;
+// angezeigte Punktzahl = was man noch erreichen kann (sinkt mit Hilfen, steigt mit Lösungswort-Bonus)
+function rescore(){if(!G||!P||(G.legacy&&G.done))return;let s=0;WORDS.forEach((w,wi)=>s+=Math.max(0,WPTS-(G.pen[wi]||0)));
+  G.score=Math.max(0,s+(G.solB?SOLBONUS:0)-(G.solPen||0));G.max=baseMax()}
+function penalty(n,wi){if(n<=0)return;const before=G.score;
+  if(wi===undefined||wi<0)G.solPen=(G.solPen||0)+n;else G.pen[wi]=Math.min(WPTS,(G.pen[wi]||0)+n);
+  rescore();if(G.score===before)return;const s=$('gscore');s.classList.remove('hit');void s.offsetWidth;s.classList.add('hit')}
 function status(t,kind,ms=3200){const bar=document.querySelector('.cluebar');$('cur').textContent=t;bar.dataset.kind=kind||'';clearTimeout(flashT);flashT=setTimeout(()=>{flashT=0;bar.dataset.kind='';render()},ms)}
 function select(k,d){if(!cells[k])return;if(cells[k][d]<0)d=d==='A'?'D':'A';cur={k,d};jumpFrom=null;choose=-1;solMode=-1;render()}
 function nextWord(dir){
@@ -10613,8 +10619,8 @@ function step(){const w=WORDS[curWord()],i=w.cells.indexOf(cur.k)+1;if(i<w.cells
 function checkDone(delay=650){
   if(G.done||!cells.every((c,k)=>!c||G.L[k]===c.ch))return;
   G.done=true;bad.clear();WORDS.forEach((w,wi)=>{if(!G.sw.includes(wi))G.sw.push(wi)});cells.forEach((c,k)=>{if(c&&!G.ok.includes(k))G.ok.push(k)});
-  const stars=starsFor(G.score);
-  if(G.id==='D'){save.daily=save.daily||{};if(!save.daily[G.day])save.daily[G.day]={score:G.score,stars};
+  rescore();const stars=starsFor(G.score,baseMax());
+  if(G.id==='D'){save.daily=save.daily||{};if(!save.daily[G.day])save.daily[G.day]={score:G.score,stars,max:baseMax()+(P.sol?SOLBONUS:0)};
     const st=save.streak||{last:null,n:0};if(st.last!==G.day)save.streak={last:G.day,n:st.last===prevDay(G.day)?st.n+1:1}}
   if(G.lv){const old=save.levels[G.lv];if(!old||G.score>old.best)save.levels[G.lv]={best:G.score,stars:Math.max(stars,old?old.stars:0)}}
   persist();render();sfx('win');setTimeout(()=>result(stars),delay);
@@ -10734,7 +10740,7 @@ function keyPop(b){const r=b.getBoundingClientRect();if(r.width<12)return;
 addEventListener('pointerup',()=>{if(!kpop.hidden){clearTimeout(kpopT);kpopT=setTimeout(()=>kpop.hidden=true,60)}});
 addEventListener('pointercancel',()=>kpop.hidden=true);
 // Wort-Prüfung: Ist ein Wort komplett eingetippt, gibt es sofort Rückmeldung (richtig = Sterne, falsch = Fehlerton, kostenlos).
-// Der Prüfen-Knopf prüft die schon eingetragenen Buchstaben des aktuellen Worts: richtige werden grün und fest, falsche rot (−5).
+// Der Prüfen-Knopf prüft die schon eingetragenen Buchstaben des aktuellen Worts: richtige werden grün und fest, falsche rot (−3 aufs Wort).
 const isFull=()=>cells.every((c,k)=>!c||G.L[k]);
 const wrongWords=()=>WORDS.filter(w=>w.cells.some(k=>G.L[k]!==cells[k].ch)).length;
 function checkable(){const wi=curWord();if(!G||G.done||wi<0)return false;return WORDS[wi].cells.some(k=>G.L[k]&&!locked(k)&&!bad.has(k))}
@@ -10743,11 +10749,11 @@ function solCur(){const [r,c]=P.sol.cells[solMode];cur.k=r*W+c;if(cells[cur.k][c
 const solKeys=()=>P.sol?P.sol.cells.map(([r,c])=>r*W+c):[];
 function solBonus(){const ks=solKeys();
   ks.forEach(k=>{G.L[k]=cells[k].ch;bad.delete(k);if(!locked(k))G.ok.push(k)});solMode=-1;
-  const plus=Math.min(10,MAXPTS-G.score);G.score+=plus;G.solB=true;
+  G.solB=true;rescore();
   const r=evalWords(ks);persist();render();r.solved.forEach(sparkle);sfx('word');
   [...$('solrow').children].forEach((b,i)=>{b.classList.remove('win');void b.offsetWidth;b.style.animationDelay=i*45+'ms';b.classList.add('win')});
   if(cells.every((c,k)=>!c||G.L[k]===c.ch)){checkDone(1200);return}
-  status(`★ Lösungswort richtig!${plus?` +${plus} Punkte`:''} Jetzt die restlichen Wörter lösen`,'ok',3200)}
+  status(`★ Lösungswort richtig! +${SOLBONUS} Punkte – jetzt die restlichen Wörter lösen`,'ok',3200)}
 function afterInput(r={solved:[],wrong:[]}){if(G.done)return;
   r.solved.forEach(sparkle);
   if(cells.every((c,k)=>!c||G.L[k]===c.ch)){checkDone();return}
@@ -10760,24 +10766,24 @@ $('bCheck').onclick=()=>{if(!G||G.done)return;solMode=-1;const wi=curWord(),w=WO
   if(!checkable()){status(w.cells.some(k=>G.L[k]&&!locked(k))?'Diese Buchstaben wurden schon geprüft – ändere sie zuerst':w.cells.some(k=>locked(k))?'Trag neue Buchstaben ein, dann prüfen':'Trag erst Buchstaben in dieses Wort ein','',1800);return}
   let ok=0,no=0;const okKeys=[];
   w.cells.forEach(k=>{if(!G.L[k]||locked(k))return;if(G.L[k]===cells[k].ch){G.ok.push(k);okKeys.push(k);ok++}else{bad.add(k);no++}});
-  penalty(5);persist();render();sfx(no?'bad':'ok');
+  penalty(3,wi);persist();render();sfx(no?'bad':'ok');
   okKeys.forEach(k=>{const l=el(k).querySelector('.l');l.classList.remove('shake');l.style.animationDelay='0ms';void l.offsetWidth;l.classList.add('pop')});
   if(no)setTimeout(()=>document.querySelectorAll('.cell.bad .l').forEach(e=>{e.classList.remove('pop');e.style.animationDelay='';e.classList.add('shake')}),70);
-  status(no?`✗ ${no} falsch${ok?`, ${ok} richtig`:''} (−5 Punkte)`:`✓ ${ok} ${ok===1?'Buchstabe':'Buchstaben'} richtig (−5 Punkte)`,no?'bad':'ok',2200)};
-$('bTip').onclick=()=>{solMode=-1;const wi=curWord();if(wi<0||G.done)return;if(!G.tips.includes(wi)){G.tips.push(wi);penalty(3);persist();sfx('tip')}if(flashT){clearTimeout(flashT);flashT=0;document.querySelector('.cluebar').dataset.kind=''}render()};
+  status(no?`✗ ${no} falsch${ok?`, ${ok} richtig`:''} (−3 Punkte)`:`✓ ${ok} ${ok===1?'Buchstabe':'Buchstaben'} richtig (−3 Punkte)`,no?'bad':'ok',2200)};
+$('bTip').onclick=()=>{solMode=-1;const wi=curWord();if(wi<0||G.done)return;if(!G.tips.includes(wi)){G.tips.push(wi);penalty(2,wi);persist();sfx('tip')}if(flashT){clearTimeout(flashT);flashT=0;document.querySelector('.cluebar').dataset.kind=''}render()};
 $('bLetter').onclick=()=>{if(G.done)return;solMode=-1;freeCur();const k=cur.k,c=cells[k];if(locked(k))return;
-  if(G.L[k]!==c.ch)penalty(5);G.L[k]=c.ch;G.rev.push(k);bad.delete(k);sfx('reveal');step();
+  if(G.L[k]!==c.ch)penalty(5,curWord());G.L[k]=c.ch;G.rev.push(k);bad.delete(k);sfx('reveal');step();
   const r=evalWords([k]);persist();render();afterInput({solved:r.solved,wrong:[]})};
 $('bWord').onclick=()=>{if(G.done)return;solMode=-1;const w=WORDS[curWord()];if(w.cells.every(k=>G.L[k]===cells[k].ch))return;sfx('reveal');
-  w.cells.forEach(k=>{if(G.L[k]!==cells[k].ch){G.L[k]=cells[k].ch;if(!G.rev.includes(k))G.rev.push(k)}bad.delete(k)});penalty(10);
+  w.cells.forEach(k=>{if(G.L[k]!==cells[k].ch){G.L[k]=cells[k].ch;if(!G.rev.includes(k))G.rev.push(k)}bad.delete(k)});penalty(WPTS,WORDS.indexOf(w));
   const r=evalWords(w.cells);persist();render();afterInput({solved:r.solved.filter(x=>x!==WORDS.indexOf(w)),wrong:[]})};
 // Ergebnis
 const PRAISE=['Geschafft – nächstes Mal mit weniger Hilfe!','Geschafft!','Stark gerätselt!','Perfekt!'];
-$('bShowRes').onclick=()=>{if(G&&G.done)result(starsFor(G.score))};$('bDoneMenu').onclick=()=>$('exit').click();
+$('bShowRes').onclick=()=>{if(G&&G.done)result(starsFor(G.score,baseMax()))};$('bDoneMenu').onclick=()=>$('exit').click();
 function result(stars){
   const isLv=!!G.lv,last=G.lv===LEVELS;
   $('mcard').innerHTML=`<div class="bigstars">${starHtml(stars)}</div><h2>${PRAISE[stars]}</h2>
-    <div class="pts">${G.score} von ${MAXPTS} Punkten${isLv?` · Level ${G.lv}`:''}</div>
+    <div class="pts">${G.score} von ${baseMax()+(P.sol?SOLBONUS:0)} Punkten${isLv?` · Level ${G.lv}`:''}${P.sol?`<br>Lösungswort-Bonus: ${G.solB?'+'+SOLBONUS:'verpasst'}`:''}</div>
     ${P.sol?`<div>Lösungswort: <span class="sw">${P.sol.word}</span></div>`:''}
     ${G.id==='D'?`<div class="pts">Tagesrätsel ${dayLabel(G.day)}${streakNow()?` · Serie: ${streakNow()} ${streakNow()===1?'Tag':'Tage'}`:''}</div>`:''}
     <div class="mbtns">${G.id==='D'?`<button class="btn p" data-a="share">Ergebnis teilen</button>`:isLv?(last?'':`<button class="btn p" data-a="next">Level ${G.lv+1}</button>`)+`<button class="btn" data-a="again">Nochmal spielen</button>`:`<button class="btn p" data-a="quick">Neues Rätsel</button>`}<button class="btn" data-a="view">Rätsel ansehen</button><button class="btn" data-a="menu">Menü</button></div>`;
