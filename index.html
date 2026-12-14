@@ -31,16 +31,17 @@
  --bad:#c42f1f;--good:#2c7a33;--gold:#bf8700;
  --kb:#d1d3d9;--key:#fff;--fkey:#abb0ba;--kshadow:#898a8d;--kink:#000;--fi:-apple-system,'SF Pro Text',system-ui,'Helvetica Neue',sans-serif;
  --fb:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;--fp:'Silkscreen','JetBrains Mono',ui-monospace,monospace;--fv:'VT323','JetBrains Mono',ui-monospace,monospace}
+/* Dunkel: Farbkarte von iOS (Hintergründe, Grautöne, Systemfarben Pink/Grün/Rot/Gelb) */
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;
- --bg:#0a0a0a;--paper:#111111;--ink:#e9e9e4;--mute:#8d8d87;--line:#d0d0ca;--cline:#8f8f8a;--soft:#1e1e1e;--gridl:rgba(255,255,255,.055);--dot:rgba(233,233,228,.5);
- --hl:#262626;--hi:#e9e9e4;--hiink:#0a0a0a;--sol:#1f1219;--solring:#ff5c9d;--acc:#ff5c9d;
- --bad:#ff5b4b;--good:#5ddc86;--gold:#ffcb3d;
- --kb:#2b2b2d;--key:#6b6b6e;--fkey:#47474a;--kshadow:#151515;--kink:#fff}}
+ --bg:#000;--paper:#1c1c1e;--ink:#fff;--mute:#8e8e93;--line:#48484a;--cline:#7c7c80;--soft:#2c2c2e;--gridl:rgba(255,255,255,.045);--dot:rgba(235,235,245,.28);
+ --hl:#3a3a3c;--hi:#ff375f;--hiink:#fff;--sol:#371f25;--solring:#ff375f;--acc:#ff375f;
+ --bad:#ff453a;--good:#30d158;--gold:#ffd60a;
+ --kb:#2c2c2e;--key:#636366;--fkey:#3a3a3c;--kshadow:#000;--kink:#fff}}
 :root[data-theme=dark]{color-scheme:dark;
- --bg:#0a0a0a;--paper:#111111;--ink:#e9e9e4;--mute:#8d8d87;--line:#d0d0ca;--cline:#8f8f8a;--soft:#1e1e1e;--gridl:rgba(255,255,255,.055);--dot:rgba(233,233,228,.5);
- --hl:#262626;--hi:#e9e9e4;--hiink:#0a0a0a;--sol:#1f1219;--solring:#ff5c9d;--acc:#ff5c9d;
- --bad:#ff5b4b;--good:#5ddc86;--gold:#ffcb3d;
- --kb:#2b2b2d;--key:#6b6b6e;--fkey:#47474a;--kshadow:#151515;--kink:#fff}
+ --bg:#000;--paper:#1c1c1e;--ink:#fff;--mute:#8e8e93;--line:#48484a;--cline:#7c7c80;--soft:#2c2c2e;--gridl:rgba(255,255,255,.045);--dot:rgba(235,235,245,.28);
+ --hl:#3a3a3c;--hi:#ff375f;--hiink:#fff;--sol:#371f25;--solring:#ff375f;--acc:#ff375f;
+ --bad:#ff453a;--good:#30d158;--gold:#ffd60a;
+ --kb:#2c2c2e;--key:#636366;--fkey:#3a3a3c;--kshadow:#000;--kink:#fff}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{margin:0;overscroll-behavior:none}
@@ -10948,14 +10949,14 @@ const curTheme=()=>save.theme||(darkMQ.matches?'dark':'light');
 function applyTheme(){const t=curTheme();
   if(save.theme)document.documentElement.dataset.theme=save.theme;else delete document.documentElement.dataset.theme;
   document.querySelectorAll('.themeb').forEach(b=>{b.innerHTML=t==='dark'?IC_MOON:IC_SUN;b.setAttribute('aria-label',t==='dark'?'Dunkler Modus – tippen für hell':'Heller Modus – tippen für dunkel')});
-  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='dark'?'#0a0a0a':'#e6e1d5'}
+  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='dark'?'#000000':'#e6e1d5'}
 document.addEventListener('click',e=>{if(!e.target.closest('.themeb'))return;save.theme=curTheme()==='dark'?'light':'dark';persist();applyTheme();sfx('key')});
 darkMQ.addEventListener?.('change',applyTheme);
 applyTheme();renderLogo();show('home');
 }
 </script>
 
-<script>(function(){const BUILD='41063e433a';
+<script>(function(){const BUILD='22f52fa663';
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})}).catch(()=>{}));
 function check(){if(location.protocol!=='https:'&&location.hostname!=='localhost')return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();let seen='';try{seen=sessionStorage.getItem('kwr-upd')||''}catch(e){}if(v&&v!==BUILD&&seen!==v){try{sessionStorage.setItem('kwr-upd',v)}catch(e){}window.__updPending=true;const g=document.getElementById('game');if(!g||g.hidden)location.reload()}}).catch(()=>{})}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setTimeout(check,1500)})();</script>
