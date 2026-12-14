@@ -10768,16 +10768,10 @@ const PROG=[[[53,57,60,64],[52,55,59,62],[50,53,57,60],[48,52,55,59]],[[57,60,64
 const NAMES=['Regentag','Nachtcafé','Sonntagmorgen','Bibliothek','Kerzenschein','Wolkenzug','Teekanne','Spätschicht'];
 const music={ctx:null,on:false,timer:0,step:0,next:0,track:null};
 const mtof=m=>440*2**((m-69)/12);
-// iOS schaltet Web-Audio bei Lautlos stumm. Gegenmittel: Audio-Session auf „Wiedergabe“ setzen
-// (Safari 16.4+) und zusätzlich einen stummen <audio>-Clip in Dauerschleife abspielen (ältere iOS-Versionen).
-let silentEl=null;
-function silentWav(){const sr=8000,n=sr/2,b=new Uint8Array(44+n),v=new DataView(b.buffer),w=(o,s)=>{for(let i=0;i<s.length;i++)b[o+i]=s.charCodeAt(i)};
-  w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);b.fill(128,44);
-  let bin='';for(const x of b)bin+=String.fromCharCode(x);return'data:audio/wav;base64,'+btoa(bin)}
-function iosUnlock(){
-  try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
-  try{if(!silentEl){silentEl=document.createElement('audio');silentEl.src=silentWav();silentEl.loop=true;silentEl.setAttribute('playsinline','');silentEl.setAttribute('x-webkit-airplay','deny')}const p=silentEl.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}
-}
+// Ton mischt sich mit anderer Musik (Spotify, Apple Music …) statt sie anzuhalten:
+// Audio-Session „ambient“ (Safari 17+). Folge: wie bei Spielen üblich bleibt die App im Lautlos-Modus stumm.
+function iosUnlock(){try{if(navigator.audioSession&&navigator.audioSession.type!=='ambient')navigator.audioSession.type='ambient'}catch(e){}}
+iosUnlock();
 function mInit(){
   if(music.ctx)return;const A=new(window.AudioContext||window.webkitAudioContext)();music.ctx=A;
   const lp=A.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2300;lp.Q.value=.4;
@@ -10813,7 +10807,7 @@ function schedule(){
 }
 function mPlay(){iosUnlock();try{mInit()}catch(e){music.err=true;renderMusic();return}const A=music.ctx;const r=A.resume&&A.resume();if(r&&r.then)r.then(()=>{if(A.state!=='running'){music.err=true;renderMusic()}}).catch(()=>{music.err=true;renderMusic()});if(!music.track)newTrack();music.next=A.currentTime+.08;
   music.master.gain.cancelScheduledValues(A.currentTime);music.master.gain.setTargetAtTime(.32,A.currentTime,.6);clearInterval(music.timer);music.timer=setInterval(schedule,40);music.on=true;save.music=true;persist();renderMusic()}
-function mStop(){if(silentEl)silentEl.pause();if(!music.ctx)return;const A=music.ctx;music.master.gain.setTargetAtTime(0,A.currentTime,.15);setTimeout(()=>clearInterval(music.timer),500);music.on=false;save.music=false;persist();renderMusic()}
+function mStop(){if(!music.ctx)return;const A=music.ctx;music.master.gain.setTargetAtTime(0,A.currentTime,.15);setTimeout(()=>clearInterval(music.timer),500);music.on=false;save.music=false;persist();renderMusic()}
 function mNext(){newTrack();if(music.on){music.next=music.ctx.currentTime+.1}else mPlay();renderMusic()}
 const IC_PLAY='<svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>',IC_PAUSE='<svg viewBox="0 0 16 16"><path d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z" fill="currentColor"/></svg>',IC_NEXT='<svg viewBox="0 0 16 16"><path d="M2.5 2.5v11l7-5.5zM10.5 2.5h3v11h-3z" fill="currentColor"/></svg>',IC_NOTE='<svg viewBox="0 0 16 16"><path d="M6 2.5 14 1v9.5a2.2 2.2 0 1 1-1.5-2.1V4.3L7.5 5.2v7.3A2.2 2.2 0 1 1 6 10.4z" fill="currentColor"/></svg>';
 function renderMusic(){
