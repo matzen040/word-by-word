@@ -83,7 +83,14 @@ h2{margin:0;font:400 34px/1 var(--fv);letter-spacing:.02em}
 .home::after{content:'';margin-top:auto}
 .hometop{display:flex;justify-content:space-between;margin-bottom:-6px}
 .ib.musicb svg{width:20px;height:20px}
-.brand{display:flex;justify-content:center;padding:4px 0 18px;margin-top:auto}
+.brand{display:flex;justify-content:center;align-items:flex-end;gap:10px;padding:4px 0 18px;margin-top:auto}
+.ib.brandb svg{width:20px;height:20px;shape-rendering:crispEdges;fill:currentColor}
+.ib.brandb{margin-bottom:2px}
+.brand .logo{max-width:calc(100% - 96px)}.brand .ib{flex:none}
+.infotab{display:grid;gap:0;text-align:left;border-top:2px dotted var(--dot);padding-top:6px}
+.infotab div{display:flex;justify-content:space-between;gap:10px;padding:7px 2px;border-bottom:1px dashed color-mix(in srgb,var(--ink) 18%,transparent);font:400 12px/1.2 var(--fp);text-transform:uppercase;letter-spacing:.04em}
+.infotab div b{font:400 22px/.8 var(--fv);letter-spacing:.02em;color:var(--ink)}
+.mcard .note{font-size:12.5px;line-height:1.45;color:var(--mute)}
 .logo{flex:none;width:min(72%,250px,calc((100svh - 360px) * 1.32));min-width:120px;aspect-ratio:132/100;color:var(--ink)}
 .logo svg{display:block;width:100%;height:100%}
 .homebtns{display:grid;gap:10px}
@@ -333,7 +340,7 @@ body.ingame.gdone #dock{background:transparent;border-top-color:transparent;box-
 
 <div id="home" class="wrap home">
   <div class="hometop"><button class="ib musicb" id="mHome" aria-label="Musik"></button><button class="ib themeb" aria-label="Hell oder dunkel"></button></div>
-  <div class="brand"><div class="logo" role="img" aria-label="Word by Word" id="logo"></div></div>
+  <div class="brand"><button class="ib brandb" id="bRank" aria-label="Rangliste"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h8v1h2v3h-1v1h-1v1H9v1H7v1h1v1h1v2H3v-2h1V9h1V8H3V7H2V6H1V5H0V2h2zm0 2H1v1h1zm8 0v1h1V3zM5 2v1H4v2h1V3h1V2z"/></svg></button><div class="logo" role="img" aria-label="Word by Word" id="logo"></div><button class="ib brandb" id="bFriends" aria-label="Freunde"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v1h1v3H5v1H2V5H1V2h1zM0 8h1V7h5v1h1v4H0zM8 2h2v1h1v2h-1v1H8V5H7V3h1zM8 7h3v1h1v4H8V9H7V8h1z"/></svg></button></div>
   <div class="homebtns">
     <button class="big primary" id="bDaily"><b>Tagesrätsel</b><i class="dst" id="dailySub"></i></button>
     <button class="big" id="bQuick"><b>Quick Play</b></button>
@@ -12508,7 +12515,19 @@ $('bQuick').onclick=()=>{const g=save.games.Q;
   if(!g||g.done){delete save.games.Q;startGame('Q');return}
   $('mcard').innerHTML=`<h2>Quick Play</h2><div class="mbtns"><button class="btn p" data-a="qcont">▶ Weiterspielen</button><button class="btn" data-a="quick">Neues Spiel</button><button class="btn" data-a="close">Zurück</button></div>`;
   $('modal').dataset.kind='qmenu';$('modal').hidden=false;sfx('key')};
-$('modal').addEventListener('click',e=>{if(e.target===$('modal')&&$('modal').dataset.kind==='qmenu')$('modal').hidden=true});
+$('modal').addEventListener('click',e=>{if(e.target===$('modal')&&['qmenu','info'].includes($('modal').dataset.kind))$('modal').hidden=true});
+// Rangliste & Freunde: vorerst die eigenen Bestwerte; online vergleichen braucht einen Server
+function infoModal(html){$('mcard').innerHTML=html;$('modal').dataset.kind='info';$('modal').hidden=false;sfx('key')}
+$('bRank').onclick=()=>{const solved=CATS.reduce((s,[c])=>s+solvedCount(c),0),hon=CATS.reduce((s,[c])=>s+Object.values(lvStore(c)).filter(l=>l.honor).length,0);
+  const days=Object.keys(save.daily||{}).length,best=Math.max(0,...Object.values(save.daily||{}).map(d=>d.score||0));
+  const row=(t,v)=>`<div><span>${t}</span><b>${v}</b></div>`;
+  infoModal(`<h2>Rangliste</h2><div class="infotab">${row('Sterne',`${allStars()} / ${CATS.length*LEVELS*3}`)}${row('Level gelöst',`${solved} / ${CATS.length*LEVELS}`)}${row('Ehrungen ✦',hon)}${row('Tagesrätsel gespielt',days)}${row('Beste Tagesrätsel-Punkte',best)}${row('Serie',`${streakNow()} ${streakNow()===1?'Tag':'Tage'}`)}</div>
+    <div class="note">Deine Bestwerte. Die Online-Rangliste mit anderen Spielern kommt bald.</div><div class="mbtns"><button class="btn" data-a="close">Schließen</button></div>`)};
+$('bFriends').onclick=()=>{infoModal(`<h2>Freunde</h2><div class="note">Bald kannst du hier Freunde hinzufügen und eure Ergebnisse vergleichen. Bis dahin: lade sie einfach zum Mitspielen ein.</div>
+    <div class="mbtns"><button class="btn p" data-x="invite">Freunde einladen</button><button class="btn" data-a="close">Schließen</button></div>`)};
+$('mcard').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;
+  if(b.dataset.x==='invite'){const text=`Lust auf Kreuzworträtsel? Spiel mit mir Word by Word: ${PAGES_URL}`;
+    if(navigator.share)navigator.share({text}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(text).then(()=>toast('Link kopiert – jetzt einfügen und schicken'),()=>toast(text));else toast(text)}});
 $('exit').onclick=()=>{persist();$('gPop').hidden=true;show(G&&G.lv?'levels':'home')};
 
 /* ---------- Spiel ---------- */
@@ -12950,7 +12969,7 @@ applyTheme();renderLogo();show('home');
 }
 </script>
 
-<script>(function(){const BUILD='78d26d1f47';
+<script>(function(){const BUILD='9fd353158c';
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})}).catch(()=>{}));
 function check(){if(location.protocol!=='https:'&&location.hostname!=='localhost')return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();let seen='';try{seen=sessionStorage.getItem('kwr-upd')||''}catch(e){}if(v&&v!==BUILD&&seen!==v){try{sessionStorage.setItem('kwr-upd',v)}catch(e){}window.__updPending=true;const g=document.getElementById('game');if(!g||g.hidden)location.reload()}}).catch(()=>{})}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setTimeout(check,1500)})();</script>
