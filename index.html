@@ -71,7 +71,8 @@ h2{margin:0;font:400 34px/1 var(--fv);letter-spacing:.02em}
 .st{color:var(--gold);letter-spacing:1px}.st i{font-style:normal;color:color-mix(in srgb,var(--mute) 45%,transparent)}
 /* Start */
 .home{display:grid;gap:16px}
-.hometop{display:flex;justify-content:flex-end;margin-bottom:-6px}
+.hometop{display:flex;justify-content:space-between;margin-bottom:-6px}
+.ib.musicb svg{width:20px;height:20px}
 .brand{display:flex;justify-content:center;padding:4px 0 14px;border-bottom:2px dotted var(--dot)}
 .logo{flex:none;width:min(72%,250px);aspect-ratio:132/100;color:var(--ink)}
 .logo svg{display:block;width:100%;height:100%}
@@ -268,7 +269,7 @@ body.ingame.gdone .kbd,body.gdone #game .tools,body.gdone #gClear{display:none}
 
 
 <div id="home" class="wrap home">
-  <div class="hometop"><button class="ib themeb" aria-label="Hell oder dunkel"></button></div>
+  <div class="hometop"><button class="ib musicb" id="mHome" aria-label="Musik"></button><button class="ib themeb" aria-label="Hell oder dunkel"></button></div>
   <div class="brand"><div class="logo" role="img" aria-label="Word by Word" id="logo"></div></div>
   <div class="homebtns">
     <button class="big primary" id="bDaily"><b>Tagesrätsel</b><i class="dst" id="dailySub"></i></button>
@@ -276,7 +277,6 @@ body.ingame.gdone .kbd,body.gdone #game .tools,body.gdone #gClear{display:none}
     <button class="big" id="bLevels"><b>Level</b></button>
   </div>
   <button class="big" id="bResume" hidden><b id="resumeT"></b></button>
-  <div class="music" id="musicHome"></div>
 </div>
 
 <div id="levels" class="wrap" hidden>
@@ -10847,16 +10847,17 @@ function mPlay(){iosUnlock();try{mInit()}catch(e){music.err=true;renderMusic();r
   music.master.gain.cancelScheduledValues(A.currentTime);music.master.gain.setTargetAtTime(.32,A.currentTime,.6);clearInterval(music.timer);music.timer=setInterval(schedule,40);music.on=true;save.music=true;persist();renderMusic()}
 function mStop(){if(!music.ctx)return;const A=music.ctx;music.master.gain.setTargetAtTime(0,A.currentTime,.15);setTimeout(()=>clearInterval(music.timer),500);music.on=false;save.music=false;persist();renderMusic()}
 function mNext(){newTrack();if(music.on){music.next=music.ctx.currentTime+.1}else mPlay();renderMusic()}
+const NOTE_PX='<rect x="5" y="1" width="9" height="2"/><rect x="5" y="3" width="2" height="8"/><rect x="12" y="3" width="2" height="7"/><rect x="1" y="10" width="5" height="3"/><rect x="2" y="9" width="3" height="1"/><rect x="2" y="13" width="3" height="1"/><rect x="8" y="9" width="5" height="3"/><rect x="9" y="8" width="3" height="1"/><rect x="9" y="12" width="3" height="1"/>';
+const IC_MUS=`<svg viewBox="0 0 16 16" aria-hidden="true"><g fill="currentColor">${NOTE_PX}</g></svg>`,
+  IC_MUS_OFF=`<svg viewBox="0 0 16 16" aria-hidden="true"><g fill="currentColor" opacity=".55">${NOTE_PX}</g><path d="M1.5 1.5l13 13" style="stroke:var(--paper)" stroke-width="4"/><path d="M1.5 1.5l13 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>`;
 const IC_PLAY='<svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>',IC_PAUSE='<svg viewBox="0 0 16 16"><path d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z" fill="currentColor"/></svg>',IC_NEXT='<svg viewBox="0 0 16 16"><path d="M2.5 2.5v11l7-5.5zM10.5 2.5h3v11h-3z" fill="currentColor"/></svg>',IC_NOTE='<svg viewBox="0 0 16 16"><path d="M6 2.5 14 1v9.5a2.2 2.2 0 1 1-1.5-2.1V4.3L7.5 5.2v7.3A2.2 2.2 0 1 1 6 10.4z" fill="currentColor"/></svg>';
 function renderMusic(){
-  $('musicHome').innerHTML=`<button class="ib${music.on?' on':''}" id="mToggle" aria-label="${music.on?'Musik pausieren':'Musik abspielen'}">${music.on?IC_PAUSE:IC_PLAY}</button>
-    <div class="mt"><b>${music.on?music.track.name:'Chill-Musik'}</b></div>
-    <button class="ib" id="mNext" aria-label="Nächster Track">${IC_NEXT}</button>`;
-  $('mToggle').onclick=()=>music.on?mStop():mPlay();$('mNext').onclick=mNext;
+  // Startseite: Musik-Knopf oben links – Note = Musik an, durchgestrichene Note = aus (wie Sonne/Mond)
+  const h=$('mHome');h.innerHTML=music.on?IC_MUS:IC_MUS_OFF;h.setAttribute('aria-label',music.on?'Musik an – tippen zum Ausschalten':'Musik aus – tippen zum Einschalten');
   const g=$('gMusic');g.innerHTML=music.on?IC_PAUSE:IC_PLAY;g.classList.toggle('on',music.on);
   $('gMusicT').textContent=music.on?music.track.name:'Lo-Fi-Musik';$('gNext').innerHTML=IC_NEXT;
 }
-$('gMusic').onclick=()=>music.on?mStop():mPlay();
+$('gMusic').onclick=()=>music.on?mStop():mPlay();$('mHome').onclick=()=>{music.on?mStop():mPlay();sfx('key')};
 $('gNext').onclick=()=>mNext();
 $('gMore').onclick=e=>{e.stopPropagation();const p=$('gPop');p.hidden=!p.hidden;$('gMore').setAttribute('aria-expanded',String(!p.hidden))};
 document.addEventListener('pointerdown',e=>{const p=$('gPop');if(p.hidden||e.target.closest('#gPop')||e.target.closest('#gMore'))return;p.hidden=true;$('gMore').setAttribute('aria-expanded','false')});
