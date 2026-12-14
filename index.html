@@ -10806,7 +10806,7 @@ function solCur(){const [r,c]=P.sol.cells[solMode];cur.k=r*W+c;if(cells[cur.k][c
 // Richtiges Lösungswort: Lösungsfelder werden grün und fest, +10 Bonus (max. 150) – die übrigen Wörter löst man selbst
 const solKeys=()=>P.sol?P.sol.cells.map(([r,c])=>r*W+c):[];
 // Ehrung: Lösungswort erraten, als höchstens die Hälfte seiner Buchstaben im Gitter stand
-function solBonus(){const ks=solKeys();const pre=ks.filter(k=>G.L[k]).length;G.honor=pre<=Math.floor(ks.length/2);
+function solBonus(){const ks=solKeys();const pre=ks.filter(k=>G.L[k]).length;G.honor=pre<=Math.floor(ks.length/2)+1;
   ks.forEach(k=>{G.L[k]=cells[k].ch;bad.delete(k);if(!locked(k))G.ok.push(k)});solMode=-1;
   G.solB=true;rescore();
   const r=evalWords(ks);persist();render();r.solved.forEach(sparkle);sfx('word');
@@ -10992,7 +10992,7 @@ applyTheme();renderLogo();show('home');
 }
 </script>
 
-<script>(function(){const BUILD='236e4aea1f';
+<script>(function(){const BUILD='f3b26d1e0f';
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})}).catch(()=>{}));
 function check(){if(location.protocol!=='https:'&&location.hostname!=='localhost')return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();let seen='';try{seen=sessionStorage.getItem('kwr-upd')||''}catch(e){}if(v&&v!==BUILD&&seen!==v){try{sessionStorage.setItem('kwr-upd',v)}catch(e){}window.__updPending=true;const g=document.getElementById('game');if(!g||g.hidden)location.reload()}}).catch(()=>{})}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setTimeout(check,1500)})();</script>
