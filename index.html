@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#e6e1d5">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -44,7 +44,9 @@
  --kb:#2d2520;--key:#5f534a;--fkey:#40362f;--kshadow:#120e0b;--kink:#f7efe4}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html,body{margin:0;overscroll-behavior:none}
+html,body{margin:0;overscroll-behavior:none;touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+/* Streifen unter der iPhone-Statusleiste: einfarbig, damit dort nichts verschwommen durchscheint */
+body::before{content:'';position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:40;pointer-events:none}
 /* keine sichtbaren Scrollleisten */
 html,body{scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scrollbar,*::-webkit-scrollbar{display:none;width:0;height:0}
 /* Startseite (und Spiel am Handy) stehen fest – nichts scrollt */
@@ -53,7 +55,7 @@ body.athome{height:100svh;overflow:hidden}
 html{background-color:var(--bg);background-image:linear-gradient(var(--gridl) 1px,transparent 1px),linear-gradient(90deg,var(--gridl) 1px,transparent 1px);background-size:22px 22px}
 body{min-height:100svh;background-color:var(--bg);background-image:linear-gradient(var(--gridl) 1px,transparent 1px),linear-gradient(90deg,var(--gridl) 1px,transparent 1px);background-size:22px 22px;color:var(--ink);font:15px/1.5 var(--fb);overflow-x:clip;-webkit-tap-highlight-color:transparent;transition:background-color .25s,color .25s}
 button{font:inherit;color:inherit}
-.wrap{max-width:640px;margin:0 auto;padding-block:calc(env(safe-area-inset-top,0px) + 14px) 32px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:640px;margin:0 auto;padding-block:calc(env(safe-area-inset-top,0px) + 22px) 32px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 h1{margin:0;font:400 clamp(44px,12vw,68px)/.85 var(--fv);letter-spacing:.01em}
 h2{margin:0;font:400 34px/1 var(--fv);letter-spacing:.02em}
 .meta{color:var(--mute);margin-top:6px;font-size:12.5px;line-height:1.4}
@@ -223,7 +225,7 @@ body.ingame.gdone .kbd,body.gdone #game .tools,body.gdone #gClear{display:none}
  .tools{margin-bottom:6px}.tools .btn{height:32px}
  .cluebar{height:70px;padding:4px;margin-bottom:6px}
  #game .gtop{margin-bottom:6px;padding-bottom:6px}#game .gtop .ib,#game .gtop .exit{height:36px}#game .gtop .ib{width:36px}
- #game.wrap{padding-top:calc(env(safe-area-inset-top,0px) + 12px);padding-bottom:0}.cluebar .nav{width:36px}.cluebar .txt{font-size:14px}
+ #game.wrap{padding-top:calc(env(safe-area-inset-top,0px) + 20px);padding-bottom:0}.cluebar .nav{width:36px}.cluebar .txt{font-size:14px}
  body.ingame .kbd{display:grid;gap:5px}
  .kbd .r{display:grid;grid-template-columns:repeat(22,minmax(0,1fr));column-gap:5px}
  .kbd .r button{grid-column:span 2}
@@ -10500,6 +10502,9 @@ function addSolution(P,R,noSol){
 }
 
 /* ---------- Bildschirme ---------- */
+// Zoomen mit zwei Fingern (iOS-Gesten) unterbinden; Doppeltipp-Zoom ist per touch-action aus
+['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
+document.addEventListener('touchmove',e=>{if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
 function show(id){if(id!=='game'&&window.__updPending){location.reload();return} // neue Version liegt bereit -> beim Verlassen des Spiels laden
   document.body.classList.toggle('athome',id==='home');
   for(const s of['home','levels','game'])$(s).hidden=s!==id;document.body.classList.toggle('ingame',id==='game');scrollTo(0,0);if(id==='home')renderHome();if(id==='levels')renderLevels()}
@@ -10956,7 +10961,7 @@ applyTheme();renderLogo();show('home');
 }
 </script>
 
-<script>(function(){const BUILD='1587da585e';
+<script>(function(){const BUILD='579e04f379';
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})}).catch(()=>{}));
 function check(){if(location.protocol!=='https:'&&location.hostname!=='localhost')return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();let seen='';try{seen=sessionStorage.getItem('kwr-upd')||''}catch(e){}if(v&&v!==BUILD&&seen!==v){try{sessionStorage.setItem('kwr-upd',v)}catch(e){}window.__updPending=true;const g=document.getElementById('game');if(!g||g.hidden)location.reload()}}).catch(()=>{})}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setTimeout(check,1500)})();</script>
