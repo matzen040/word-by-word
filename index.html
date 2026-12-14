@@ -300,8 +300,8 @@ body.ingame.gdone .kbd,body.gdone #game .tools,body.gdone #gClear{display:none}
   <div class="tools">
     <button class="btn" id="bCheck">Prüfen<small>−3</small></button>
     <button class="btn" id="bTip">Tipp<small>−2</small></button>
-    <button class="btn" id="bLetter">Buchstabe<small>−5</small></button>
-    <button class="btn" id="bWord">Wort<small>−10</small></button>
+    <button class="btn" id="bLetter">Buchstabe<small>−3</small></button>
+    <button class="btn" id="bWord">Wort<small>−15</small></button>
   </div>
   <div class="cluebar"><button class="nav" id="prev" aria-label="Vorherige Frage">‹</button><div class="txt" id="cur"></div><button class="nav" id="next" aria-label="Nächste Frage">›</button></div>
   <div class="gridbox"><div class="grid" id="grid"></div></div>
@@ -10350,7 +10350,8 @@ const toCompact=P=>({W:P.W,H:P.H,w:P.words.map(w=>[w.a,w.r,w.c,w.d]),s:P.sol?[P.
 // Quick Play nutzt nur Wörter, die in keinem Level vorkommen, und merkt sich, was schon dran war
 const PLANWORDS=new Set(PLAN.flatMap(p=>p.w.map(w=>w[0])));
 const LEVELS=50,WPTS=10,SOLBONUS=20;
-// Punkte pro Wort: jedes Wort ist 10 wert, Hilfen ziehen nur bei diesem Wort ab (nie unter 0).
+// Punkte pro Wort: jedes Wort ist 10 wert, Hilfen ziehen bei diesem Wort ab (nie unter 0): Tipp −2, Prüfen −3, Buchstabe −3.
+// Wort aufdecken: das Wort zählt 0 und zusätzlich −5 vom Gesamtstand – Buchstaben einzeln holen lohnt sich also mehr.
 // Richtiges Lösungswort (eingegeben, bevor es durchs Gitter feststeht) +20, falsches −5.
 // Sterne nach Anteil der Wortpunkte – ohne Hilfe gibt es also auch ohne Lösungswort-Bonus 3 Sterne.
 const KEY='kwr-app-v1';
@@ -10772,10 +10773,10 @@ $('bCheck').onclick=()=>{if(!G||G.done)return;solMode=-1;const wi=curWord(),w=WO
   status(no?`✗ ${no} falsch${ok?`, ${ok} richtig`:''} (−3 Punkte)`:`✓ ${ok} ${ok===1?'Buchstabe':'Buchstaben'} richtig (−3 Punkte)`,no?'bad':'ok',2200)};
 $('bTip').onclick=()=>{solMode=-1;const wi=curWord();if(wi<0||G.done)return;if(!G.tips.includes(wi)){G.tips.push(wi);penalty(2,wi);persist();sfx('tip')}if(flashT){clearTimeout(flashT);flashT=0;document.querySelector('.cluebar').dataset.kind=''}render()};
 $('bLetter').onclick=()=>{if(G.done)return;solMode=-1;freeCur();const k=cur.k,c=cells[k];if(locked(k))return;
-  if(G.L[k]!==c.ch)penalty(5,curWord());G.L[k]=c.ch;G.rev.push(k);bad.delete(k);sfx('reveal');step();
+  if(G.L[k]!==c.ch)penalty(3,curWord());G.L[k]=c.ch;G.rev.push(k);bad.delete(k);sfx('reveal');step();
   const r=evalWords([k]);persist();render();afterInput({solved:r.solved,wrong:[]})};
 $('bWord').onclick=()=>{if(G.done)return;solMode=-1;const w=WORDS[curWord()];if(w.cells.every(k=>G.L[k]===cells[k].ch))return;sfx('reveal');
-  w.cells.forEach(k=>{if(G.L[k]!==cells[k].ch){G.L[k]=cells[k].ch;if(!G.rev.includes(k))G.rev.push(k)}bad.delete(k)});penalty(WPTS,WORDS.indexOf(w));
+  w.cells.forEach(k=>{if(G.L[k]!==cells[k].ch){G.L[k]=cells[k].ch;if(!G.rev.includes(k))G.rev.push(k)}bad.delete(k)});penalty(WPTS,WORDS.indexOf(w));penalty(5);
   const r=evalWords(w.cells);persist();render();afterInput({solved:r.solved.filter(x=>x!==WORDS.indexOf(w)),wrong:[]})};
 // Ergebnis
 const PRAISE=['Geschafft – nächstes Mal mit weniger Hilfe!','Geschafft!','Stark gerätselt!','Perfekt!'];
