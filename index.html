@@ -114,6 +114,15 @@ h2{margin:0;font:400 34px/1 var(--fv);letter-spacing:.02em}
 .lv b{font:400 30px/.8 var(--fv)}.lv .st{font-size:10.5px;letter-spacing:0}
 .lv.lock{opacity:.4;cursor:default;border-style:dashed;background:transparent}
 .lv.next{background:var(--ink);color:var(--bg)}.lv.next .st i{color:color-mix(in srgb,var(--bg) 45%,transparent)}
+/* Ehrung: Lösungswort früh erraten – Weinrot, Goldrand, Glanzschliff */
+.lv.honor{position:relative;overflow:hidden;color:#f8ead2;border:1.5px solid #c9a14a;background:radial-gradient(120% 90% at 30% 15%,#b3263e 0%,#7d1427 55%,#4f0a17 100%);box-shadow:inset 0 0 0 2px #4f0a17,inset 0 0 0 3px rgba(233,196,106,.75),0 2px 8px rgba(110,15,35,.35)}
+.lv.honor::after{content:'';position:absolute;inset:-40% -60%;background:linear-gradient(115deg,transparent 40%,rgba(255,240,210,.28) 48%,rgba(255,255,255,.08) 52%,transparent 60%);pointer-events:none;animation:sheen 5s ease-in-out infinite}
+.lv.honor::before{content:'✦';position:absolute;top:4px;right:6px;font-size:11px;color:#e9c46a;line-height:1}
+.lv.honor .st{color:#f0cf74}.lv.honor .st i{color:rgba(248,234,210,.35)}
+@keyframes sheen{0%,70%{transform:translateX(-35%)}100%{transform:translateX(35%)}}
+.honorbadge{display:grid;gap:2px;justify-self:center;padding:8px 16px;border-radius:3px;color:#f8ead2;font-size:12px;border:1.5px solid #c9a14a;background:radial-gradient(120% 120% at 30% 10%,#b3263e,#6a1022);box-shadow:inset 0 0 0 1px rgba(233,196,106,.6)}
+.honorbadge b{font:400 15px/1.2 var(--fp);letter-spacing:.08em;color:#f0cf74;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.lv.honor::after{animation:none}}
 /* Spiel */
 .gtop{display:flex;align-items:center;gap:6px;margin-bottom:8px;padding-bottom:8px;border-bottom:2px dotted var(--dot);position:relative}
 .gtop .exit{height:38px;padding:0 12px;border-radius:3px;border:1.5px solid var(--line);background:var(--paper);font:700 12.5px/1 var(--fb);text-transform:uppercase;letter-spacing:.03em;cursor:pointer;flex:none}
@@ -10533,7 +10542,7 @@ function renderLevels(){
   $('lvStars').innerHTML='★';$('lvTxt').textContent=`${totalStars()} von ${LEVELS*3} Sternen`;
   $('lvList').innerHTML=BANDS.map(([a,b,n,d])=>`<div class="band">${n}</div><div class="lvgrid">`+
     Array.from({length:b-a+1},(_,i)=>{const lv=a+i,s=save.levels[lv];const lock=false;
-      return`<button class="lv${lock?' lock':''}${lv===un&&!s?' next':''}" data-lv="${lv}" ${lock?'disabled aria-label="gesperrt"':''}><b>${lock?'<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2h1v7h-9V7zm1.5 0h4V5a2 2 0 0 0-4 0z" fill="currentColor"/></svg>':lv}</b><span class="st">${s?starHtml(s.stars):lock?'':'<i>★★★</i>'}</span></button>`}).join('')+'</div>').join('');
+      return`<button class="lv${lock?' lock':''}${lv===un&&!s?' next':''}${s&&s.honor?' honor':''}" data-lv="${lv}" ${s&&s.honor?'aria-label="Level '+lv+', Ehrung"':''} ${lock?'disabled aria-label="gesperrt"':''}><b>${lock?'<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2h1v7h-9V7zm1.5 0h4V5a2 2 0 0 0-4 0z" fill="currentColor"/></svg>':lv}</b><span class="st">${s?starHtml(s.stars):lock?'':'<i>★★★</i>'}</span></button>`}).join('')+'</div>').join('');
 }
 $('lvList').addEventListener('click',e=>{const b=e.target.closest('.lv');if(!b||b.disabled)return;startGame('L'+b.dataset.lv)});
 $('bLevels').onclick=()=>show('levels');$('lvBack').onclick=()=>show('home');
@@ -10556,13 +10565,13 @@ const prevDay=k=>{const [y,m,d]=k.split('-').map(Number);return dayKey(new Date(
 const hashStr=t=>{let h=2166136261;for(const c of t){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
 const streakNow=()=>{const st=save.streak;if(!st)return 0;const t=dayKey();return st.last===t||st.last===prevDay(t)?st.n:0};
 function shareDaily(day){const r=(save.daily||{})[day];if(!r)return;const n=streakNow();
-  const text=`Kreuzworträtsel · Tagesrätsel ${dayLabel(day)}\n${'★'.repeat(r.stars)}${'☆'.repeat(3-r.stars)} ${r.score}${r.max?'/'+r.max:''} Punkte${n>1?` · 🔥 ${n} Tage in Folge`:''}\nSchaffst du mehr? ${PAGES_URL}`;
+  const text=`Kreuzworträtsel · Tagesrätsel ${dayLabel(day)}\n${'★'.repeat(r.stars)}${'☆'.repeat(3-r.stars)} ${r.score}${r.max?'/'+r.max:''} Punkte${r.honor?' · ✦ Ehrung: Lösungswort früh erraten':''}${n>1?` · 🔥 ${n} Tage in Folge`:''}\nSchaffst du mehr? ${PAGES_URL}`;
   if(navigator.share)navigator.share({text}).catch(()=>{});
   else if(navigator.clipboard)navigator.clipboard.writeText(text).then(()=>toast('Ergebnis kopiert – jetzt einfügen und schicken'),()=>toast(text));
   else toast(text)}
 let toastT=0;
 function toast(t){let e=$('toast');if(!e){e=document.createElement('div');e.id='toast';e.className='toast';document.body.appendChild(e)}e.textContent=t;e.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>e.hidden=true,2600)}
-function startGame(id){solMode=-1;
+function startGame(id){solMode=-1;P=null;if(flashT){clearTimeout(flashT);flashT=0;document.querySelector('.cluebar').dataset.kind=''}
   let g=save.games[id];
   if(id==='D'&&g&&g.day!==dayKey())g=null;
   // angefangene Level aus einer älteren Version passen nicht mehr zum neuen Levelplan
@@ -10646,9 +10655,9 @@ function checkDone(delay=650){
   if(G.done||!cells.every((c,k)=>!c||G.L[k]===c.ch))return;
   G.done=true;bad.clear();WORDS.forEach((w,wi)=>{if(!G.sw.includes(wi))G.sw.push(wi)});cells.forEach((c,k)=>{if(c&&!G.ok.includes(k))G.ok.push(k)});
   rescore();const stars=starsFor(G.score,baseMax());
-  if(G.id==='D'){save.daily=save.daily||{};if(!save.daily[G.day])save.daily[G.day]={score:G.score,stars,max:baseMax()+(P.sol?SOLBONUS:0)};
+  if(G.id==='D'){save.daily=save.daily||{};if(!save.daily[G.day])save.daily[G.day]={score:G.score,stars,max:baseMax()+(P.sol?SOLBONUS:0),honor:!!G.honor};
     const st=save.streak||{last:null,n:0};if(st.last!==G.day)save.streak={last:G.day,n:st.last===prevDay(G.day)?st.n+1:1}}
-  if(G.lv){const old=save.levels[G.lv];if(!old||G.score>old.best)save.levels[G.lv]={best:G.score,stars:Math.max(stars,old?old.stars:0)}}
+  if(G.lv){const old=save.levels[G.lv]||{best:0,stars:0};save.levels[G.lv]={best:Math.max(old.best,G.score),stars:Math.max(stars,old.stars),honor:!!(old.honor||G.honor)}}
   persist();render();sfx('win');setTimeout(()=>result(stars),delay);
 }
 // Feste Buchstaben: per Prüfen bestätigt, Teil eines gelösten Worts oder aufgedeckt
@@ -10775,13 +10784,14 @@ function checkable(){const wi=curWord();if(!G||G.done||wi<0)return false;return 
 function solCur(){const [r,c]=P.sol.cells[solMode];cur.k=r*W+c;if(cells[cur.k][cur.d]<0)cur.d=cur.d==='A'?'D':'A'}
 // Richtiges Lösungswort: Lösungsfelder werden grün und fest, +10 Bonus (max. 150) – die übrigen Wörter löst man selbst
 const solKeys=()=>P.sol?P.sol.cells.map(([r,c])=>r*W+c):[];
-function solBonus(){const ks=solKeys();
+// Ehrung: Lösungswort erraten, als höchstens die Hälfte seiner Buchstaben im Gitter stand
+function solBonus(){const ks=solKeys();const pre=ks.filter(k=>G.L[k]).length;G.honor=pre<=Math.floor(ks.length/2);
   ks.forEach(k=>{G.L[k]=cells[k].ch;bad.delete(k);if(!locked(k))G.ok.push(k)});solMode=-1;
   G.solB=true;rescore();
   const r=evalWords(ks);persist();render();r.solved.forEach(sparkle);sfx('word');
   [...$('solrow').children].forEach((b,i)=>{b.classList.remove('win');void b.offsetWidth;b.style.animationDelay=i*45+'ms';b.classList.add('win')});
   if(cells.every((c,k)=>!c||G.L[k]===c.ch)){checkDone(1200);return}
-  status(`★ Lösungswort richtig! +${SOLBONUS} Punkte – jetzt die restlichen Wörter lösen`,'ok',3200)}
+  status(G.honor?`✦ Ehrung! Lösungswort früh erraten (+${SOLBONUS}) – jetzt die restlichen Wörter`:`★ Lösungswort richtig! +${SOLBONUS} Punkte – jetzt die restlichen Wörter lösen`,'ok',3600)}
 function afterInput(r={solved:[],wrong:[]}){if(G.done)return;
   r.solved.forEach(sparkle);
   if(cells.every((c,k)=>!c||G.L[k]===c.ch)){checkDone();return}
@@ -10810,7 +10820,7 @@ const PRAISE=['Geschafft – nächstes Mal mit weniger Hilfe!','Geschafft!','Sta
 $('bShowRes').onclick=()=>{if(G&&G.done)result(starsFor(G.score,baseMax()))};$('bDoneMenu').onclick=()=>$('exit').click();
 function result(stars){
   const isLv=!!G.lv,last=G.lv===LEVELS;
-  $('mcard').innerHTML=`<div class="bigstars">${starHtml(stars)}</div><h2>${PRAISE[stars]}</h2>
+  $('mcard').innerHTML=`<div class="bigstars">${starHtml(stars)}</div><h2>${PRAISE[stars]}</h2>${G.honor?`<div class="honorbadge"><b>✦ Ehrung ✦</b>Lösungswort früh erraten</div>`:''}
     <div class="pts">${G.score} von ${baseMax()+(P.sol?SOLBONUS:0)} Punkten${isLv?` · Level ${G.lv}`:''}${P.sol?`<br>Lösungswort-Bonus: ${G.solB?'+'+SOLBONUS:'verpasst'}`:''}</div>
     ${P.sol?`<div>Lösungswort: <span class="sw">${P.sol.word}</span></div>`:''}
     ${G.id==='D'?`<div class="pts">Tagesrätsel ${dayLabel(G.day)}${streakNow()?` · Serie: ${streakNow()} ${streakNow()===1?'Tag':'Tage'}`:''}</div>`:''}
@@ -10961,7 +10971,7 @@ applyTheme();renderLogo();show('home');
 }
 </script>
 
-<script>(function(){const BUILD='58f654b3a9';
+<script>(function(){const BUILD='9f2dc0b61e';
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})}).catch(()=>{}));
 function check(){if(location.protocol!=='https:'&&location.hostname!=='localhost')return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();let seen='';try{seen=sessionStorage.getItem('kwr-upd')||''}catch(e){}if(v&&v!==BUILD&&seen!==v){try{sessionStorage.setItem('kwr-upd',v)}catch(e){}window.__updPending=true;const g=document.getElementById('game');if(!g||g.hidden)location.reload()}}).catch(()=>{})}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setTimeout(check,1500)})();</script>
