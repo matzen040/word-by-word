@@ -28,19 +28,19 @@
 :root{color-scheme:light;
  --bg:#e6e1d5;--paper:#efebe1;--ink:#151412;--mute:#6b665c;--line:#151412;--cline:#151412;--soft:#d9d3c5;--gridl:rgba(21,20,18,.07);--dot:rgba(21,20,18,.55);
  --hl:#d5cdb9;--hi:#151412;--hiink:#efebe1;--sol:#ece0dc;--solring:#b0285f;--acc:#b0285f;
- --bad:#c42f1f;--good:#2c7a33;--gold:#bf8700;
+ --bad:#c42f1f;--good:#2c7a33;--gold:#bf8700;--hon:#9b2438;
  --kb:#d3d5db;--key:#fff;--fkey:#fff;--kshadow:rgba(0,0,0,.18);--kink:#000;--kbline:rgba(0,0,0,.14);--fi:-apple-system,'SF Pro Text',system-ui,'Helvetica Neue',sans-serif;
  --fb:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;--fp:'Silkscreen','JetBrains Mono',ui-monospace,monospace;--fv:'VT323','JetBrains Mono',ui-monospace,monospace}
 /* Dunkel: warmes, helleres Schwarz mit Braunton (Espresso), cremefarbene Schrift */
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;
  --bg:#1e1915;--paper:#2a231e;--ink:#f1e8dc;--mute:#a8998a;--line:#6a5b4e;--cline:#86766a;--soft:#342b25;--gridl:rgba(241,232,220,.05);--dot:rgba(241,232,220,.32);
  --hl:#43382f;--hi:#f1e8dc;--hiink:#1e1915;--sol:#3d262b;--solring:#ec6f93;--acc:#ec6f93;
- --bad:#ff6f5e;--good:#86d68f;--gold:#f3c24f;
+ --bad:#ff6f5e;--good:#86d68f;--gold:#f3c24f;--hon:#e58a9b;
  --kb:#232323;--key:#474747;--fkey:#474747;--kshadow:transparent;--kink:#fff;--kbline:rgba(255,255,255,.32)}}
 :root[data-theme=dark]{color-scheme:dark;
  --bg:#1e1915;--paper:#2a231e;--ink:#f1e8dc;--mute:#a8998a;--line:#6a5b4e;--cline:#86766a;--soft:#342b25;--gridl:rgba(241,232,220,.05);--dot:rgba(241,232,220,.32);
  --hl:#43382f;--hi:#f1e8dc;--hiink:#1e1915;--sol:#3d262b;--solring:#ec6f93;--acc:#ec6f93;
- --bad:#ff6f5e;--good:#86d68f;--gold:#f3c24f;
+ --bad:#ff6f5e;--good:#86d68f;--gold:#f3c24f;--hon:#e58a9b;
  --kb:#232323;--key:#474747;--fkey:#474747;--kshadow:transparent;--kink:#fff;--kbline:rgba(255,255,255,.32)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -120,8 +120,8 @@ h2{margin:0;font:400 34px/1 var(--fv);letter-spacing:.02em}
 .lv.honor::before{content:'✦';position:absolute;top:4px;right:6px;font-size:11px;color:#e9c46a;line-height:1}
 .lv.honor .st{color:#f0cf74}.lv.honor .st i{color:rgba(248,234,210,.35)}
 @keyframes sheen{0%,70%{transform:translateX(-35%)}100%{transform:translateX(35%)}}
-.honorbadge{display:grid;gap:2px;justify-self:center;padding:8px 16px;border-radius:3px;color:#f8ead2;font-size:12px;border:1.5px solid #c9a14a;background:radial-gradient(120% 120% at 30% 10%,#b3263e,#6a1022);box-shadow:inset 0 0 0 1px rgba(233,196,106,.6)}
-.honorbadge b{font:400 15px/1.2 var(--fp);letter-spacing:.08em;color:#f0cf74;text-transform:uppercase}
+.honorbadge{display:inline-flex;align-items:center;gap:6px;justify-self:center;padding:3px 11px;border:1px solid color-mix(in srgb,var(--hon) 45%,transparent);border-radius:999px;color:var(--hon);font:400 10.5px/1.3 var(--fp);letter-spacing:.06em;text-transform:uppercase}
+.honorbadge b{font-weight:400;color:var(--gold)}
 @media (prefers-reduced-motion:reduce){.lv.honor::after{animation:none}}
 /* Spiel */
 .gtop{display:flex;align-items:center;gap:6px;margin-bottom:8px;padding-bottom:8px;border-bottom:2px dotted var(--dot);position:relative}
@@ -352,7 +352,7 @@ body.ingame.gdone .kbd .donebar{visibility:visible}
   </div>
 </div>
 
-<div class="modal" id="modal" hidden><div class="mcard" id="mcard"></div></div>
+<div id="vhprobe" aria-hidden="true" style="position:fixed;left:0;top:0;width:1px;height:100svh;visibility:hidden;pointer-events:none"></div><div class="modal" id="modal" hidden><div class="mcard" id="mcard"></div></div>
 
 <script>
 {
@@ -10841,7 +10841,7 @@ const PRAISE=['Geschafft – nächstes Mal mit weniger Hilfe!','Geschafft!','Sta
 $('bShowRes').onclick=()=>{if(G&&G.done)result(starsFor(G.score,baseMax()))};$('bDoneMenu').onclick=()=>$('exit').click();
 function result(stars){
   const isLv=!!G.lv,last=G.lv===LEVELS;
-  $('mcard').innerHTML=`<div class="bigstars">${starHtml(stars)}</div><h2>${PRAISE[stars]}</h2>${G.honor?`<div class="honorbadge"><b>✦ Ehrung ✦</b>Lösungswort früh erraten</div>`:''}
+  $('mcard').innerHTML=`<div class="bigstars">${starHtml(stars)}</div><h2>${PRAISE[stars]}</h2>${G.honor?`<div class="honorbadge"><b>✦</b>Ehrung · Lösungswort früh erraten</div>`:''}
     <div class="pts">${G.score} von ${baseMax()+(P.sol?SOLBONUS:0)} Punkten${isLv?` · Level ${G.lv}`:''}${P.sol?`<br>Lösungswort-Bonus: ${G.solB?'+'+SOLBONUS:'verpasst'}`:''}</div>
     ${P.sol?`<div>Lösungswort: <span class="sw">${P.sol.word}</span></div>`:''}
     ${G.id==='D'?`<div class="pts">Tagesrätsel ${dayLabel(G.day)}${streakNow()?` · Serie: ${streakNow()} ${streakNow()===1?'Tag':'Tage'}`:''}</div>`:''}
@@ -10922,10 +10922,16 @@ $('gNext').onclick=()=>mNext();
 $('gMore').onclick=e=>{e.stopPropagation();const p=$('gPop');p.hidden=!p.hidden;$('gMore').setAttribute('aria-expanded',String(!p.hidden))};
 document.addEventListener('pointerdown',e=>{const p=$('gPop');if(p.hidden||e.target.closest('#gPop')||e.target.closest('#gMore'))return;p.hidden=true;$('gMore').setAttribute('aria-expanded','false')});
 // Gitter so groß wie möglich: Platz zwischen Frage-Leiste und Tastatur ausmessen
+let fitKey='';
 function fitGrid(){const b=document.body;if(!b.classList.contains('ingame'))return;
-  const dh=$('dock').getBoundingClientRect().height;b.style.setProperty('--dockh',Math.round(dh)+'px');
-  const gb=document.querySelector('.gridbox'),top=gb.getBoundingClientRect().top+scrollY;
-  b.style.setProperty('--gridmax',Math.max(160,Math.floor(innerHeight-top-dh-12))+'px')}
+  const vh=Math.round($('vhprobe').getBoundingClientRect().height)||innerHeight; // kleine Viewport-Höhe: bleibt gleich, wenn Safari-Leisten ein-/ausfahren
+  const dh=Math.round($('dock').getBoundingClientRect().height);
+  const gb=document.querySelector('.gridbox'),top=Math.round(gb.getBoundingClientRect().top+scrollY);
+  const vk=innerWidth+'x'+vh,key=[vk,dh,top].join();if(key===fitKey)return;
+  if(b.classList.contains('gdone')&&fitKey.startsWith(vk+','))return; // gelöst: Gitter bleibt exakt wie es war, egal was die Tastatur macht
+  fitKey=key;
+  b.style.setProperty('--dockh',dh+'px');
+  b.style.setProperty('--gridmax',Math.max(160,Math.floor(vh-top-dh-12))+'px')}
 addEventListener('resize',()=>requestAnimationFrame(fitGrid));
 if(window.ResizeObserver)new ResizeObserver(()=>fitGrid()).observe($('dock'));
 document.fonts?.ready?.then(fitGrid);
@@ -10992,7 +10998,7 @@ applyTheme();renderLogo();show('home');
 }
 </script>
 
-<script>(function(){const BUILD='f3b26d1e0f';
+<script>(function(){const BUILD='616f07be51';
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})}).catch(()=>{}));
 function check(){if(location.protocol!=='https:'&&location.hostname!=='localhost')return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();let seen='';try{seen=sessionStorage.getItem('kwr-upd')||''}catch(e){}if(v&&v!==BUILD&&seen!==v){try{sessionStorage.setItem('kwr-upd',v)}catch(e){}window.__updPending=true;const g=document.getElementById('game');if(!g||g.hidden)location.reload()}}).catch(()=>{})}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setTimeout(check,1500)})();</script>
