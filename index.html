@@ -304,6 +304,7 @@ body.ingame.gdone .kbd .donebar{visibility:visible}
  #game .dock .sbox{height:21px;font-size:13px}
  #game .cluebar{height:54px}
 }
+.kbd .r4 .sp{display:flex;align-items:center;justify-content:center;gap:6px}.kbd .r4 .sp svg{display:block;flex:none;width:auto;height:.95em}.kbd .r4 .sp svg+svg{margin-left:-1px}
 </style>
 </head>
 <body>
@@ -10781,7 +10782,7 @@ const key=(c,cls)=>`<button data-c="${UML[c]||c}" class="${[UML[c]?'uml':'',cls|
 $('kbd').innerHTML=rows.map((r,i)=>i<2?`<div class="r">${r.split('').map(c=>key(c)).join('')}</div>`:
   `<div class="r r3"><button class="fk l" data-c="PV" aria-label="Vorherige Frage">${IC_PREV}</button>${r.split('').map((c,j)=>key(c,j?'':'first')).join('')}<button class="fk r" data-c="BK" aria-label="Buchstaben löschen">${IC_BACK}</button></div>`).join('')+
   // 4. Reihe wie bei iOS: statt „123“ Prüfen, Leertaste = Richtung wechseln, Return = nächste Frage
-  `<div class="r r4"><button class="fk ck" data-c="CK" aria-label="Prüfen (−3)">Prüfen</button><button class="fk sp" data-c="DIR" aria-label="Richtung wechseln">Richtung ↔ ↕</button><button class="fk rt" data-c="NX" aria-label="Nächste Frage">${IC_RET}</button></div>`;
+  `<div class="r r4"><button class="fk ck" data-c="CK" aria-label="Prüfen (−3)">Prüfen</button><button class="fk sp" data-c="DIR" aria-label="Richtung wechseln">Richtung<svg viewBox="0 0 22 12" aria-hidden="true"><path d="M1.5 6h19M6 1.5 1.5 6 6 10.5M16 1.5 20.5 6 16 10.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 12 22" aria-hidden="true"><path d="M6 1.5v19M1.5 6 6 1.5 10.5 6M1.5 16 6 20.5 10.5 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="fk rt" data-c="NX" aria-label="Nächste Frage">${IC_RET}</button></div>`;
 // Am Handy liegt die „Gelöst“-Leiste direkt über der Tastatur (gleiche Höhe -> kein Springen)
 if(matchMedia('(pointer:coarse)').matches)$('kbd').appendChild(document.querySelector('.donebar'));
 $('kbd').addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b||b.closest('.donebar'))return;e.preventDefault();const c=b.dataset.c;if(!b.classList.contains('fk'))keyPop(b);
@@ -10998,7 +10999,7 @@ applyTheme();renderLogo();show('home');
 }
 </script>
 
-<script>(function(){const BUILD='616f07be51';
+<script>(function(){const BUILD='1153a1144c';
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})}).catch(()=>{}));
 function check(){if(location.protocol!=='https:'&&location.hostname!=='localhost')return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();let seen='';try{seen=sessionStorage.getItem('kwr-upd')||''}catch(e){}if(v&&v!==BUILD&&seen!==v){try{sessionStorage.setItem('kwr-upd',v)}catch(e){}window.__updPending=true;const g=document.getElementById('game');if(!g||g.hidden)location.reload()}}).catch(()=>{})}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setTimeout(check,1500)})();</script>
