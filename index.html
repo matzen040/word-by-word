@@ -44,8 +44,8 @@
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{margin:0}
-html{background:var(--bg)}
-body{background-color:var(--bg);background-image:linear-gradient(var(--gridl) 1px,transparent 1px),linear-gradient(90deg,var(--gridl) 1px,transparent 1px);background-size:22px 22px;color:var(--ink);font:15px/1.5 var(--fb);overflow-x:clip;-webkit-tap-highlight-color:transparent;transition:background-color .25s,color .25s}
+html{background-color:var(--bg);background-image:linear-gradient(var(--gridl) 1px,transparent 1px),linear-gradient(90deg,var(--gridl) 1px,transparent 1px);background-size:22px 22px}
+body{min-height:100vh;background-color:var(--bg);background-image:linear-gradient(var(--gridl) 1px,transparent 1px),linear-gradient(90deg,var(--gridl) 1px,transparent 1px);background-size:22px 22px;color:var(--ink);font:15px/1.5 var(--fb);overflow-x:clip;-webkit-tap-highlight-color:transparent;transition:background-color .25s,color .25s}
 button{font:inherit;color:inherit}
 .wrap{max-width:640px;margin:0 auto;padding-block:calc(env(safe-area-inset-top,0px) + 14px) 32px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 h1{margin:0;font:400 clamp(44px,12vw,68px)/.85 var(--fv);letter-spacing:.01em}
@@ -70,10 +70,11 @@ h2{margin:0;font:400 34px/1 var(--fv);letter-spacing:.02em}
 .starline{display:flex;align-items:center;justify-content:center;gap:8px;font:400 12px/1.2 var(--fp);text-transform:uppercase;letter-spacing:.05em;padding-bottom:4px}
 .st{color:var(--gold);letter-spacing:1px}.st i{font-style:normal;color:color-mix(in srgb,var(--mute) 45%,transparent)}
 /* Start */
-.home{display:grid;gap:16px}
+.home{display:flex;flex-direction:column;gap:16px;min-height:100svh}
+.home::after{content:'';margin-top:auto}
 .hometop{display:flex;justify-content:space-between;margin-bottom:-6px}
 .ib.musicb svg{width:20px;height:20px}
-.brand{display:flex;justify-content:center;padding:4px 0 14px;border-bottom:2px dotted var(--dot)}
+.brand{display:flex;justify-content:center;padding:4px 0 18px;margin-top:auto}
 .logo{flex:none;width:min(72%,250px);aspect-ratio:132/100;color:var(--ink)}
 .logo svg{display:block;width:100%;height:100%}
 .homebtns{display:grid;gap:10px}
