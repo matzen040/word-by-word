@@ -360,6 +360,12 @@ body.ingame.gdone #dock{background:transparent;border-top-color:transparent;box-
 .mpmode{display:grid;gap:8px}.mpmode .big{display:grid;gap:4px;text-align:left;padding:10px 12px;height:auto}
 .mpmode .big i{font:400 12px/1.35 var(--fb);font-style:normal;color:var(--mute);text-transform:none;letter-spacing:0}
 .btn.mpres{width:100%}
+.mproom{justify-content:center;text-align:center}.mproom b{font-size:44px;letter-spacing:.2em;color:var(--acc)}
+.mpin.mproomin{font:400 34px/1 var(--fv);height:54px;letter-spacing:.3em;text-transform:uppercase}
+.mbtns.mb2{grid-template-columns:1fr 1fr}.mbtns.mb2 .mbw{grid-column:1/-1}
+.mpinv{display:grid;border:1.5px solid var(--acc);border-radius:3px;padding:0 8px;background:color-mix(in srgb,var(--acc) 8%,var(--paper))}
+.mpinv .fr:last-child{border-bottom:0}.mpinv .btn.p{background:var(--ink);color:var(--bg);border-color:var(--ink)}.fr b small{font:400 11px var(--fp);text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
+#bFriends{position:relative}#bFriends.dot::after{content:'';position:absolute;top:-4px;right:-4px;width:10px;height:10px;background:var(--acc);border:2px solid var(--bg)}
 .mpdots::after{content:'';display:inline-block;width:1.2em;text-align:left;animation:mpdots 1.2s steps(4) infinite}
 @keyframes mpdots{0%{content:''}25%{content:'.'}50%{content:'..'}75%{content:'...'}}
 #gChat{position:relative}#gChat svg{width:18px;height:18px;shape-rendering:crispEdges;fill:currentColor}
@@ -13073,10 +13079,18 @@ function renderFriends(fr){const p=save.prof,g=save.games.M;
     <div class="mpme"><div><span>Du spielst als</span><b>${esc(p.n)}</b></div><button class="btn sm" data-x="rename">Ändern</button></div>
     <div class="mpcode"><div><span>Dein Freundescode</span><b>${p.c}</b></div><button class="btn sm" data-x="sharecode">Teilen</button></div>
     <div class="mpadd"><input class="mpin" id="mpCodeIn" maxlength="6" autocapitalize="characters" autocomplete="off" spellcheck="false" enterkeyhint="go" placeholder="Code eingeben"><button class="btn p" data-x="addfr">Hinzufügen</button></div>
+    ${invList()}
     ${g&&!g.done&&g.mp?`<button class="btn p mpres" data-x="resume">▶ Spiel mit ${esc(g.mp.on)} fortsetzen</button>`:''}
     <div class="mplist">${fr.length?fr.map(f=>`<div class="fr"><i class="dot${isOn(f)?' on':''}" title="${isOn(f)?'online':'offline'}"></i><b>${esc(f.n)}</b><span class="frst">★ ${f.st||0}</span><button class="btn p sm" data-x="play" data-u="${f.u}">Spielen</button><button class="ib sm" data-x="unfr" data-u="${f.u}" aria-label="${esc(f.n)} entfernen">✕</button></div>`).join(''):'<div class="note mpempty">Noch keine Freunde. Schick deinen Code oder gib den Code eines Freundes ein.</div>'}</div>
-    <div class="mbtns"><button class="btn" data-x="linkgame">Spiel per Link</button><button class="btn" data-a="close">Schließen</button></div>`,'info');
+    <div class="mbtns mb2"><button class="btn" data-x="linkgame">Neues Spiel</button><button class="btn" data-x="joinask">Beitreten</button><button class="btn mbw" data-a="close">Schließen</button></div>`,'info');
   const i=$('mpCodeIn');i.addEventListener('input',()=>{i.value=i.value.toUpperCase().replace(/[^A-Z0-9]/g,'')});i.addEventListener('keydown',e=>{if(e.key==='Enter')MPX.addfr()})}
+function invList(){const L=Object.entries(NET.inv||{});if(!L.length)return'';
+  return`<div class="mpinv">${L.map(([id,d])=>`<div class="fr"><b>${esc(d.n)} <small>· ${d.m==='d'?'Duell':'Gemeinsam'}</small></b><button class="btn p sm" data-x="acc" data-r="${id}">Annehmen</button><button class="ib sm" data-x="dec" data-r="${id}" aria-label="Ablehnen">✕</button></div>`).join('')}</div>`}
+function invDot(){$('bFriends').classList.toggle('dot',!!Object.keys(NET.inv||{}).length)}
+function joinAsk(){modalHtml(`<h2>Spiel beitreten</h2><div class="note">Gib den Spiel-Code ein, den dir dein Mitspieler zeigt.</div>
+  <input class="mpin mproomin" id="mpRoomIn" maxlength="5" autocapitalize="characters" autocomplete="off" spellcheck="false" enterkeyhint="go" placeholder="CODE">
+  <div class="mbtns"><button class="btn p" data-x="joingo">Beitreten</button><button class="btn" data-x="backfr">Zurück</button></div>`,'info');
+  const i=$('mpRoomIn');i.addEventListener('input',()=>{i.value=i.value.toUpperCase().replace(/[^A-Z0-9]/g,'')});i.addEventListener('keydown',e=>{if(e.key==='Enter')MPX.joingo()});setTimeout(()=>i.focus(),60)}
 async function addFriend(code){code=(code||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
   if(code.length!==6){toast('Ein Code hat 6 Zeichen');return}
   if(code===save.prof.c){toast('Das ist dein eigener Code 🙂');return}
@@ -13110,27 +13124,32 @@ async function renderRank(t){NET.rkTab=t;const T=[['f','Freunde'],['a','Alle'],[
   const box=document.querySelector('.rklist');if(box)box.outerHTML=`<div class="mplist rklist">${html||'<div class="note mpempty">Noch keine Einträge.</div>'}</div>${note?`<div class="note">${note}</div>`:''}`}
 
 // ---------- Mitspielen: Räume ----------
-function modeChooser(to,toName){modalHtml(`<h2>${to?'Mit '+esc(toName)+' spielen':'Spiel per Link'}</h2>
+function modeChooser(to,toName){modalHtml(`<h2>${to?'Mit '+esc(toName)+' spielen':'Neues Spiel'}</h2>
   <div class="mpmode"><button class="big" data-x="mk" data-m="c" data-u="${to||''}"><b>Gemeinsam lösen</b><i>Ein Rätsel, ihr füllt es zusammen aus – Buchstaben erscheinen live beim anderen.</i></button>
   <button class="big" data-x="mk" data-m="d" data-u="${to||''}"><b>Duell</b><i>Dasselbe Rätsel für beide. Mehr Punkte gewinnt, bei Gleichstand der Schnellere.</i></button></div>
   <div class="mbtns"><button class="btn" data-a="close">Abbrechen</button></div>`,'info')}
 const roomLink=rid=>`${PAGES_URL}?r=${rid}`;
-function shareRoom(rid,m){const text=`${myName()} fordert dich bei Word by Word heraus: ${m==='d'?'Duell':'gemeinsam rätseln'}! ${roomLink(rid)}`;
+function shareRoom(rid,m){const text=`${myName()} fordert dich bei Word by Word heraus: ${m==='d'?'Duell':'gemeinsam rätseln'}!\nSpiel-Code: ${rid}\n(In der App: Freunde → Beitreten)\n${roomLink(rid)}`;
   if(navigator.share)navigator.share({text}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(text).then(()=>toast('Link kopiert – jetzt einfügen und schicken'),()=>toast(text));else toast(text)}
+const ROOM_INIT=()=>({st:'w',t:NET.F.serverTimestamp(),L:{},ok:[],rev:[],sw:[],tips:[],pen:{},sp:0,sb:false,hon:false,cur:{},p:{},left:{}});
+// neues Rätsel + Raum mit kurzem Spiel-Code (5 Zeichen), den man in der App eintippen kann
+async function newRoom(m){const F=NET.F,cfg={count:12+Math.floor(Math.random()*5),mix:[.35,.5,.15],size:13};
+  const Pz=buildPuzzle(Math.floor(Math.random()*1e9),cfg,{bank:quickBank(cfg)});
+  for(let i=0;i<10;i++){const id=Array.from({length:5},()=>CODE_AB[Math.floor(Math.random()*CODE_AB.length)]).join(''),ref=fD('rooms',id);
+    if((await F.getDoc(ref)).exists())continue;
+    await F.setDoc(ref,{h:NET.uid,m,mem:[NET.uid],pl:{[NET.uid]:myName()},P:JSON.stringify(toCompact(Pz)),...ROOM_INIT()});return id}
+  throw new Error('code')}
 async function createRoom(m,to){try{await ensureProfile()}catch(e){if(e.message!=='abort')netErr(e);return}
   loadingModal('Rätsel wird gebaut …');await new Promise(r=>setTimeout(r,30));
-  try{const cfg={count:12+Math.floor(Math.random()*5),mix:[.35,.5,.15],size:13};
-    const Pz=buildPuzzle(Math.floor(Math.random()*1e9),cfg,{bank:quickBank(cfg)});
-    const ref=NET.F.doc(fC('rooms')),F=NET.F;
-    await F.setDoc(ref,{h:NET.uid,m,mem:[NET.uid],pl:{[NET.uid]:myName()},P:JSON.stringify(toCompact(Pz)),st:'w',t:F.serverTimestamp(),L:{},ok:[],rev:[],sw:[],tips:[],pen:{},sp:0,sb:false,hon:false,cur:{},p:{},left:{}});
+  try{const F=NET.F,rid=await newRoom(m);
     const toName=to?((NET.friends||[]).find(f=>f.u===to)||{}).n:'';
-    if(to)await F.setDoc(fD('users',to,'inv',ref.id),{f:NET.uid,n:myName(),m,t:F.serverTimestamp()});
-    waitRoom(ref.id,m,toName)}catch(e){$('modal').hidden=true;netErr(e)}}
+    if(to)await F.setDoc(fD('users',to,'inv',rid),{f:NET.uid,n:myName(),m,t:F.serverTimestamp()});
+    waitRoom(rid,m,toName)}catch(e){$('modal').hidden=true;netErr(e)}}
 function waitRoom(rid,m,toName){
   modalHtml(`<h2>${m==='d'?'Duell':'Gemeinsam lösen'}</h2><div class="note mpdots">${toName?`Warte auf ${esc(toName)}`:'Warte auf Mitspieler'}</div>
-    <div class="note">${toName?`${esc(toName)} bekommt deine Einladung, sobald die App offen ist. Du kannst auch einen Link schicken.`:'Schick den Link an jemanden – sobald er ihn öffnet, geht’s los.'}</div>
-    <div class="mbtns"><button class="btn p" data-x="sharelink" data-r="${rid}" data-m="${m}">Link schicken</button><button class="btn" data-x="cancelwait" data-r="${rid}">Abbrechen</button></div>`,'mpwait');
-  if(!toName)shareRoom(rid,m);
+    <div class="mpcode mproom"><div><span>Spiel-Code</span><b>${rid}</b></div></div>
+    <div class="note">${toName?`${esc(toName)} sieht deine Einladung, sobald die App offen ist – oder tippt den Code unter Freunde → Beitreten ein.`:'Dein Mitspieler tippt den Code in der App unter Freunde → Beitreten ein. Oder du schickst ihm den Code.'}</div>
+    <div class="mbtns"><button class="btn p" data-x="sharelink" data-r="${rid}" data-m="${m}">Code schicken</button><button class="btn" data-x="cancelwait" data-r="${rid}">Abbrechen</button></div>`,'mpwait');
   NET.waitUn&&NET.waitUn();
   NET.waitUn=NET.F.onSnapshot(fD('rooms',rid),s=>{if(!s.exists()){NET.waitUn();NET.waitUn=null;return}const d=s.data();
     if(d.mem.length>=2){NET.waitUn();NET.waitUn=null;$('modal').hidden=true;startMP(rid,d)}},e=>console.warn(e))}
@@ -13215,9 +13234,9 @@ function mpDone(stars){if(G.mp){mpSync(true);return}
   if(G.id==='D'&&save.daily&&save.daily[G.day]){const r=save.daily[G.day];net().then(()=>NET.F.setDoc(fD('daily',G.day,'s',NET.uid),{n:myName(),s:Math.min(1000,r.score|0),st:r.stars|0})).catch(e=>console.warn(e))}
   pushStats()}
 async function mpRematch(){const mp=G.mp;try{await net();const F=NET.F,o=mp.o;
-    const cfg={count:12+Math.floor(Math.random()*5),mix:[.35,.5,.15],size:13},Pz=buildPuzzle(Math.floor(Math.random()*1e9),cfg,{bank:quickBank(cfg)});
-    const ref=F.doc(fC('rooms'));await F.setDoc(ref,{h:NET.uid,m:mp.m,mem:[NET.uid],pl:{[NET.uid]:myName()},P:JSON.stringify(toCompact(Pz)),st:'w',t:F.serverTimestamp(),L:{},ok:[],rev:[],sw:[],tips:[],pen:{},sp:0,sb:false,hon:false,cur:{},p:{},left:{}});
-    await F.updateDoc(fD('rooms',mp.rid),{nx:ref.id,nxb:NET.uid});mpCleanup();delete save.games.M;persist();show('home');waitRoom(ref.id,mp.m,mp.on)}catch(e){netErr(e)}}
+    const rid=await newRoom(mp.m);
+    if(o&&(NET.friends||[]).some(f=>f.u===o))F.setDoc(fD('users',o,'inv',rid),{f:NET.uid,n:myName(),m:mp.m,t:F.serverTimestamp()}).catch(()=>{});
+    await F.updateDoc(fD('rooms',mp.rid),{nx:rid,nxb:NET.uid});mpCleanup();delete save.games.M;persist();show('home');waitRoom(rid,mp.m,mp.on)}catch(e){netErr(e)}}
 function mpExit(){const mp=G.mp;
   if(G.done){mpCleanup();persist();show('home');return}
   modalHtml(`<h2>Spiel verlassen?</h2><div class="note">${mp.m==='d'?`Im Duell zählt das als Aufgeben – ${esc(mp.on)} gewinnt.`:`${esc(mp.on)} kann allein weiterrätseln.`}</div>
@@ -13253,10 +13272,13 @@ function mpBanner(html,ok,onOk,onNo){const b=$('mpban');b.innerHTML=`<span>${htm
 let presT=0;
 function afterLogin(){if(NET.loggedIn||!save.prof)return;NET.loggedIn=true;const F=NET.F;
   pushStats();
-  F.onSnapshot(fC('users',NET.uid,'inv'),s=>{s.docChanges().forEach(c=>{if(c.type!=='added')return;const d=c.doc.data(),id=c.doc.id;if(NET.invSeen.has(id))return;NET.invSeen.add(id);
-    const age=d.t&&d.t.toMillis?Date.now()-d.t.toMillis():0;if(age>15*60e3){F.deleteDoc(c.doc.ref).catch(()=>{});return}
-    if(G&&G.mp&&G.mp.rid===id)return;
-    mpBanner(`<b>${esc(d.n)}</b> lädt dich ein: ${d.m==='d'?'Duell':'Gemeinsam lösen'}`,'Annehmen',()=>{if(G&&G.mp)mpCleanup();joinRoom(id)},()=>F.deleteDoc(c.doc.ref).catch(()=>{}))})},e=>console.warn(e));
+  NET.inv={};
+  F.onSnapshot(fC('users',NET.uid,'inv'),s=>{s.docChanges().forEach(c=>{const d=c.doc.data(),id=c.doc.id;
+    if(c.type==='removed'){delete NET.inv[id];return}if(c.type!=='added')return;
+    const age=d.t&&d.t.toMillis?Date.now()-d.t.toMillis():0;if(age>30*60e3){F.deleteDoc(c.doc.ref).catch(()=>{});return}
+    if(G&&G.mp&&G.mp.rid===id){F.deleteDoc(c.doc.ref).catch(()=>{});return}
+    NET.inv[id]=d;if(NET.invSeen.has(id))return;NET.invSeen.add(id);
+    mpBanner(`<b>${esc(d.n)}</b> lädt dich ein: ${d.m==='d'?'Duell':'Gemeinsam lösen'}`,'Annehmen',()=>MPX.acc({dataset:{r:id}}))});invDot()},e=>console.warn(e));
   const ping=()=>{if(!document.hidden&&save.prof)F.updateDoc(fD('users',NET.uid),{ls:F.serverTimestamp()}).catch(()=>{})};
   clearInterval(presT);presT=setInterval(ping,120e3);document.addEventListener('visibilitychange',ping)}
 
@@ -13275,9 +13297,15 @@ const MPX={
   async unfr(b){if(!b.classList.contains('arm')){b.classList.add('arm');b.textContent='?';toast('Nochmal tippen zum Entfernen');setTimeout(()=>{b.classList.remove('arm');b.textContent='✕'},2600);return}
     const f=b.dataset.u;try{const bt=NET.F.writeBatch(NET.db);bt.delete(fD('users',NET.uid,'fr',f));bt.delete(fD('users',f,'fr',NET.uid));await bt.commit();renderFriends(await loadFriends())}catch(e){netErr(e)}},
   linkgame(){modeChooser('','')},
+  joinask(){joinAsk()},
+  joingo(){const i=$('mpRoomIn'),c=(i&&i.value||'').toUpperCase();if(c.length!==5){toast('Ein Spiel-Code hat 5 Zeichen');return}joinRoom(c)},
+  backfr(){openFriends()},
+  joinhere(b){joinRoom(b.dataset.r)},
+  acc(b){const id=b.dataset.r;delete NET.inv[id];invDot();$('mpban').hidden=true;if(G&&G.mp&&!$('game').hidden)mpCleanup();joinRoom(id)},
+  dec(b){const id=b.dataset.r;delete NET.inv[id];invDot();if(NET.F)NET.F.deleteDoc(fD('users',NET.uid,'inv',id)).catch(()=>{});if(!$('modal').hidden&&$('mpCodeIn'))renderFriends(NET.friends||[])},
   mk(b){createRoom(b.dataset.m,b.dataset.u||'')},
   sharelink(b){shareRoom(b.dataset.r,b.dataset.m)},
-  cancelwait(b){NET.waitUn&&NET.waitUn();NET.waitUn=null;$('modal').hidden=true;if(NET.F)NET.F.deleteDoc(fD('rooms',b.dataset.r)).catch(()=>{})},
+  cancelwait(b){NET.waitUn&&NET.waitUn();NET.waitUn=null;$('modal').hidden=true;if(window.__updPending){location.reload();return}if(NET.F)NET.F.deleteDoc(fD('rooms',b.dataset.r)).catch(()=>{})},
   resume(){$('modal').hidden=true;startGame('M')},
   rk(b){renderRank(b.dataset.t)},
   again(){$('modal').hidden=true;mpRematch()},
@@ -13291,18 +13319,23 @@ $('bFriends').onclick=()=>openFriends();
 (()=>{const rid=new URLSearchParams(location.search).get('r');
   if(rid){try{history.replaceState(null,'',location.pathname)}catch(e){}}
   if(!online())return;
-  if(rid)setTimeout(()=>joinRoom(rid),400);
+  const app=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+  if(rid&&app)setTimeout(()=>joinRoom(rid),400);
+  else if(rid)setTimeout(()=>modalHtml(`<h2>Einladung</h2><div class="mpcode mproom"><div><span>Spiel-Code</span><b>${esc(rid.slice(0,8))}</b></div></div>
+    <div class="note">Hast du Word by Word auf dem Home-Bildschirm? Dann öffne die App und tippe den Code unter Freunde → Beitreten ein – so spielst du mit deinem Profil.</div>
+    <div class="mbtns"><button class="btn p" data-x="joinhere" data-r="${esc(rid)}">Hier im Browser spielen</button><button class="btn" data-a="close">Schließen</button></div>`,'info'),400);
   else if(save.prof)setTimeout(()=>net().then(()=>{if(save.prof.u!==NET.uid){delete save.prof;persist();return}afterLogin()}).catch(e=>console.warn(e)),1200);
   // ein laufendes Mitspiel-Spiel bleibt im Menü „Freunde“ erreichbar
 })();
+window.__mpBusy=()=>!$('modal').hidden&&['mpwait','busy','mpname'].includes($('modal').dataset.kind)||!!(G&&G.mp&&!$('game').hidden);
 
 applyTheme();renderLogo();show('home');
 }
 </script>
 
-<script>(function(){const BUILD='eb1589ab51';
+<script>(function(){const BUILD='b28fc5aaa5';
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})}).catch(()=>{}));
-function check(){if(location.protocol!=='https:'&&location.hostname!=='localhost')return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();let seen='';try{seen=sessionStorage.getItem('kwr-upd')||''}catch(e){}if(v&&v!==BUILD&&seen!==v){try{sessionStorage.setItem('kwr-upd',v)}catch(e){}window.__updPending=true;const g=document.getElementById('game');if(!g||g.hidden)location.reload()}}).catch(()=>{})}
+function check(){if(location.protocol!=='https:'&&location.hostname!=='localhost')return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();let seen='';try{seen=sessionStorage.getItem('kwr-upd')||''}catch(e){}if(v&&v!==BUILD&&seen!==v){try{sessionStorage.setItem('kwr-upd',v)}catch(e){}window.__updPending=true;const g=document.getElementById('game');if((!g||g.hidden)&&!(window.__mpBusy&&window.__mpBusy()))location.reload()}}).catch(()=>{})}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setTimeout(check,1500)})();</script>
 </body>
 </html>
