@@ -10,11 +10,12 @@ service cloud.firestore {
     match /users/{u} {
       allow read: if signed();
       allow create, update: if me(u)
-        && d().keys().hasOnly(['n','c','st','lv','h','ds','db','ls'])
+        && d().keys().hasOnly(['n','c','st','lv','h','ds','db','ls','qw','qg'])
         && d().n is string && d().n.size() >= 1 && d().n.size() <= 16
         && d().c is string && d().c.size() == 6
         && num(d().st, 1500) && num(d().lv, 500) && num(d().h, 500)
-        && num(d().ds, 100000) && num(d().db, 1000);
+        && num(d().ds, 100000) && num(d().db, 1000)
+        && (!('qw' in d()) || num(d().qw, 100000)) && (!('qg' in d()) || num(d().qg, 100000));
       allow delete: if me(u);
 
       // Freunde: beide Seiten dürfen die Freundschaft anlegen oder lösen
@@ -69,6 +70,55 @@ service cloud.firestore {
           && d().keys().hasOnly(['u','n','x','t'])
           && d().x is string && d().x.size() >= 1 && d().x.size() <= 200
           && d().n is string && d().n.size() <= 16;
+      }
+    }
+
+    // Quiz: Tagesfrage (jeder antwortet einmal pro Tag)
+    match /qday/{day}/a/{u} {
+      allow read: if signed();
+      allow create: if me(u) && d().keys().hasOnly(['n','c'])
+        && d().n is string && d().n.size() <= 16 && d().c in [0, 1];
+    }
+
+    // Quiz-Spiele (1 gegen 1, 2 gegen 2) mit Chat für alle und je einem Team-Chat
+    match /qgames/{g} {
+      function mem() { return resource.data.mem; }
+      function maxP() { return resource.data.m == '1' ? 2 : 4; }
+      allow read: if signed();
+      allow create: if signed() && d().h == request.auth.uid && d().m in ['1','2a','2l']
+        && d().mem[0] == request.auth.uid && d().st in ['w','p'] && d().O is map
+        && (d().mem.size() == 1
+          || (d().m == '1' && d().mem.size() == 2 && d().mem[1] != request.auth.uid
+            && exists(/databases/$(db)/documents/users/$(d().mem[1])/fr/$(request.auth.uid))));
+      // Mitspieler ändern den Spielstand; Host, Modus und Fragen bleiben fest. In der Lobby darf man wieder gehen.
+      allow update: if signed() && (
+          (request.auth.uid in mem()
+            && d().h == resource.data.h && d().m == resource.data.m && d().O == resource.data.O && d().tb == resource.data.tb
+            && (d().mem == mem()
+              || (resource.data.st == 'w' && d().mem == mem().removeAll([request.auth.uid]))))
+          || (!(request.auth.uid in mem()) && resource.data.st in ['w','p'] && mem().size() < maxP()
+            && d().mem == mem().concat([request.auth.uid])
+            && d().diff(resource.data).affectedKeys().hasOnly(['mem','pl','st','ts']))
+        );
+      allow delete: if signed() && ((resource.data.h == request.auth.uid && resource.data.st == 'w')
+        || (request.auth.uid in mem() && resource.data.st == 'd'));
+
+      function inGame() { return request.auth.uid in get(/databases/$(db)/documents/qgames/$(g)).data.mem; }
+      function inTeam(t) { let q = get(/databases/$(db)/documents/qgames/$(g)).data;
+        return request.auth.uid in q.mem && q.pl[request.auth.uid].t == t; }
+      function msgOk() { return d().u == request.auth.uid && d().keys().hasOnly(['u','n','x','t'])
+        && d().x is string && d().x.size() >= 1 && d().x.size() <= 200 && d().n is string && d().n.size() <= 16; }
+      match /msgs/{m} {
+        allow read: if signed() && inGame();
+        allow create: if signed() && inGame() && msgOk();
+      }
+      match /t0/{m} {
+        allow read: if signed() && inTeam(0);
+        allow create: if signed() && inTeam(0) && msgOk();
+      }
+      match /t1/{m} {
+        allow read: if signed() && inTeam(1);
+        allow create: if signed() && inTeam(1) && msgOk();
       }
     }
   }

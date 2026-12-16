@@ -1,6 +1,6 @@
-# word-by-word
+# kleva
 
-Kreuzworträtsel in gut – Allgemeinwissen, Quick Play und 50 Level.
+Kreuzworträtsel und Quiz in einer App: Tagesrätsel, Quick Play und Level – dazu ein Quiz mit rund 1000 Fragen gegen den Bot, 1 gegen 1 oder 2 gegen 2 (abwechselnd oder live im Team), plus Tagesfrage.
 
 **Spielen:** https://matzen040.github.io/word-by-word/
 

@@ -1,7 +1,7 @@
 {
- "name": "Word by Word – Kreuzworträtsel",
- "short_name": "Word by Word",
- "description": "Kreuzworträtsel mit Allgemeinwissen: Quick Play und 50 Level",
+ "name": "kleva",
+ "short_name": "kleva",
+ "description": "kleva: Kreuzworträtsel und Quiz – allein, gegen Freunde oder im Team",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
